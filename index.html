@@ -1107,7 +1107,7 @@
     if (!s) return '<div class="card"><h2>Этапы оплаты</h2><div class="empty">Графика оплат пока нет</div>' +
       '<div class="actions one" style="margin-top:8px"><button class="btn" data-sedit>' + I('file', 18) + 'Добавить график</button></div></div>';
     return '<div class="card"><h2>Этапы оплаты' + (s.confirmed ? '' : ' <small style="color:var(--warn)">черновик — не подтверждён</small>') + '</h2>' +
-      (s.confirmed ? '' : '<div style="color:var(--hint);font-size:var(--fs-sm);margin-bottom:8px">Собран из комментариев счетов («N% от S»). Плановая дата этапа — дата счёта. Проверьте и подтвердите.</div>') +
+      (s.confirmed ? '' : '<div style="color:var(--hint);font-size:var(--fs-sm);margin-bottom:8px">Собран из комментариев счетов («N% от S»). Плановая дата этапа — дата счёта + ' + ((projData && projData.stagesDraftDays) || 30) + ' дней. Проверьте и подтвердите.</div>') +
       '<div class="line bold" style="border-top:none"><span>Сумма договора</span><span class="num">' + (s.total ? fmt(s.total) : '—') + '</span></div>' +
       s.stages.map(st => {
         const pct = st.amount ? Math.min(100, Math.round(st.paid / st.amount * 100)) : 0;
