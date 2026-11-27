@@ -523,6 +523,46 @@
   .pj-foot > span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
   .pj-foot b { color: var(--text); }
   .pj-btn { flex: none; height: 40px; padding: 0 16px; border-radius: 20px; background: #16245C; color: #FFFFFF; border: none; font: 800 13.5px var(--font); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  /* ===== «Проект клиента» и шторка «Напомнить» ===== */
+  .pj-back { display: inline-flex; align-items: center; gap: 4px; height: 32px; border: none; background: none; padding: 0; font: 700 15px var(--font); color: var(--accent-ink); cursor: pointer; align-self: flex-start; }
+  :root[data-theme="dark"] .pj-back { color: var(--line-c); }
+  .pj-ptitle { display: flex; flex-direction: column; gap: 3px; padding: 0 2px; }
+  .pj-ptitle b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .pj-ptitle span { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .pj-edit { border: none; background: none; padding: 0 0 0 4px; font: 700 13px var(--font); color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  :root[data-theme="dark"] .pj-edit { color: var(--line-c); }
+  .pj-paid { font-size: 13.5px; color: var(--text-2); font-weight: 600; margin-top: 4px; }
+  .pj-paid b { color: var(--text); }
+  .pj-sec-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .pj-sec-h b { font-size: 16px; font-weight: 800; }
+  .pj-stages { padding: 14px 18px 6px; display: flex; flex-direction: column; }
+  .pj-stage { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pj-stage:last-of-type { border-bottom: none; }
+  .pj-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .pj-chip.ok { background: var(--pos-soft); color: var(--pos); } .pj-chip.bad { background: var(--neg-soft); color: var(--neg); } .pj-chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .pj-links { display: flex; gap: 16px; padding: 8px 0 8px; }
+  .pj-link { border: none; background: none; padding: 0; font: 700 13.5px var(--font); color: var(--accent-ink); cursor: pointer; }
+  :root[data-theme="dark"] .pj-link { color: var(--line-c); }
+  .pj-muted { font-size: 13.5px; color: var(--text-2); font-weight: 600; padding: 4px 0; line-height: 1.4; }
+  .pj-docs { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pj-doc-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 12px; background: var(--surface-2); border: none; font: 700 13px var(--font); color: var(--text); cursor: pointer; white-space: nowrap; }
+  .pj-doc { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--text-2); font-weight: 600; padding: 4px 0; }
+  .pj-doc b { color: var(--text); white-space: nowrap; }
+  .pj-rem { padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .pj-hist { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text-2); }
+  .pj-cta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border-radius: 27px; border: none; background: #16245C; color: #FFFFFF; font: 800 15.5px var(--font); cursor: pointer; }
+  .rm { display: flex; flex-direction: column; gap: 14px; padding: 4px 2px 6px; }
+  .rm-h { display: flex; flex-direction: column; gap: 4px; }
+  .rm-h b { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .rm-h span { font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .rm-seg { background: #EFF0EB; }
+  .rm-text { width: 100%; box-sizing: border-box; border: none; resize: vertical; background: var(--rise-hero); color: var(--text); border-radius: 18px 18px 18px 6px; padding: 14px 16px; font: 500 15px/22px var(--font); }
+  .rm-hint { font-size: 13.5px; color: var(--text-2); font-weight: 600; line-height: 1.4; }
+  .rm-row { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .rm-row span { color: var(--text-2); font-weight: 600; }
+  .rm-copy { height: 48px; border-radius: 24px; border: 1.5px solid var(--line); background: transparent; color: var(--text); font: 800 15px var(--font); cursor: pointer; }
+  .rm-date { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface-2); border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+  .rm-date input { border: none; background: transparent; font: 800 15px var(--font); color: var(--text); }
 </style>
 </head>
 <body>
@@ -549,7 +589,7 @@
   if (tg) { tg.ready(); tg.expand(); }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', leaks: false };
+  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false };
   const memo = {};
   const charts = {};
   const screen = document.getElementById('screen');
@@ -1311,96 +1351,117 @@
   }
 
   // ================= ПРОЕКТЫ (RISE) =================
-  // Макет: design/rise-design/screens/NProjects.dc.html. Данные — projectsData() (бот), журнал напоминаний и этапы.
+  // Макеты: design/rise-design/screens/NProjects, NProject, NRemind. Данные — projectsData() (бот):
+  // 1С + журнал напоминаний и обещаний + этапы + свои названия проектов (лист «Проекты»).
   // Вкладки: Должны (долг клиента) / В работе (аванс, в работе, «проверить») / Закрыты.
   const PJ_TABS = [['owe', 'Должны'], ['work', 'В работе'], ['closed', 'Закрыты']];
+  const MGEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const dWords = ru => ru ? Number(ru.slice(0, 2)) + ' ' + MGEN[Number(ru.slice(3, 5)) - 1] : '';
+  const dShort = ru => ru ? Number(ru.slice(0, 2)) + ' ' + ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'][Number(ru.slice(3, 5)) - 1] : '';
+  const isoToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const pjTab = p => p.status === 'wait' ? 'owe' : p.status === 'closed' ? 'closed' : 'work';
   // сумма договора: из подтверждённого графика, иначе — максимум из выставленного, закрытого актами и оплаченного
   const pjBase = p => Math.max(p.schedule && p.schedule.confirmed && p.schedule.total ? p.schedule.total : 0, p.invoiced, p.acted, p.paid);
+  const pjName = p => p.title || 'Договор ' + p.contract; // своё название проекта или номер договора
   const daysWord = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней');
-  const initials2 = name => esc(initials(name));
+  const timesWord = n => n + ' ' + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'раза' : 'раз');
+  const paidLine = p => p.paid >= 1 ? 'оплачено <b>' + nb(mln(p.paid)) + '</b> из ' + nb(mln(pjBase(p)) + ' млн') : 'ещё не платили · договор ' + nb(mln(pjBase(p)) + ' млн');
 
-  // ближайший подтверждённый этап, который ещё не наступил
   function nextStage(p) {
     if (!p.schedule || !p.schedule.confirmed) return null;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = isoToday();
     return p.schedule.stages.filter(st => st.status !== 'paid' && st.status !== 'overdue' && st.dateIso && st.dateIso >= today)
       .sort((a, b) => a.dateIso < b.dateIso ? -1 : 1)[0] || null;
   }
 
-  // строка статуса сбора: журнал напоминаний -> этап -> акт
+  // строка статуса сбора: обещание -> журнал напоминаний -> этап -> акт
   function pjStatus(p) {
-    const r = p.reminders || {};
+    const r = p.reminders || {}, pr = r.promise;
+    if (p.debt >= 1 && pr) {
+      if (pr.state === 'active') return ['var(--pos)', 'var(--accent-ink)', 'Обещали оплатить до ' + dWords(pr.date)];
+      if (pr.state === 'broken') return ['var(--neg)', '#9F2420', 'Обещали до ' + dWords(pr.date) + ' · не оплатили'];
+    }
     if (p.debt >= 1 && r.count) {
       if (r.paidAfter >= 1) return ['var(--pos)', 'var(--pos)', 'После напоминания пришло ' + short(r.paidAfter)];
-      return ['var(--neg)', '#9F2420', 'Напоминали ' + r.count + ' ' + (r.count % 10 >= 2 && r.count % 10 <= 4 && (r.count % 100 < 10 || r.count % 100 >= 20) ? 'раза' : 'раз') + ' · ответа нет'];
+      return ['var(--neg)', '#9F2420', 'Напоминали ' + timesWord(r.count) + ' · ответа нет'];
     }
     const ns = nextStage(p);
-    if (ns) return ['var(--rise-bar-3)', 'var(--text-2)', 'Срок оплаты ' + ns.date];
+    if (ns) return ['var(--rise-bar-3)', 'var(--text-2)', 'Срок оплаты ' + dWords(ns.date)];
     if (p.debt >= 1 && p.actDays != null) return [p.overdue ? 'var(--neg)' : 'var(--rise-bar-3)', p.overdue ? '#9F2420' : 'var(--text-2)', 'Акт сдан ' + daysWord(p.actDays) + ' назад'];
     if (p.status === 'advance') return ['var(--warn)', 'var(--warn)', 'Аванс получен' + (p.acted ? ', актами закрыто ' + short(p.acted) : ', актов нет')];
     if (p.status === 'check') return ['var(--warn)', 'var(--warn)', 'Счёт не оплачен и без акта — проверить'];
     if (p.status === 'closed') return ['var(--pos)', 'var(--text-2)', 'Оплачено и закрыто актами'];
     return null;
   }
+  const pjBar = p => {
+    const base = pjBase(p) || 1, paidW = Math.min(100, p.paid / base * 100), redW = p.overdue ? Math.min(100 - paidW, p.debt / base * 100) : 0;
+    return '<div class="pj-bar"><i style="width:' + paidW.toFixed(1) + '%;background:var(--rise-bar-1)"></i>' + (redW ? '<i style="width:' + redW.toFixed(1) + '%;background:var(--neg)"></i>' : '') + '</div>';
+  };
+  const pjStatusLine = p => { const st = pjStatus(p); return st ? '<div class="pj-st" style="color:' + st[1] + '"><i style="background:' + st[0] + '"></i>' + esc(st[2]) + '</div>' : ''; };
 
   function pjCard(p) {
-    const base = pjBase(p) || 1;
-    const paidW = Math.min(100, p.paid / base * 100), redW = p.overdue ? Math.min(100 - paidW, p.debt / base * 100) : 0;
-    const st = pjStatus(p);
     let right = '', under = '';
     if (p.debt >= 1) {
       right = '<span class="pj-amt" style="color:' + (p.overdue ? 'var(--neg)' : 'var(--text)') + '">' + short(p.debt) + '</span>';
       under = p.overdue ? '<span class="pj-days" style="color:' + (p.actDays > 30 ? '#9F2420' : 'var(--warn)') + '">' + daysWord(p.actDays) + '</span>' : '<span class="pj-days" style="color:var(--pos)">в срок</span>';
     } else if (p.advance >= 1) {
       right = '<span class="pj-amt">' + short(p.advance) + '</span>'; under = '<span class="pj-days" style="color:var(--text-2)">аванс</span>';
-    } else if (p.status !== 'closed' && base - p.paid >= 1) {
-      right = '<span class="pj-amt">' + short(base - p.paid) + '</span>'; under = '<span class="pj-days" style="color:var(--text-2)">не оплачено</span>';
+    } else if (p.status !== 'closed' && pjBase(p) - p.paid >= 1) {
+      right = '<span class="pj-amt">' + short(pjBase(p) - p.paid) + '</span>'; under = '<span class="pj-days" style="color:var(--text-2)">не оплачено</span>';
     }
     return '<div class="pj-card">' +
-      '<div class="pj-head click" data-proj="' + esc(p.key) + '"><div class="pj-av">' + initials2(p.client) + '</div>' +
-        '<div class="pj-t"><b>' + esc(p.client) + '</b><span>Договор ' + esc(p.contract) + '</span></div>' +
+      '<div class="pj-head click" data-proj="' + esc(p.key) + '"><div class="pj-av">' + esc(initials(p.client)) + '</div>' +
+        '<div class="pj-t"><b>' + esc(p.client) + '</b><span>' + esc(pjName(p)) + '</span></div>' +
         (right ? '<div class="pj-r">' + right + under + '</div>' : '') + '</div>' +
-      (st ? '<div class="pj-st" style="color:' + st[1] + '"><i style="background:' + st[0] + '"></i>' + esc(st[2]) + '</div>' : '') +
-      '<div class="pj-bar"><i style="width:' + paidW.toFixed(1) + '%;background:var(--rise-bar-1)"></i>' + (redW ? '<i style="width:' + redW.toFixed(1) + '%;background:var(--neg)"></i>' : '') + '</div>' +
-      '<div class="pj-foot"><span>оплачено <b>' + nb(mln(p.paid)) + '</b> из ' + nb(mln(base) + ' млн') + '</span>' +
-        (p.debt >= 1 && p.remindText ? '<button class="pj-btn" data-remind="' + esc(p.key) + '">' + I('send', 15) + 'Напомнить</button>' : '') + '</div>' +
+      pjStatusLine(p) + pjBar(p) +
+      '<div class="pj-foot"><span>' + paidLine(p) + '</span>' +
+        (p.debt >= 1 && p.remindTexts ? '<button class="pj-btn" data-remind="' + esc(p.key) + '">' + I('send', 15) + 'Напомнить</button>' : '') + '</div>' +
     '</div>';
   }
 
+  const pjTop = (title, name) => '<div class="pj-top"><span class="pj-title">' + title + '</span>' + riseLogo(name) + '</div>';
+  const productNow = () => todayD && todayD.rise ? todayD.rise.product : '';
+
   async function renderProjects(refresh) {
-    const top = name => '<div class="pj-top"><span class="pj-title">Проекты</span>' + riseLogo(name) + '</div>';
-    const name = todayD && todayD.rise ? todayD.rise.product : '';
-    screen.innerHTML = '<div class="rs">' + top(name) + skel(220, 48, 200, 200) + '</div>';
+    if (S.proj) return renderProject(S.proj, refresh);
+    screen.innerHTML = '<div class="rs">' + pjTop('Проекты', productNow()) + skel(220, 48, 200, 200) + '</div>';
     let d;
     try { d = await api({ api: 'projects' }, { refresh }); }
-    catch (e) { screen.innerHTML = '<div class="rs">' + top(name) + errorState(e) + '</div>'; return; }
-    if (S.tab !== 'projects') return;
+    catch (e) { screen.innerHTML = '<div class="rs">' + pjTop('Проекты', productNow()) + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'projects' || S.proj) return;
     projData = d;
     setTimeout(afterProjects, 0);
-    const P = d.projects;
-    const owe = P.reduce((s, p) => s + p.debt, 0) + (d.outside ? d.outside.debt : 0); // как на «Сегодня»: все долги по 1210/3510
+    drawProjects();
+  }
+
+  function drawProjects() {
+    const d = projData, P = d.projects;
+    const outside = d.outside ? d.outside.debt : 0;
+    const owe = P.reduce((s, p) => s + p.debt, 0) + outside; // как на «Сегодня»: все долги по 1210/3510
     const overdue = P.reduce((s, p) => s + (p.overdue ? p.debt : 0), 0);
     const inTime = P.reduce((s, p) => s + (!p.overdue ? p.debt : 0), 0);
-    const outside = d.outside ? d.outside.debt : 0;
-    // «Ждём до …»: ближайший подтверждённый этап
-    const waits = P.map(p => ({ p, st: nextStage(p) })).filter(x => x.st).sort((a, b) => a.st.dateIso < b.st.dateIso ? -1 : 1);
+    // «Ждём до …»: ближайшее из обещаний клиентов (журнал) и подтверждённых этапов
+    const waits = [];
+    P.forEach(p => {
+      const pr = p.reminders && p.reminders.promise;
+      if (p.debt >= 1 && pr && pr.state === 'active') waits.push({ iso: pr.iso, date: pr.date, amount: p.debt, sub: 'обещал ' + p.client });
+      const st = nextStage(p);
+      if (st) waits.push({ iso: st.dateIso, date: st.date, amount: st.remain, sub: p.client + ' · этап' });
+    });
+    waits.sort((a, b) => a.iso < b.iso ? -1 : 1);
     const w0 = waits[0];
-    // «В работе»: открытые договоры (вкладка «В работе»)
-    // в плитку не берём «Проверить» (неоплаченный счёт без акта — возможно, проект отменён); во вкладке они есть
+    // «В работе»: открытые договоры без «Проверить» (неоплаченный счёт без акта — возможно, проект отменён)
     const work = P.filter(p => pjTab(p) === 'work' && p.status !== 'check');
     const workSum = work.reduce((s, p) => s + pjBase(p), 0), workUnpaid = work.reduce((s, p) => s + Math.max(0, pjBase(p) - p.paid), 0);
     const tiles = [];
-    const MGEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    const dWords = ru => Number(ru.slice(0, 2)) + ' ' + MGEN[Number(ru.slice(3, 5)) - 1];
-    if (w0) tiles.push('<div class="pj-tile"><span>Ждём до ' + esc(dWords(w0.st.date)) + '</span><b>' + short(w0.st.remain) + '</b><small>' + esc(w0.p.client) + '</small></div>');
+    if (w0) tiles.push('<div class="pj-tile"><span>Ждём до ' + esc(dWords(w0.date)) + '</span><b>' + short(w0.amount) + '</b><small>' + esc(w0.sub) + '</small></div>');
     if (work.length) tiles.push('<div class="pj-tile"><span>В работе</span><b>' + short(workSum) + '</b><small>' + work.length + ' ' + (work.length % 10 === 1 && work.length % 100 !== 11 ? 'проект' : work.length % 10 >= 2 && work.length % 10 <= 4 && (work.length % 100 < 10 || work.length % 100 >= 20) ? 'проекта' : 'проектов') + '<br>не оплачено ' + nb(mln(workUnpaid) + ' млн') + '</small></div>');
     const counts = { owe: 0, work: 0, closed: 0 };
     P.forEach(p => counts[pjTab(p)]++);
     if (!counts[S.pjTab] && counts.owe) S.pjTab = 'owe';
     const list = P.filter(p => pjTab(p) === S.pjTab)
       .sort((a, b) => S.pjTab === 'owe' ? (b.overdue - a.overdue) || (b.debt - a.debt) : (pjBase(b) - b.paid) - (pjBase(a) - a.paid) || pjBase(b) - pjBase(a));
-    screen.innerHTML = '<div class="rs fade-in">' + top(todayD && todayD.rise ? todayD.rise.product : '') +
+    screen.innerHTML = '<div class="rs fade-in">' + pjTop('Проекты', productNow()) +
       (owe >= 1 ? '<section class="rs-card pj-main"><span class="rs-label">Вам должны</span><span class="rs-big">' + short(owe) + '</span>' +
         '<div class="rs-split"><div style="flex:' + overdue + ';background:var(--neg)"></div><div style="flex:' + (inTime + outside) + ';background:var(--rise-bar-3)"></div></div>' +
         '<div class="pj-split-l">' + (overdue >= 1 ? '<span style="color:var(--neg)">просрочено ' + nb(mln(overdue) + ' млн') + '</span>' : '<span></span>') +
@@ -1412,7 +1473,71 @@
     '</div>';
   }
 
-  // ---------- шторка «Напомнить» (минимальная: один тон). Каждое нажатие — в журнал напоминаний ----------
+  // ================= ПРОЕКТ КЛИЕНТА (RISE) =================
+  async function renderProject(key, refresh) {
+    const back = '<button class="pj-back" data-back>' + I('left', 18, 2.2) + 'Проекты</button>';
+    if (!projData || refresh) {
+      screen.innerHTML = '<div class="rs">' + back + skel(80, 200, 160, 120) + '</div>';
+      try { projData = await api({ api: 'projects' }, { refresh }); }
+      catch (e) { screen.innerHTML = '<div class="rs">' + back + errorState(e) + '</div>'; return; }
+    }
+    if (S.tab !== 'projects' || S.proj !== key) return;
+    const p = findProj(key);
+    if (!p) { screen.innerHTML = '<div class="rs">' + back + state('alert', 'Проект не найден', 'Обновите список проектов.') + '</div>'; return; }
+    projOpen = key;
+    const r = p.reminders || {}, pr = r.promise, s = p.schedule;
+    // главная карточка
+    let main;
+    if (p.debt >= 1) {
+      const bits = [p.actDays != null ? daysWord(p.actDays) + ' после акта' : '', r.count ? 'напоминали ' + timesWord(r.count) : ''].filter(Boolean).join(' · ');
+      main = '<span class="rs-label">Должны вам</span><span class="rs-big" style="color:' + (p.overdue ? 'var(--neg)' : 'var(--text)') + '">' + short(p.debt) + '</span>' +
+        (bits ? '<div class="pj-st" style="color:' + (p.overdue ? '#9F2420' : 'var(--text-2)') + '"><i style="background:' + (p.overdue ? 'var(--neg)' : 'var(--rise-bar-3)') + '"></i>' + esc(bits) + '</div>' : '') +
+        (pr && pr.state !== 'kept' ? pjStatusLine(p) : '');
+    } else if (p.advance >= 1) {
+      main = '<span class="rs-label">Аванс клиента</span><span class="rs-big">' + short(p.advance) + '</span><div class="pj-st" style="color:var(--text-2)"><i style="background:var(--warn)"></i>работа ещё должна быть сделана</div>';
+    } else {
+      main = '<span class="rs-label">Долга нет</span><span class="rs-big">' + short(p.paid) + '</span><div class="pj-st" style="color:var(--text-2)"><i style="background:var(--pos)"></i>оплачено по договору</div>';
+    }
+    main += '<div style="margin-top:8px">' + pjBar(p) + '</div><span class="pj-paid">' + paidLine(p) + '</span>';
+    // этапы
+    const stChip = st => st.status === 'paid' ? '<span class="pj-chip ok">оплачен</span>' : st.status === 'overdue' ? '<span class="pj-chip bad">просрочен</span>' :
+      st.status === 'partial' ? '<span class="pj-chip warn">частично</span>' : '<span class="pj-chip">ожидается</span>';
+    const stSub = st => st.status === 'paid' ? 'оплачен' : st.status === 'overdue' ? 'срок был ' + dWords(st.date) : st.date ? 'до ' + dWords(st.date) : 'дата не указана';
+    const stages = s ? '<section class="rs-card pj-stages"><div class="pj-sec-h"><b>Этапы оплаты</b>' + (s.confirmed ? '' : '<span class="pj-chip warn">черновик</span>') + '</div>' +
+        s.stages.map(st => '<div class="pj-stage"><div class="pj-t"><b>' + esc(st.name) + '</b><span>' + esc(stSub(st)) + (st.status === 'partial' ? ' · оплачено ' + short(st.paid) : '') + '</span></div>' +
+          '<div class="pj-r"><span class="pj-amt">' + short(st.amount) + '</span>' + stChip(st) + '</div></div>').join('') +
+        '<div class="pj-links">' + (s.confirmed ? '' : '<button class="pj-link" data-sconfirm>Подтвердить черновик</button>') + '<button class="pj-link" data-sedit>Изменить график</button></div></section>'
+      : '<section class="rs-card pj-stages"><div class="pj-sec-h"><b>Этапы оплаты</b></div><div class="pj-muted">Графика оплат пока нет.</div><div class="pj-links"><button class="pj-link" data-sedit>Добавить график</button></div></section>';
+    // документы (счета и акты договора из 1С; печатных форм PDF через OData нет)
+    const docs = (p.docs || []).slice(-4).reverse();
+    const docsCard = '<section class="rs-card pj-docs"><div class="pj-sec-h"><b>Документы</b><button class="pj-doc-btn" data-actc="' + esc(p.clientKey) + '" data-ap="ty">' + I('act', 15) + 'Акт сверки в чат</button></div>' +
+      (docs.length ? docs.map(x => '<div class="pj-doc"><span>' + (x.type === 'act' ? 'Акт' : 'Счёт') + (x.num ? ' № ' + esc(x.num) : '') + ' от ' + esc(x.date) + '</span><b>' + short(x.sum) + '</b></div>').join('') : '<div class="pj-muted">Счетов и актов по договору нет.</div>') + '</section>';
+    // напоминания из журнала
+    const hist = r.history || [];
+    const remCard = hist.length ? '<section class="rs-card pj-rem"><div class="pj-sec-h"><span class="rs-label">Напоминания</span><b>' + esc((r.dates || []).slice(-3).map(d => dShort(d.split('-').reverse().join('.'))).join(' · ')) + '</b></div>' +
+      '<div class="pj-muted">' + (pr && pr.state === 'active' ? 'Обещали оплатить до ' + esc(dWords(pr.date)) + '.' : pr && pr.state === 'broken' ? 'Обещали до ' + esc(dWords(pr.date)) + ', оплаты не было.' :
+        r.paidAfter >= 1 ? 'После напоминания пришло ' + short(r.paidAfter) + '.' : 'Ответа не было.') + ' Когда деньги придут в 1С, долг закроется сам.</div>' +
+      '<div class="pj-hist">' + hist.slice(0, 5).map(h => '<span>' + esc(h.when) + ' — ' + esc(h.channel) + (h.tone ? ', ' + esc(h.tone) : '') + (h.promise ? ' до ' + esc(h.promise) : '') + '</span>').join('') + '</div></section>' : '';
+    screen.innerHTML = '<div class="rs fade-in">' + back +
+      '<div class="pj-ptitle"><b>' + esc(p.client) + '</b><span>' + (p.title ? esc(p.title) + ' · ' : '') + 'договор ' + esc(p.contract) +
+        ' <button class="pj-edit" data-ptitle="' + esc(key) + '">' + (p.title ? 'изменить название' : 'дать название') + '</button></span></div>' +
+      '<section class="rs-card pj-main">' + main + '</section>' + stages + docsCard + remCard +
+      (p.debt >= 1 && p.remindTexts ? '<button class="pj-cta" data-remind="' + esc(key) + '">' + I('send', 18) + 'Напомнить в WhatsApp</button>' : '') +
+    '</div>';
+  }
+
+  // своё название проекта (лист «Проекты» в Google Таблице)
+  function openTitle(key) {
+    const p = findProj(key); if (!p) return;
+    openSheet(sheetHead('Название проекта', esc(p.client) + ' · договор ' + esc(p.contract)) +
+      '<div class="card"><input id="pTitle" maxlength="60" style="' + inputCss + '" placeholder="например, Офис на Абая" value="' + esc(p.title || '') + '"></div>' +
+      '<div class="tip-text">Название видно в списке проектов вместо номера договора. Пустое поле — снова номер договора.</div>' +
+      '<div class="actions"><button class="btn" data-ptsave="' + esc(key) + '">' + I('check', 18) + 'Сохранить</button><button class="btn secondary" data-close>Отмена</button></div>');
+  }
+
+  // ---------- шторка «Напомнить»: три тона, правка текста, WhatsApp / копия, потом «Клиент обещал оплатить?» ----------
+  const TONES = [['soft', 'Мягко'], ['official', 'Официально'], ['firm', 'Твёрдо']];
+  let rm = null; // { key, tone, edited: {tone: text} }
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
     try {
@@ -1421,36 +1546,86 @@
     } catch (e) { return false; }
   }
   function openRemind(key) {
-    const p = findProj(key); if (!p) return;
+    const p = findProj(key); if (!p || !p.remindTexts) return;
     haptic();
-    openSheet(sheetHead('Напомнить', esc(p.client) + ' · долг ' + short(p.debt)) +
-      '<div class="card"><div id="rmText" style="white-space:pre-wrap;user-select:text;-webkit-user-select:text;line-height:1.5">' + esc(p.remindText) + '</div></div>' +
-      '<div class="actions"><button class="btn" data-rmwa="' + esc(key) + '">' + I('send', 18) + 'Открыть WhatsApp</button>' +
-      '<button class="btn secondary" data-rmcopy="' + esc(key) + '">' + I('file', 18) + 'Скопировать текст</button></div>' +
-      '<div class="tip-text">Чат выбираете сами в WhatsApp. Напоминание записывается в журнал — на карточке будет видно, сколько раз напоминали.</div>');
+    if (!rm || rm.key !== key) rm = { key, tone: 'soft', edited: {} };
+    drawRemind();
   }
-  async function logRemind(key, channel) {
-    try { await api({ api: 'remind_log', contract: key, channel }, { action: true }); }
-    catch (e) { toast('Не получилось записать в журнал'); return; }
-    [JSON.stringify({ api: 'projects' }), JSON.stringify({ api: 'today' })].forEach(k => { delete memo[k]; });
-    if (S.tab === 'projects') renderProjects(true);
+  function drawRemind() {
+    const p = findProj(rm.key), r = p.reminders || {};
+    const text = rm.edited[rm.tone] != null ? rm.edited[rm.tone] : p.remindTexts[rm.tone];
+    openSheet('<div class="rm">' +
+      '<div class="rm-h"><b>Напомнить ' + esc(p.client) + '</b><span>Долг ' + short(p.debt) + (p.lastAct ? ' · акт от ' + esc(dWords(p.lastAct)) : '') + '</span></div>' +
+      '<div class="pj-seg rm-seg">' + TONES.map(t => '<button class="' + (rm.tone === t[0] ? 'on' : '') + '" data-rmtone="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' +
+      '<textarea id="rmText" class="rm-text" rows="6">' + esc(text) + '</textarea>' +
+      '<span class="rm-hint">Текст можно поправить перед отправкой. WhatsApp откроется, и вы выберете чат клиента.</span>' +
+      (r.dates && r.dates.length ? '<div class="rm-row"><span>Уже напоминали</span><b>' + esc(r.dates.slice(-3).map(d => dShort(d.split('-').reverse().join('.'))).join(' · ')) + '</b></div>' : '') +
+      '<button class="pj-cta" data-rmwa>' + I('send', 18) + 'Открыть WhatsApp</button>' +
+      '<button class="rm-copy" data-rmcopy>Скопировать текст</button>' +
+    '</div>');
   }
+  const rmText = () => { const el = document.getElementById('rmText'); return el ? el.value : ''; };
+  // после отправки — «Клиент обещал оплатить?»
+  function askPromise() {
+    const p = findProj(rm.key);
+    const d = new Date(Date.now() + 3 * 864e5);
+    const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    openSheet('<div class="rm"><div class="rm-h"><b>Клиент обещал оплатить?</b><span>' + esc(p.client) + ' · долг ' + short(p.debt) + '</span></div>' +
+      '<label class="rm-date"><span>Дата обещания</span><input id="rmPromise" type="date" min="' + isoToday() + '" value="' + iso + '"></label>' +
+      '<button class="pj-cta" data-rmyes>' + I('check', 18) + '<span id="rmYes">Да, до ' + esc(dWords(iso.split('-').reverse().join('.'))) + '</span></button>' +
+      '<button class="rm-copy" data-rmno>Пока нет</button>' +
+      '<span class="rm-hint">Обещание попадёт в журнал: на «Проектах» появится «Ждём до…», а если дата пройдёт без оплаты — строка станет красной.</span></div>');
+    const inp = document.getElementById('rmPromise');
+    inp.addEventListener('input', () => { if (inp.value) document.getElementById('rmYes').textContent = 'Да, до ' + dWords(inp.value.split('-').reverse().join('.')); });
+  }
+  async function logRemind(params) {
+    try {
+      const fresh = await api(Object.assign({ api: 'remind_log', contract: rm.key }, params), { action: true });
+      const k = JSON.stringify({ api: 'projects' });
+      memo[k] = fresh; lsSet(k, fresh); projData = fresh;
+      delete memo[JSON.stringify({ api: 'today' })];
+      return true;
+    } catch (e) { toast(e.res && e.res.message ? e.res.message : 'Не получилось записать в журнал'); return false; }
+  }
+  function redrawProjects() { if (S.tab === 'projects') { if (S.proj) renderProject(S.proj, false); else drawProjects(); } }
+
   function onProjects(t, ds) {
-    if (ds.pjt) { if (ds.pjt !== S.pjTab) { haptic(); S.pjTab = ds.pjt; render(false, true); } return true; }
+    if (ds.pjt) { if (ds.pjt !== S.pjTab) { haptic(); S.pjTab = ds.pjt; drawProjects(); } return true; }
     if (ds.remind) { openRemind(ds.remind); return true; }
-    if (ds.rmwa) {
-      const p = findProj(ds.rmwa); if (!p) return true;
-      const url = 'https://wa.me/?text=' + encodeURIComponent(p.remindText);
-      if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
-      closeSheet(); logRemind(ds.rmwa, 'whatsapp'); return true;
+    if (ds.ptitle) { openTitle(ds.ptitle); return true; }
+    if (ds.ptsave) {
+      const v = (document.getElementById('pTitle') || {}).value || '';
+      api({ api: 'project_title', contract: ds.ptsave, title: v }, { action: true }).then(fresh => {
+        const k = JSON.stringify({ api: 'projects' }); memo[k] = fresh; lsSet(k, fresh); projData = fresh;
+        closeSheet(); toast('Название сохранено'); redrawProjects();
+      }).catch(() => toast('Не получилось сохранить'));
+      return true;
     }
-    if (ds.rmcopy) {
-      const p = findProj(ds.rmcopy); if (!p) return true;
-      copyText(p.remindText).then(ok => {
-        if (!ok) { const el = document.getElementById('rmText'); if (el) { const r = document.createRange(); r.selectNodeContents(el); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r); } toast('Выделили текст — скопируйте его'); }
-        else { closeSheet(); toast('Текст скопирован'); }
-        logRemind(ds.rmcopy, 'copy');
+    if (ds.rmtone) { rm.edited[rm.tone] = rmText(); rm.tone = ds.rmtone; drawRemind(); return true; }
+    if ('rmwa' in ds) {
+      const text = rmText();
+      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
+      logRemind({ channel: 'whatsapp', tone: rm.tone }).then(ok => { if (ok) { askPromise(); redrawProjects(); } });
+      return true;
+    }
+    if ('rmcopy' in ds) {
+      const text = rmText();
+      copyText(text).then(ok => {
+        if (!ok) { const el = document.getElementById('rmText'); if (el) { el.focus(); el.select(); } toast('Выделили текст — скопируйте его'); }
+        else toast('Текст скопирован');
+        logRemind({ channel: 'copy', tone: rm.tone }).then(ok2 => { if (ok2 && ok) { askPromise(); redrawProjects(); } });
       });
+      return true;
+    }
+    if ('rmyes' in ds) {
+      const v = (document.getElementById('rmPromise') || {}).value;
+      if (!v) { toast('Укажите дату'); return true; }
+      logRemind({ channel: 'promise', promise: v }).then(ok => { if (ok) { closeSheet(); toast('Обещание записано'); redrawProjects(); } });
+      return true;
+    }
+    if ('rmno' in ds) {
+      logRemind({ channel: 'no_promise' }).then(ok => { if (ok) { closeSheet(); redrawProjects(); } });
       return true;
     }
     return false;
@@ -1497,14 +1672,10 @@
       sheetLink() + '</div>';
   }
   function openProject(key) {
-    const p = findProj(key);
-    if (!p) return;
+    closeSheet();
     projOpen = key; stageDraft = null;
-    const rows = [{ name: 'Выставлено', value: fmt(p.invoiced) }, { name: 'Оплачено', value: fmt(p.paid) }, { name: 'Закрыто актами', value: fmt(p.acted) }];
-    if (p.debt) rows.push({ name: 'Долг клиента', value: fmt(p.debt), bold: true, color: 'var(--red)' });
-    else if (p.advance) rows.push({ name: 'Аванс клиента', note: 'работа ещё должна быть сделана', value: fmt(p.advance), bold: true });
-    openSheet(sheetHead(p.client, 'Договор ' + esc(p.contract) + ' · ' + esc(p.statusText)) + lines(rows) + stagesBlock(p) +
-      '<div class="actions one"><button class="btn secondary" data-client="' + esc(p.clientKey) + '">Карточка клиента' + I('right', 18, 2.2) + '</button></div>');
+    S.tab = 'projects'; S.client = null; S.payroll = false; S.leaks = false; S.proj = key;
+    render();
   }
 
   // ----- редактор графика -----
@@ -1554,7 +1725,6 @@
       const key = JSON.stringify({ api: 'projects' });
       memo[key] = fresh; lsSet(key, fresh); projData = fresh;
       toast('График сохранён');
-      if (S.tab === 'projects') renderProjects(false);
       openProject(projOpen);
     } catch (e) {
       toast(e.res && e.res.message ? e.res.message : 'Не получилось сохранить');
@@ -1669,10 +1839,11 @@
   }
 
   const REPORT_SUBS = ['clients']; // открываются из «Ещё»
-  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; render(); }
+  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; S.proj = null; render(); }
   function openClient(key) { closeSheet(); haptic(); S.tab = 'clients'; S.client = key; render(); }
   function goBack() {
     if (S.sheet) return closeSheet();
+    if (S.proj) { S.proj = null; render(); return; }
     if (S.client) { S.client = null; render(); return; }
     if (S.payroll) { S.payroll = false; render(); return; }
     if (S.leaks) { S.leaks = false; render(); return; }
@@ -1680,14 +1851,14 @@
   }
   function updateBack() {
     if (!tg || !tg.BackButton) return;
-    if (S.sheet || S.client || S.payroll || S.leaks || REPORT_SUBS.indexOf(S.tab) !== -1) tg.BackButton.show(); else tg.BackButton.hide();
+    if (S.sheet || S.client || S.payroll || S.leaks || S.proj || REPORT_SUBS.indexOf(S.tab) !== -1) tg.BackButton.show(); else tg.BackButton.hide();
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
 
   document.querySelector('.tabbar').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     haptic();
-    if (b.dataset.tab === S.tab && (S.client || S.payroll || S.leaks)) { S.client = null; S.payroll = false; S.leaks = false; render(); return; }
+    if (b.dataset.tab === S.tab && (S.client || S.payroll || S.leaks || S.proj)) { S.client = null; S.payroll = false; S.leaks = false; S.proj = null; render(); return; }
     goTab(b.dataset.tab);
   });
   document.getElementById('backdrop').addEventListener('click', closeSheet);
@@ -1696,7 +1867,7 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy],[data-rmtone],[data-rmyes],[data-rmno],[data-ptitle],[data-ptsave]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (onProjects(t, ds)) return;
