@@ -484,9 +484,45 @@
   :root[data-theme="dark"] .rs-feed-h a { color: var(--line-c); }
   .rs-item { display: flex; gap: 12px; align-items: flex-start; }
   .rs-check { width: 24px; height: 24px; border-radius: 12px; background: #16245C; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; color: #fff; }
+  .rs-find { background: #FFF1D6; color: #9A5800; font-size: 14px; font-weight: 800; line-height: 1; }
+  .rs-wait { background: var(--accent-soft); color: var(--accent-ink); }
   .rs-item-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .rs-item-t b { font-size: 14.5px; font-weight: 700; line-height: 20px; }
   .rs-item-t span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
+  /* ===== экран «Проекты» ===== */
+  .pj-top { display: flex; justify-content: space-between; align-items: center; }
+  .pj-title { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  .pj-top .rs-logo i { width: 30px; height: 30px; }
+  .pj-top .rs-logo b { font-size: 16px; }
+  .pj-main { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .pj-split-l { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; margin-top: 2px; color: var(--text-2); }
+  .pj-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .pj-tiles.one { grid-template-columns: 1fr; }
+  .pj-tile { background: var(--surface-2); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .pj-tile span { font-size: 13px; color: var(--text-2); font-weight: 700; }
+  .pj-tile b { font-size: 18px; font-weight: 800; white-space: nowrap; }
+  .pj-tile small { font-size: 11.5px; color: var(--text-2); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .pj-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E7E8E2; border-radius: 16px; }
+  :root[data-theme="dark"] .pj-seg { background: var(--surface-2); }
+  .pj-seg button { height: 40px; border: none; border-radius: 12px; background: transparent; color: var(--text-2); font: 700 14px var(--font); cursor: pointer; white-space: nowrap; }
+  .pj-seg button.on { background: var(--surface); color: var(--text); font-weight: 800; box-shadow: 0 1px 2px rgba(18,24,38,.08); }
+  .pj-card { background: var(--surface); border: var(--card-border); border-radius: 22px; padding: 14px 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; }
+  .pj-head { display: flex; align-items: center; gap: 12px; color: var(--text); }
+  .pj-av { width: 40px; height: 40px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex: none; }
+  :root[data-theme="dark"] .pj-av { color: var(--line-c); }
+  .pj-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .pj-t b { font-size: 15.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pj-t span { font-size: 13.5px; color: var(--text-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pj-r { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; }
+  .pj-amt { font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .pj-days { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .pj-st { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .pj-st i { width: 7px; height: 7px; border-radius: 4px; flex: none; }
+  .pj-bar { height: 6px; border-radius: 3px; background: var(--line); display: flex; overflow: hidden; }
+  .pj-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 17px; }
+  .pj-foot > span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
+  .pj-foot b { color: var(--text); }
+  .pj-btn { flex: none; height: 40px; padding: 0 16px; border-radius: 20px; background: #16245C; color: #FFFFFF; border: none; font: 800 13.5px var(--font); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -513,7 +549,7 @@
   if (tg) { tg.ready(); tg.expand(); }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', leaks: false };
+  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', leaks: false };
   const memo = {};
   const charts = {};
   const screen = document.getElementById('screen');
@@ -1140,6 +1176,13 @@
     prefetchTabs();
   }
 
+  // значок пункта: done — выполненное действие (напоминание → оплата), find — находка, wait — ждём ответа
+  function feedIcon(type) {
+    if (type === 'done') return '<div class="rs-check">' + I('check', 13, 3.2) + '</div>';
+    if (type === 'wait') return '<div class="rs-check rs-wait">' + I('clock', 13, 2.6) + '</div>';
+    return '<div class="rs-check rs-find">!</div>';
+  }
+
   function drawToday() {
     const x = todayD.rise;
     if (!x) { screen.innerHTML = state('alert', 'Нет данных', 'Обновите бота до новой версии.'); return; }
@@ -1163,8 +1206,9 @@
         (runText ? '<div class="rs-note"><i style="background:' + LIGHT[ro.light] + '"></i><span>' + runText + '</span></div>' : '') +
       '</section>' +
       (rows.length ? '<section class="rs-card rs-rows">' + rows.join('') + '</section>' : '') +
-      (x.finds.length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>' + esc(x.product) + ' в этом месяце</b><a data-leaks>Подробнее</a></div>' +
-        x.finds.map(f => '<div class="rs-item"><div class="rs-check">' + I('check', 13, 3.2) + '</div><div class="rs-item-t"><b>' + esc(f.title) + '</b>' + (f.sub ? '<span>' + esc(f.sub) + '</span>' : '') + '</div></div>').join('') +
+      // «в этом месяце» — только если в журнале напоминаний за месяц есть события; иначе «заметил»
+      (x.finds.length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>' + esc(x.product) + (x.journalEvents ? ' в этом месяце' : ' заметил') + '</b><a data-leaks>Подробнее</a></div>' +
+        x.finds.map(f => '<div class="rs-item">' + feedIcon(f.type) + '<div class="rs-item-t"><b>' + esc(f.title) + '</b>' + (f.sub ? '<span>' + esc(f.sub) + '</span>' : '') + '</div></div>').join('') +
       '</section>' : '') +
     '</div>';
   }
@@ -1266,73 +1310,150 @@
     loadLeaksBox(refresh);
   }
 
-  // ================= ПРОЕКТЫ =================
-  // Проект = договор с покупателем. Цифры считает бот (projectsData): выставлено (счета),
-  // оплачено (платёжки и ПКО по договору), закрыто актами; сальдо сверено с 1210/3510 в 1С.
-  const PROJ_BADGE = { wait: 'b-risk', advance: 'b-ok', check: 'b-warn', work: 'b-ok', closed: '' };
-  function projBadge(p) {
-    const cls = PROJ_BADGE[p.status];
-    return '<span class="badge ' + cls + '"' + (cls ? '' : ' style="color:var(--hint)"') + '><i' + (cls ? '' : ' style="background:var(--hint)"') + '></i>' + esc(p.statusText) + '</span>';
+  // ================= ПРОЕКТЫ (RISE) =================
+  // Макет: design/rise-design/screens/NProjects.dc.html. Данные — projectsData() (бот), журнал напоминаний и этапы.
+  // Вкладки: Должны (долг клиента) / В работе (аванс, в работе, «проверить») / Закрыты.
+  const PJ_TABS = [['owe', 'Должны'], ['work', 'В работе'], ['closed', 'Закрыты']];
+  const pjTab = p => p.status === 'wait' ? 'owe' : p.status === 'closed' ? 'closed' : 'work';
+  // сумма договора: из подтверждённого графика, иначе — максимум из выставленного, закрытого актами и оплаченного
+  const pjBase = p => Math.max(p.schedule && p.schedule.confirmed && p.schedule.total ? p.schedule.total : 0, p.invoiced, p.acted, p.paid);
+  const daysWord = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней');
+  const initials2 = name => esc(initials(name));
+
+  // ближайший подтверждённый этап, который ещё не наступил
+  function nextStage(p) {
+    if (!p.schedule || !p.schedule.confirmed) return null;
+    const today = new Date().toISOString().slice(0, 10);
+    return p.schedule.stages.filter(st => st.status !== 'paid' && st.status !== 'overdue' && st.dateIso && st.dateIso >= today)
+      .sort((a, b) => a.dateIso < b.dateIso ? -1 : 1)[0] || null;
   }
-  function projCard(p) {
-    const share = p.paidShare == null ? null : Math.min(100, Math.max(0, p.paidShare));
-    const dates = [p.firstInvoice ? 'счёт ' + p.firstInvoice : '', p.lastPayment ? 'оплата ' + p.lastPayment : '', p.lastAct ? 'акт ' + p.lastAct : ''].filter(Boolean).join(' · ');
-    const sc = p.schedule;
-    const schedLine = !sc ? '' : !sc.confirmed ? '<div style="color:var(--warn);font-size:var(--fs-xs);margin-top:6px">Черновик графика из счетов — откройте и подтвердите</div>'
-      : '<div style="font-size:var(--fs-xs);margin-top:6px;color:var(--hint)">Этапы: оплачено ' + sc.stages.filter(s => s.status === 'paid').length + ' из ' + sc.stages.length +
-        (sc.overdue ? ' · <span style="color:var(--red)">просрочено ' + short(sc.overdue) + '</span>' : '') + (sc.due ? ' · ожидается ' + short(sc.due) : '') + '</div>';
-    return '<div class="contract click" data-proj="' + esc(p.key) + '">' +
-      '<div class="row-between" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">' +
-        '<div style="min-width:0"><div style="font-weight:600">' + esc(p.client) + '</div>' +
-        '<div style="color:var(--hint);font-size:var(--fs-sm)">Договор ' + esc(p.contract) + '</div></div>' + projBadge(p) + '</div>' +
-      (share != null ? '<div class="bar" style="margin-top:10px"><i style="width:' + Math.max(2, share) + '%;background:var(--green)"></i></div>' +
-        '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:4px">оплачено ' + share + '% из выставленного</div>' : '') +
-      '<div class="facts"><span>Выставлено <b class="num">' + short(p.invoiced) + '</b></span><span>Оплачено <b class="num">' + short(p.paid) + '</b></span>' +
-        '<span>Актами <b class="num">' + short(p.acted) + '</b></span>' +
-        (p.debt ? '<span>Долг <b class="num" style="color:var(--red)">' + short(p.debt) + '</b></span>' : '') +
-        (p.advance ? '<span>Аванс <b class="num">' + short(p.advance) + '</b></span>' : '') + '</div>' +
-      (dates ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:6px">' + dates + '</div>' : '') + schedLine +
-      (p.diff ? '<div class="banner" style="margin:8px 0 0">' + I('warn', 16) + '<span>Не сходится с 1С: по документам ' + fmt(p.saldo) + ', остаток 1210/3510 — <b class="num">' + fmt(p.balance1c) + '</b></span></div>' : '') +
-      (p.unpaidInvoice ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>Счёт на <b class="num">' + fmt(p.unpaidInvoice) + '</b> не оплачен и не закрыт актом. Проект отменён или клиент должен?</span></div>' : '') +
-      (p.unassigned ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>От этого клиента есть оплаты без договора на <b class="num">' + fmt(p.unassigned) + '</b> — возможно, долг уже оплачен</span></div>' : '') +
-      '</div>';
+
+  // строка статуса сбора: журнал напоминаний -> этап -> акт
+  function pjStatus(p) {
+    const r = p.reminders || {};
+    if (p.debt >= 1 && r.count) {
+      if (r.paidAfter >= 1) return ['var(--pos)', 'var(--pos)', 'После напоминания пришло ' + short(r.paidAfter)];
+      return ['var(--neg)', '#9F2420', 'Напоминали ' + r.count + ' ' + (r.count % 10 >= 2 && r.count % 10 <= 4 && (r.count % 100 < 10 || r.count % 100 >= 20) ? 'раза' : 'раз') + ' · ответа нет'];
+    }
+    const ns = nextStage(p);
+    if (ns) return ['var(--rise-bar-3)', 'var(--text-2)', 'Срок оплаты ' + ns.date];
+    if (p.debt >= 1 && p.actDays != null) return [p.overdue ? 'var(--neg)' : 'var(--rise-bar-3)', p.overdue ? '#9F2420' : 'var(--text-2)', 'Акт сдан ' + daysWord(p.actDays) + ' назад'];
+    if (p.status === 'advance') return ['var(--warn)', 'var(--warn)', 'Аванс получен' + (p.acted ? ', актами закрыто ' + short(p.acted) : ', актов нет')];
+    if (p.status === 'check') return ['var(--warn)', 'var(--warn)', 'Счёт не оплачен и без акта — проверить'];
+    if (p.status === 'closed') return ['var(--pos)', 'var(--text-2)', 'Оплачено и закрыто актами'];
+    return null;
   }
+
+  function pjCard(p) {
+    const base = pjBase(p) || 1;
+    const paidW = Math.min(100, p.paid / base * 100), redW = p.overdue ? Math.min(100 - paidW, p.debt / base * 100) : 0;
+    const st = pjStatus(p);
+    let right = '', under = '';
+    if (p.debt >= 1) {
+      right = '<span class="pj-amt" style="color:' + (p.overdue ? 'var(--neg)' : 'var(--text)') + '">' + short(p.debt) + '</span>';
+      under = p.overdue ? '<span class="pj-days" style="color:' + (p.actDays > 30 ? '#9F2420' : 'var(--warn)') + '">' + daysWord(p.actDays) + '</span>' : '<span class="pj-days" style="color:var(--pos)">в срок</span>';
+    } else if (p.advance >= 1) {
+      right = '<span class="pj-amt">' + short(p.advance) + '</span>'; under = '<span class="pj-days" style="color:var(--text-2)">аванс</span>';
+    } else if (p.status !== 'closed' && base - p.paid >= 1) {
+      right = '<span class="pj-amt">' + short(base - p.paid) + '</span>'; under = '<span class="pj-days" style="color:var(--text-2)">не оплачено</span>';
+    }
+    return '<div class="pj-card">' +
+      '<div class="pj-head click" data-proj="' + esc(p.key) + '"><div class="pj-av">' + initials2(p.client) + '</div>' +
+        '<div class="pj-t"><b>' + esc(p.client) + '</b><span>Договор ' + esc(p.contract) + '</span></div>' +
+        (right ? '<div class="pj-r">' + right + under + '</div>' : '') + '</div>' +
+      (st ? '<div class="pj-st" style="color:' + st[1] + '"><i style="background:' + st[0] + '"></i>' + esc(st[2]) + '</div>' : '') +
+      '<div class="pj-bar"><i style="width:' + paidW.toFixed(1) + '%;background:var(--rise-bar-1)"></i>' + (redW ? '<i style="width:' + redW.toFixed(1) + '%;background:var(--neg)"></i>' : '') + '</div>' +
+      '<div class="pj-foot"><span>оплачено <b>' + nb(mln(p.paid)) + '</b> из ' + nb(mln(base) + ' млн') + '</span>' +
+        (p.debt >= 1 && p.remindText ? '<button class="pj-btn" data-remind="' + esc(p.key) + '">' + I('send', 15) + 'Напомнить</button>' : '') + '</div>' +
+    '</div>';
+  }
+
   async function renderProjects(refresh) {
-    const shell = header('Проекты', 'договоры с покупателями');
-    screen.innerHTML = shell + skel(90, 46, 300);
+    const top = name => '<div class="pj-top"><span class="pj-title">Проекты</span>' + riseLogo(name) + '</div>';
+    const name = todayD && todayD.rise ? todayD.rise.product : '';
+    screen.innerHTML = '<div class="rs">' + top(name) + skel(220, 48, 200, 200) + '</div>';
     let d;
     try { d = await api({ api: 'projects' }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
+    catch (e) { screen.innerHTML = '<div class="rs">' + top(name) + errorState(e) + '</div>'; return; }
     if (S.tab !== 'projects') return;
     projData = d;
     setTimeout(afterProjects, 0);
-    const t = d.totals;
-    const filters = [['all', 'Все', t.count]].concat(Object.keys(d.statuses).map(s => [s, d.statuses[s], t.byStatus[s]]));
-    const list = d.projects.filter(p => S.projFilter === 'all' || p.status === S.projFilter);
-    const nc = d.noContract;
-    screen.innerHTML = header('Проекты', 'договоры с покупателями · обновлено ' + esc(d.updated)) +
-      '<div class="grid three fade-in">' +
-        stat('Долги', '<span class="' + (t.debt >= 1 ? 'red' : '') + '">' + short(t.debt) + '</span>', 'клиенты должны') +
-        stat('Авансы', short(t.advance), 'работа впереди') +
-        stat('Открыто', String(t.open), 'из ' + t.count + ' проектов') +
-      '</div>' +
-      '<div class="grid fade-in" style="margin-top:10px">' +
-        stat('Ожидается за ' + d.stagesDueDays + ' дней', short(t.stagesDue), 'по графикам этапов') +
-        stat('Просрочено', '<span class="' + (t.stagesOverdue >= 1 ? 'red' : '') + '">' + short(t.stagesOverdue) + '</span>', 'по графикам этапов') +
-      '</div>' +
-      (t.draftsPending ? '<div class="tip-text fade-in" style="margin-top:10px">Черновиков графиков ждут подтверждения: <b>' + t.draftsPending + '</b>. В итоги этапов они не входят — откройте проект и нажмите «Подтвердить черновик».</div>' : '') +
-      (d.stagesError ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Не удалось прочитать таблицу графиков: ' + esc(d.stagesError) + '</span></div>' : '') +
-      (t.unpaidCount ? '<div class="tip-text fade-in" style="margin-top:10px">Неоплаченные счета без актов: <b>' + t.unpaidCount + '</b> на сумму <b class="num">' + fmt(t.unpaidSum) + '</b> — в долги не входят, статус «Проверить».</div>' : '') +
-      (t.diffCount ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Не сходится с остатком в 1С: <b>' + t.diffCount + '</b> договор(ов), разница <b class="num">' + fmt(t.diffSum) + '</b></span></div>' : '') +
-      '<div class="chips" style="margin-top:12px">' + filters.map(f => '<button class="chip' + (f[0] === S.projFilter ? ' active' : '') + '" data-pf="' + f[0] + '">' + esc(f[1]) + ' · ' + f[2] + '</button>').join('') + '</div>' +
-      '<div class="card fade-in">' + (list.length ? list.map(projCard).join('') : '<div class="empty">Нет проектов с таким статусом</div>') + '</div>' +
-      ((d.outside.debt || d.outside.advance) ? '<div class="tip-text fade-in">По договорам вне проектов (вид «Прочее» или «Без договора») в 1С ещё: долг ' + short(d.outside.debt) + ', авансы ' + short(d.outside.advance) + '.</div>' : '') +
-      '<div id="nocontract"></div>' + sec('Оплаты без договора', nc.count ? nc.count + ' · ' + short(nc.total) : '') +
-      '<div class="card fade-in">' + (nc.count ? nc.list.map(x =>
-        '<div class="row">' + avatar(x.client) + '<div class="info"><div class="n">' + esc(x.client) + '</div><div class="s">' + esc(x.date) + ' · ' + esc(x.doc) + '</div></div>' +
-        '<div class="right num">' + short(x.sum) + '</div></div>').join('') : '<div class="empty">Все оплаты разнесены по договорам</div>') + '</div>' +
-      (nc.count ? '<div class="tip-text fade-in">Эти поступления нужно разнести по договорам — передайте список бухгалтеру.</div>' : '') +
-      '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="projects">' + I('download', 18) + 'Excel в чат</button></div>';
+    const P = d.projects;
+    const owe = P.reduce((s, p) => s + p.debt, 0) + (d.outside ? d.outside.debt : 0); // как на «Сегодня»: все долги по 1210/3510
+    const overdue = P.reduce((s, p) => s + (p.overdue ? p.debt : 0), 0);
+    const inTime = P.reduce((s, p) => s + (!p.overdue ? p.debt : 0), 0);
+    const outside = d.outside ? d.outside.debt : 0;
+    // «Ждём до …»: ближайший подтверждённый этап
+    const waits = P.map(p => ({ p, st: nextStage(p) })).filter(x => x.st).sort((a, b) => a.st.dateIso < b.st.dateIso ? -1 : 1);
+    const w0 = waits[0];
+    // «В работе»: открытые договоры (вкладка «В работе»)
+    // в плитку не берём «Проверить» (неоплаченный счёт без акта — возможно, проект отменён); во вкладке они есть
+    const work = P.filter(p => pjTab(p) === 'work' && p.status !== 'check');
+    const workSum = work.reduce((s, p) => s + pjBase(p), 0), workUnpaid = work.reduce((s, p) => s + Math.max(0, pjBase(p) - p.paid), 0);
+    const tiles = [];
+    const MGEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    const dWords = ru => Number(ru.slice(0, 2)) + ' ' + MGEN[Number(ru.slice(3, 5)) - 1];
+    if (w0) tiles.push('<div class="pj-tile"><span>Ждём до ' + esc(dWords(w0.st.date)) + '</span><b>' + short(w0.st.remain) + '</b><small>' + esc(w0.p.client) + '</small></div>');
+    if (work.length) tiles.push('<div class="pj-tile"><span>В работе</span><b>' + short(workSum) + '</b><small>' + work.length + ' ' + (work.length % 10 === 1 && work.length % 100 !== 11 ? 'проект' : work.length % 10 >= 2 && work.length % 10 <= 4 && (work.length % 100 < 10 || work.length % 100 >= 20) ? 'проекта' : 'проектов') + '<br>не оплачено ' + nb(mln(workUnpaid) + ' млн') + '</small></div>');
+    const counts = { owe: 0, work: 0, closed: 0 };
+    P.forEach(p => counts[pjTab(p)]++);
+    if (!counts[S.pjTab] && counts.owe) S.pjTab = 'owe';
+    const list = P.filter(p => pjTab(p) === S.pjTab)
+      .sort((a, b) => S.pjTab === 'owe' ? (b.overdue - a.overdue) || (b.debt - a.debt) : (pjBase(b) - b.paid) - (pjBase(a) - a.paid) || pjBase(b) - pjBase(a));
+    screen.innerHTML = '<div class="rs fade-in">' + top(todayD && todayD.rise ? todayD.rise.product : '') +
+      (owe >= 1 ? '<section class="rs-card pj-main"><span class="rs-label">Вам должны</span><span class="rs-big">' + short(owe) + '</span>' +
+        '<div class="rs-split"><div style="flex:' + overdue + ';background:var(--neg)"></div><div style="flex:' + (inTime + outside) + ';background:var(--rise-bar-3)"></div></div>' +
+        '<div class="pj-split-l">' + (overdue >= 1 ? '<span style="color:var(--neg)">просрочено ' + nb(mln(overdue) + ' млн') + '</span>' : '<span></span>') +
+          '<span>' + [inTime >= 1 ? 'в срок ' + nb(mln(inTime)) : '', outside >= 1 ? 'вне проектов ' + nb(mln(outside)) : ''].filter(Boolean).join(' · ') + (inTime + outside >= 1 ? ' млн' : '') + '</span></div>' +
+        (tiles.length ? '<div class="pj-tiles' + (tiles.length === 1 ? ' one' : '') + '">' + tiles.join('') + '</div>' : '') +
+      '</section>' : '') +
+      '<div class="pj-seg">' + PJ_TABS.map(t => '<button class="' + (S.pjTab === t[0] ? 'on' : '') + '" data-pjt="' + t[0] + '">' + t[1] + ' · ' + counts[t[0]] + '</button>').join('') + '</div>' +
+      (list.length ? list.map(pjCard).join('') : '<div class="rs-card" style="padding:18px"><div class="empty">Здесь пока пусто</div></div>') +
+    '</div>';
+  }
+
+  // ---------- шторка «Напомнить» (минимальная: один тон). Каждое нажатие — в журнал напоминаний ----------
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  function openRemind(key) {
+    const p = findProj(key); if (!p) return;
+    haptic();
+    openSheet(sheetHead('Напомнить', esc(p.client) + ' · долг ' + short(p.debt)) +
+      '<div class="card"><div id="rmText" style="white-space:pre-wrap;user-select:text;-webkit-user-select:text;line-height:1.5">' + esc(p.remindText) + '</div></div>' +
+      '<div class="actions"><button class="btn" data-rmwa="' + esc(key) + '">' + I('send', 18) + 'Открыть WhatsApp</button>' +
+      '<button class="btn secondary" data-rmcopy="' + esc(key) + '">' + I('file', 18) + 'Скопировать текст</button></div>' +
+      '<div class="tip-text">Чат выбираете сами в WhatsApp. Напоминание записывается в журнал — на карточке будет видно, сколько раз напоминали.</div>');
+  }
+  async function logRemind(key, channel) {
+    try { await api({ api: 'remind_log', contract: key, channel }, { action: true }); }
+    catch (e) { toast('Не получилось записать в журнал'); return; }
+    [JSON.stringify({ api: 'projects' }), JSON.stringify({ api: 'today' })].forEach(k => { delete memo[k]; });
+    if (S.tab === 'projects') renderProjects(true);
+  }
+  function onProjects(t, ds) {
+    if (ds.pjt) { if (ds.pjt !== S.pjTab) { haptic(); S.pjTab = ds.pjt; render(false, true); } return true; }
+    if (ds.remind) { openRemind(ds.remind); return true; }
+    if (ds.rmwa) {
+      const p = findProj(ds.rmwa); if (!p) return true;
+      const url = 'https://wa.me/?text=' + encodeURIComponent(p.remindText);
+      if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
+      closeSheet(); logRemind(ds.rmwa, 'whatsapp'); return true;
+    }
+    if (ds.rmcopy) {
+      const p = findProj(ds.rmcopy); if (!p) return true;
+      copyText(p.remindText).then(ok => {
+        if (!ok) { const el = document.getElementById('rmText'); if (el) { const r = document.createRange(); r.selectNodeContents(el); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r); } toast('Выделили текст — скопируйте его'); }
+        else { closeSheet(); toast('Текст скопирован'); }
+        logRemind(ds.rmcopy, 'copy');
+      });
+      return true;
+    }
+    return false;
   }
 
   // ---------- карточка проекта и график оплат по этапам ----------
@@ -1575,9 +1696,10 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-act],[data-tdo],[data-tdone],[data-tdmore],[data-tdcopy]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
+    if (onProjects(t, ds)) return;
     if (onStages(t, ds)) return;
     if (ds.mode) { if (ds.mode !== S.mode) { haptic(); S.mode = ds.mode; render(); } return; }
     if (ds.step) { haptic(); S.offset[S.mode] += Number(ds.step); render(); return; }
@@ -1585,7 +1707,6 @@
     if (ds.sheet) return showSheet(ds.sheet);
     if (ds.pp) { if (ds.pp !== S.payPeriod) { haptic(); S.payPeriod = ds.pp; render(); } return; }
     if (ds.cf) { haptic(); S.clientFilter = ds.cf; render(); return; }
-    if (ds.pf) { if (ds.pf !== S.projFilter) { haptic(); S.projFilter = ds.pf; render(false, true); } return; }
     if (ds.client) return openClient(ds.client);
     if (ds.go) { haptic(); return goTab(ds.go); }
     if ('payroll' in ds) { haptic(); S.payroll = true; return render(); }
