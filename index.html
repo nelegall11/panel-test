@@ -448,6 +448,9 @@
   .td-chart-wrap { position: relative; }
   .td-lbl { position: absolute; font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; transform: translateY(-150%); }
   .td-lbl.td-up { color: var(--td-accent); }
+  .td-step { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--surface); border: 2px solid var(--td-accent); }
+  .td-sum { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--hint); line-height: 1.6; }
+  .td-sum b { color: var(--text); font-weight: 650; }
   .td-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--hint); margin-top: 6px; }
   .td-chart-notes { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--text-2); }
   .td-note-neg { color: var(--neg); font-weight: 600; }
@@ -1119,11 +1122,20 @@
     const y0 = Y(0);
     const zx = f.zeroDay != null && f.zeroDay <= n ? X(f.zeroDay) : null;
     const lastWith = withPts[withPts.length - 1][1];
-    // подписи: сколько сейчас и самая крупная ожидаемая оплата
-    const big = f.events.slice().sort((a, b) => b.amount - a.amount)[0];
+    // итог: те же числа, что считает бот (старт − расход × дни + все поступления)
+    const incoming = f.incoming != null ? f.incoming : f.events.reduce((s, e) => s + e.amount, 0);
+    const spend = f.spend != null ? f.spend : f.burn * n;
+    const end = f.end != null ? f.end : lastWith;
+    // подписи: сколько сейчас и сколько всего придёт (все ступеньки, а не одна)
     const pct = v => (v / W * 100).toFixed(1) + '%', top = v => (Number(Y(v)) / H * 100).toFixed(1) + '%';
+    const first = f.events[0];
+    const steps = f.events.map(e => {
+      const after = withPts.filter(p => p[0] === e.day).pop();
+      return '<i class="td-step" style="left:' + pct(Number(X(e.day))) + ';top:' + top(after[1]) + '" title="+' + short(e.amount) + '"></i>';
+    }).join('');
     const labels = '<span class="td-lbl" style="left:0;top:' + top(f.start) + '">' + short(f.start) + '</span>' +
-      (big ? '<span class="td-lbl td-up" style="left:' + pct(Number(X(big.day)) - 4) + ';top:' + top(hi) + '">+' + short(big.amount) + '</span>' : '');
+      (first ? '<span class="td-lbl td-up" style="left:' + pct(Number(X(first.day)) - 4) + ';top:' + top(hi) + '">+' + short(incoming) +
+        (f.events.length > 1 ? ' · ' + f.events.length + ' ' + (f.events.length < 5 ? 'оплаты' : 'оплат') : '') + '</span>' : '') + steps;
     return '<div class="td-chart-wrap">' + labels + '<svg class="td-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<rect x="0" y="' + y0 + '" width="' + W + '" height="' + (H - padB - y0) + '" class="td-neg"/>' +
       '<line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" class="td-zero"/>' +
@@ -1136,7 +1148,8 @@
       '<div class="td-axis"><span>сегодня</span><span>' + esc(f.midLabel || '') + '</span><span>' + esc(f.endLabel) + '</span></div>' +
       '<div class="td-chart-notes">' +
         (f.zeroLabel ? '<span class="td-note-neg">' + nb('деньги кончатся ~' + esc(f.zeroLabel)) + '</span>' : '') +
-        '<span>' + nb('через ' + f.days + ' дн. ' + short(lastWith)) + '</span></div>';
+        '<span>' + nb('через ' + f.days + ' дн. ' + short(end)) + '</span></div>' +
+      '<div class="td-sum">' + nb(short(f.start)) + ' − ' + nb(short(spend) + ' расход') + ' + ' + nb(short(incoming) + ' поступления') + ' = <b>' + nb(short(end)) + '</b></div>';
   }
 
   function tdAction(a, i) {
