@@ -1026,7 +1026,7 @@
   // ================= ПРОЕКТЫ =================
   // Проект = договор с покупателем. Цифры считает бот (projectsData): выставлено (счета),
   // оплачено (платёжки и ПКО по договору), закрыто актами; сальдо сверено с 1210/3510 в 1С.
-  const PROJ_BADGE = { wait: 'b-risk', advance: 'b-warn', work: 'b-ok', closed: '' };
+  const PROJ_BADGE = { wait: 'b-risk', advance: 'b-ok', check: 'b-warn', work: 'b-ok', closed: '' };
   function projBadge(p) {
     const cls = PROJ_BADGE[p.status];
     return '<span class="badge ' + cls + '"' + (cls ? '' : ' style="color:var(--hint)"') + '><i' + (cls ? '' : ' style="background:var(--hint)"') + '></i>' + esc(p.statusText) + '</span>';
@@ -1046,6 +1046,7 @@
         (p.advance ? '<span>Аванс <b class="num">' + short(p.advance) + '</b></span>' : '') + '</div>' +
       (dates ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:6px">' + dates + '</div>' : '') +
       (p.diff ? '<div class="banner" style="margin:8px 0 0">' + I('warn', 16) + '<span>Не сходится с 1С: по документам ' + fmt(p.saldo) + ', остаток 1210/3510 — <b class="num">' + fmt(p.balance1c) + '</b></span></div>' : '') +
+      (p.unpaidInvoice ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>Счёт на <b class="num">' + fmt(p.unpaidInvoice) + '</b> не оплачен и не закрыт актом. Проект отменён или клиент должен?</span></div>' : '') +
       (p.unassigned ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>От этого клиента есть оплаты без договора на <b class="num">' + fmt(p.unassigned) + '</b> — возможно, долг уже оплачен</span></div>' : '') +
       '</div>';
   }
@@ -1066,6 +1067,7 @@
         stat('Авансы', short(t.advance), 'работа впереди') +
         stat('Открыто', String(t.open), 'из ' + t.count + ' проектов') +
       '</div>' +
+      (t.unpaidCount ? '<div class="tip-text fade-in" style="margin-top:10px">Неоплаченные счета без актов: <b>' + t.unpaidCount + '</b> на сумму <b class="num">' + fmt(t.unpaidSum) + '</b> — в долги не входят, статус «Проверить».</div>' : '') +
       (t.diffCount ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Не сходится с остатком в 1С: <b>' + t.diffCount + '</b> договор(ов), разница <b class="num">' + fmt(t.diffSum) + '</b></span></div>' : '') +
       '<div class="chips" style="margin-top:12px">' + filters.map(f => '<button class="chip' + (f[0] === S.projFilter ? ' active' : '') + '" data-pf="' + f[0] + '">' + esc(f[1]) + ' · ' + f[2] + '</button>').join('') + '</div>' +
       '<div class="card fade-in">' + (list.length ? list.map(projCard).join('') : '<div class="empty">Нет проектов с таким статусом</div>') + '</div>' +
