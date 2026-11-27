@@ -1034,9 +1034,13 @@
   function projCard(p) {
     const share = p.paidShare == null ? null : Math.min(100, Math.max(0, p.paidShare));
     const dates = [p.firstInvoice ? 'счёт ' + p.firstInvoice : '', p.lastPayment ? 'оплата ' + p.lastPayment : '', p.lastAct ? 'акт ' + p.lastAct : ''].filter(Boolean).join(' · ');
-    return '<div class="contract">' +
+    const sc = p.schedule;
+    const schedLine = !sc ? '' : !sc.confirmed ? '<div style="color:var(--warn);font-size:var(--fs-xs);margin-top:6px">Черновик графика из счетов — откройте и подтвердите</div>'
+      : '<div style="font-size:var(--fs-xs);margin-top:6px;color:var(--hint)">Этапы: оплачено ' + sc.stages.filter(s => s.status === 'paid').length + ' из ' + sc.stages.length +
+        (sc.overdue ? ' · <span style="color:var(--red)">просрочено ' + short(sc.overdue) + '</span>' : '') + (sc.due ? ' · ожидается ' + short(sc.due) : '') + '</div>';
+    return '<div class="contract click" data-proj="' + esc(p.key) + '">' +
       '<div class="row-between" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">' +
-        '<div class="click" data-client="' + esc(p.clientKey) + '" style="min-width:0"><div style="font-weight:600">' + esc(p.client) + '</div>' +
+        '<div style="min-width:0"><div style="font-weight:600">' + esc(p.client) + '</div>' +
         '<div style="color:var(--hint);font-size:var(--fs-sm)">Договор ' + esc(p.contract) + '</div></div>' + projBadge(p) + '</div>' +
       (share != null ? '<div class="bar" style="margin-top:10px"><i style="width:' + Math.max(2, share) + '%;background:var(--green)"></i></div>' +
         '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:4px">оплачено ' + share + '% из выставленного</div>' : '') +
@@ -1044,7 +1048,7 @@
         '<span>Актами <b class="num">' + short(p.acted) + '</b></span>' +
         (p.debt ? '<span>Долг <b class="num" style="color:var(--red)">' + short(p.debt) + '</b></span>' : '') +
         (p.advance ? '<span>Аванс <b class="num">' + short(p.advance) + '</b></span>' : '') + '</div>' +
-      (dates ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:6px">' + dates + '</div>' : '') +
+      (dates ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:6px">' + dates + '</div>' : '') + schedLine +
       (p.diff ? '<div class="banner" style="margin:8px 0 0">' + I('warn', 16) + '<span>Не сходится с 1С: по документам ' + fmt(p.saldo) + ', остаток 1210/3510 — <b class="num">' + fmt(p.balance1c) + '</b></span></div>' : '') +
       (p.unpaidInvoice ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>Счёт на <b class="num">' + fmt(p.unpaidInvoice) + '</b> не оплачен и не закрыт актом. Проект отменён или клиент должен?</span></div>' : '') +
       (p.unassigned ? '<div class="banner" style="margin:8px 0 0">' + I('alert', 16) + '<span>От этого клиента есть оплаты без договора на <b class="num">' + fmt(p.unassigned) + '</b> — возможно, долг уже оплачен</span></div>' : '') +
@@ -1057,6 +1061,7 @@
     try { d = await api({ api: 'projects' }, { refresh }); }
     catch (e) { screen.innerHTML = shell + errorState(e); return; }
     if (S.tab !== 'projects') return;
+    projData = d;
     const t = d.totals;
     const filters = [['all', 'Все', t.count]].concat(Object.keys(d.statuses).map(s => [s, d.statuses[s], t.byStatus[s]]));
     const list = d.projects.filter(p => S.projFilter === 'all' || p.status === S.projFilter);
@@ -1067,6 +1072,12 @@
         stat('Авансы', short(t.advance), 'работа впереди') +
         stat('Открыто', String(t.open), 'из ' + t.count + ' проектов') +
       '</div>' +
+      '<div class="grid fade-in" style="margin-top:10px">' +
+        stat('Ожидается за ' + d.stagesDueDays + ' дней', short(t.stagesDue), 'по графикам этапов') +
+        stat('Просрочено', '<span class="' + (t.stagesOverdue >= 1 ? 'red' : '') + '">' + short(t.stagesOverdue) + '</span>', 'по графикам этапов') +
+      '</div>' +
+      (t.draftsPending ? '<div class="tip-text fade-in" style="margin-top:10px">Черновиков графиков ждут подтверждения: <b>' + t.draftsPending + '</b>. В итоги этапов они не входят — откройте проект и нажмите «Подтвердить черновик».</div>' : '') +
+      (d.stagesError ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Не удалось прочитать таблицу графиков: ' + esc(d.stagesError) + '</span></div>' : '') +
       (t.unpaidCount ? '<div class="tip-text fade-in" style="margin-top:10px">Неоплаченные счета без актов: <b>' + t.unpaidCount + '</b> на сумму <b class="num">' + fmt(t.unpaidSum) + '</b> — в долги не входят, статус «Проверить».</div>' : '') +
       (t.diffCount ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Не сходится с остатком в 1С: <b>' + t.diffCount + '</b> договор(ов), разница <b class="num">' + fmt(t.diffSum) + '</b></span></div>' : '') +
       '<div class="chips" style="margin-top:12px">' + filters.map(f => '<button class="chip' + (f[0] === S.projFilter ? ' active' : '') + '" data-pf="' + f[0] + '">' + esc(f[1]) + ' · ' + f[2] + '</button>').join('') + '</div>' +
@@ -1078,6 +1089,126 @@
         '<div class="right num">' + short(x.sum) + '</div></div>').join('') : '<div class="empty">Все оплаты разнесены по договорам</div>') + '</div>' +
       (nc.count ? '<div class="tip-text fade-in">Эти поступления нужно разнести по договорам — передайте список бухгалтеру.</div>' : '') +
       '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="projects">' + I('download', 18) + 'Excel в чат</button></div>';
+  }
+
+  // ---------- карточка проекта и график оплат по этапам ----------
+  // График хранится в Google Таблице бота (лист «Этапы»). Черновик — из комментариев счетов «N% от S».
+  let projData = null, projOpen = null, stageDraft = null;
+  const STAGE_BADGE = { paid: 'b-ok', partial: 'b-warn', expected: '', overdue: 'b-risk' };
+  const inputCss = 'width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:16px';
+  const findProj = key => projData && projData.projects.find(p => p.key === key);
+
+  function stageBadge(s) {
+    const cls = STAGE_BADGE[s.status];
+    return '<span class="badge ' + cls + '"' + (cls ? '' : ' style="color:var(--hint)"') + '><i' + (cls ? '' : ' style="background:var(--hint)"') + '></i>' + esc(s.statusText) + '</span>';
+  }
+  function stagesBlock(p) {
+    const s = p.schedule;
+    if (!s) return '<div class="card"><h2>Этапы оплаты</h2><div class="empty">Графика оплат пока нет</div>' +
+      '<div class="actions one" style="margin-top:8px"><button class="btn" data-sedit>' + I('file', 18) + 'Добавить график</button></div></div>';
+    return '<div class="card"><h2>Этапы оплаты' + (s.confirmed ? '' : ' <small style="color:var(--warn)">черновик — не подтверждён</small>') + '</h2>' +
+      (s.confirmed ? '' : '<div style="color:var(--hint);font-size:var(--fs-sm);margin-bottom:8px">Собран из комментариев счетов («N% от S»). Плановая дата этапа — дата счёта. Проверьте и подтвердите.</div>') +
+      '<div class="line bold" style="border-top:none"><span>Сумма договора</span><span class="num">' + (s.total ? fmt(s.total) : '—') + '</span></div>' +
+      s.stages.map(st => {
+        const pct = st.amount ? Math.min(100, Math.round(st.paid / st.amount * 100)) : 0;
+        return '<div class="contract">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><div style="font-weight:600">' + esc(st.name) + '</div>' +
+          '<div style="color:var(--hint);font-size:var(--fs-xs)">' + (st.date ? 'оплата до ' + esc(st.date) : 'дата не указана') + '</div></div>' + stageBadge(st) + '</div>' +
+          '<div class="bar" style="margin-top:8px"><i style="width:' + Math.max(2, pct) + '%;background:' + (st.status === 'overdue' ? 'var(--red)' : 'var(--green)') + '"></i></div>' +
+          '<div class="facts"><span>Этап <b class="num">' + fmt(st.amount) + '</b></span><span>Оплачено <b class="num">' + fmt(st.paid) + '</b></span>' +
+          (st.remain ? '<span>Осталось <b class="num"' + (st.status === 'overdue' ? ' style="color:var(--red)"' : '') + '>' + fmt(st.remain) + '</b></span>' : '') + '</div></div>';
+      }).join('') +
+      (s.mismatch ? '<div class="banner" style="margin:10px 0 0">' + I('warn', 16) + '<span>Сумма этапов ' + (s.mismatch > 0 ? 'больше' : 'меньше') + ' суммы договора на <b class="num">' + fmt(Math.abs(s.mismatch)) + '</b></span></div>' : '') +
+      (s.extra ? '<div class="banner" style="margin:10px 0 0">' + I('alert', 16) + '<span>Оплачено сверх графика: <b class="num">' + fmt(s.extra) + '</b></span></div>' : '') +
+      '<div class="actions' + (s.confirmed ? ' one' : '') + '" style="margin-top:12px">' +
+        (s.confirmed ? '' : '<button class="btn" data-sconfirm>' + I('check', 18) + 'Подтвердить черновик</button>') +
+        '<button class="btn secondary" data-sedit>' + I('file', 18) + 'Изменить</button></div>' +
+      (s.updated ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:8px">сохранено ' + esc(s.updated) + '</div>' : '') + '</div>';
+  }
+  function openProject(key) {
+    const p = findProj(key);
+    if (!p) return;
+    projOpen = key; stageDraft = null;
+    const rows = [{ name: 'Выставлено', value: fmt(p.invoiced) }, { name: 'Оплачено', value: fmt(p.paid) }, { name: 'Закрыто актами', value: fmt(p.acted) }];
+    if (p.debt) rows.push({ name: 'Долг клиента', value: fmt(p.debt), bold: true, color: 'var(--red)' });
+    else if (p.advance) rows.push({ name: 'Аванс клиента', note: 'работа ещё должна быть сделана', value: fmt(p.advance), bold: true });
+    openSheet(sheetHead(p.client, 'Договор ' + esc(p.contract) + ' · ' + esc(p.statusText)) + lines(rows) + stagesBlock(p) +
+      '<div class="actions one"><button class="btn secondary" data-client="' + esc(p.clientKey) + '">Карточка клиента' + I('right', 18, 2.2) + '</button></div>');
+  }
+
+  // ----- редактор графика -----
+  const numText = n => n == null ? '' : Math.round(n).toLocaleString('ru-RU').replace(/[\s,]/g, ' ');
+  function editorRow(st, i) {
+    const val = st.amount != null ? numText(st.amount) : st.percent != null ? String(st.percent).replace('.', ',') + '%' : '';
+    return '<div class="contract" data-srow>' +
+      '<div style="display:flex;gap:8px;align-items:center"><input data-f="name" style="' + inputCss + '" placeholder="Название этапа" value="' + esc(st.name || 'Этап ' + (i + 1)) + '">' +
+      '<button class="icon-btn" data-sdel="' + i + '" aria-label="Удалить этап">' + I('close', 16, 2.2) + '</button></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">' +
+      '<input data-f="value" inputmode="decimal" style="' + inputCss + '" placeholder="50% или 2 500 000" value="' + esc(val) + '">' +
+      '<input data-f="date" type="date" style="' + inputCss + '" value="' + esc(st.dateIso || st.date || '') + '"></div></div>';
+  }
+  function openEditor() {
+    const p = findProj(projOpen);
+    if (!p) return;
+    if (!stageDraft) {
+      const s = p.schedule;
+      stageDraft = { total: s ? s.total : null, stages: s ? s.stages.map(st => ({ name: st.name, percent: st.percent, amount: st.percent == null ? st.amount : null, dateIso: st.dateIso })) : [{ name: 'Аванс', percent: 50, amount: null, dateIso: '' }, { name: 'Окончательный расчёт', percent: 50, amount: null, dateIso: '' }] };
+    }
+    openSheet(sheetHead('График оплат', esc(p.client) + ' · ' + esc(p.contract)) +
+      '<div class="card"><div style="color:var(--hint);font-size:var(--fs-sm);margin-bottom:6px">Сумма договора, ₸</div>' +
+      '<input id="sTotal" inputmode="decimal" style="' + inputCss + '" placeholder="например, 5 000 000" value="' + esc(numText(stageDraft.total)) + '"></div>' +
+      '<div class="card"><h2>Этапы</h2><div style="color:var(--hint);font-size:var(--fs-sm)">Этап — в процентах («30%») или суммой («1 500 000»). Оплаты из 1С закрывают этапы по порядку.</div>' +
+      stageDraft.stages.map(editorRow).join('') +
+      '<div class="actions one" style="margin-top:10px"><button class="btn secondary" data-sadd>+ Добавить этап</button></div></div>' +
+      '<div class="actions"><button class="btn" data-ssave>' + I('check', 18) + 'Сохранить</button><button class="btn secondary" data-scancel>Отмена</button></div>');
+  }
+  // прочитать поля редактора в stageDraft
+  function readEditor() {
+    const tot = document.getElementById('sTotal');
+    if (!tot) return;
+    const n = v => { const x = Number(String(v).replace(/[\s ₸]/g, '').replace(',', '.')); return v.trim() && isFinite(x) ? x : null; };
+    stageDraft.total = n(tot.value);
+    stageDraft.stages = [...document.querySelectorAll('#sheet [data-srow]')].map(r => {
+      const v = r.querySelector('[data-f="value"]').value.trim();
+      const isPct = v.endsWith('%');
+      return { name: r.querySelector('[data-f="name"]').value.trim(), percent: isPct ? n(v.slice(0, -1)) : null, amount: isPct ? null : n(v), dateIso: r.querySelector('[data-f="date"]').value };
+    });
+  }
+  async function saveStages(btn, sched) {
+    haptic('medium');
+    const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+    try {
+      const data = { total: sched.total, stages: sched.stages.map(s => ({ name: s.name, percent: s.percent, amount: s.amount, date: s.dateIso || '' })) };
+      const fresh = await api({ api: 'stages_save', contract: projOpen, data: JSON.stringify(data) }, { action: true });
+      const key = JSON.stringify({ api: 'projects' });
+      memo[key] = fresh; lsSet(key, fresh); projData = fresh;
+      toast('График сохранён');
+      if (S.tab === 'projects') renderProjects(false);
+      openProject(projOpen);
+    } catch (e) {
+      toast(e.res && e.res.message ? e.res.message : 'Не получилось сохранить');
+      btn.disabled = false; btn.innerHTML = old;
+    }
+  }
+  function onStages(t, ds) {
+    if ('proj' in ds) { haptic(); openProject(ds.proj); return true; }
+    if ('sedit' in ds) { haptic(); stageDraft = null; openEditor(); return true; }
+    if ('sadd' in ds) { readEditor(); stageDraft.stages.push({ name: 'Этап ' + (stageDraft.stages.length + 1), percent: null, amount: null, dateIso: '' }); openEditor(); return true; }
+    if ('sdel' in ds) { readEditor(); stageDraft.stages.splice(Number(ds.sdel), 1); openEditor(); return true; }
+    if ('scancel' in ds) { openProject(projOpen); return true; }
+    if ('ssave' in ds) {
+      readEditor();
+      const bad = stageDraft.stages.findIndex(s => s.percent == null && s.amount == null);
+      if (bad !== -1) { toast('Этап ' + (bad + 1) + ': укажите процент или сумму'); return true; }
+      if (stageDraft.stages.some(s => s.percent != null) && !stageDraft.total) { toast('Для этапов в процентах укажите сумму договора'); return true; }
+      saveStages(t, stageDraft); return true;
+    }
+    if ('sconfirm' in ds) {
+      const s = findProj(projOpen).schedule;
+      saveStages(t, { total: s.total, stages: s.stages.map(st => ({ name: st.name, percent: st.percent, amount: st.percent == null ? st.amount : null, dateIso: st.dateIso })) });
+      return true;
+    }
+    return false;
   }
 
   // ================= ЗАПАС ПРОЧНОСТИ (внутри «Денег») =================
@@ -1188,9 +1319,10 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
+    if (onStages(t, ds)) return;
     if (ds.mode) { if (ds.mode !== S.mode) { haptic(); S.mode = ds.mode; render(); } return; }
     if (ds.step) { haptic(); S.offset[S.mode] += Number(ds.step); render(); return; }
     if (ds.month) { const a = ds.month.split(','); return openMonth(a[0], a[1]); }
