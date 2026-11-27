@@ -430,7 +430,7 @@
   if (tg) { tg.ready(); tg.expand(); }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  const S = { tab: 'home', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all' };
+  const S = { tab: 'home', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', leaks: false };
   const memo = {};
   const charts = {};
   const screen = document.getElementById('screen');
@@ -993,7 +993,65 @@
   }
 
   // ================= ДЕНЬГИ =================
+  // ================= ГДЕ УТЕКАЮТ ДЕНЬГИ (из «Денег») =================
+  // Цифры считает бот (leaksData): расходы против среднего за 6 мес., крупные платежи новым получателям, подотчёт.
+  const signalRow = s => '<div class="row">' + iconBox(s.kind === 'advance' ? 'users' : s.kind === 'oneoff' ? 'out' : 'up', 'orange') +
+    '<div class="info"><div class="n" style="white-space:normal">' + esc(s.text) + '</div></div></div>';
+  function leaksTeaser(d) {
+    return sec('Где утекают деньги', d.signals.length ? 'сигналов: ' + d.signalsAll : '') +
+      '<div class="card fade-in click" data-leaks>' + (d.signals.length ? d.signals.map(signalRow).join('') : '<div class="empty">Необычных трат не нашлось</div>') +
+      '<div class="meta" style="margin-top:8px"><span>Подотчёт: не отчитано <b class="num">' + short(d.advance.unreported) + '</b></span><span class="chev">' + I('right', 16, 2.2) + '</span></div></div>';
+  }
+  async function loadLeaksBox(refresh) {
+    const box = document.getElementById('leaksBox');
+    if (!box) return;
+    try {
+      const d = await api({ api: 'leaks' }, { prefetch: !refresh, refresh });
+      const el = document.getElementById('leaksBox');
+      if (el && S.tab === 'money' && !S.leaks) el.innerHTML = leaksTeaser(d);
+    } catch (e) { /* блок необязательный */ }
+  }
+  async function renderLeaks(refresh) {
+    const shell = header('Где утекают деньги', 'загрузка из 1С…', { back: 'Деньги' });
+    screen.innerHTML = shell + skel(120, 160, 200);
+    updateBack();
+    let d;
+    try { d = await api({ api: 'leaks' }, { refresh }); }
+    catch (e) { screen.innerHTML = shell + errorState(e); return; }
+    if (S.tab !== 'money' || !S.leaks) return;
+    const a = d.advance, R = d.rules;
+    const monthCard = m => {
+      const rows = m.categories.filter(c => c.cur || c.avg);
+      const items = m.items.filter(c => c.cur || c.avg);
+      const row = c => '<div class="line"><span>' + esc(c.name) + '<small>обычно ' + short(c.avg) + '</small></span>' +
+        '<span class="num" style="' + (c.flag ? 'color:var(--red)' : '') + '">' + short(c.cur) + (c.flag ? ' · +' + short(c.over) : '') + '</span></div>';
+      return sec('Расходы в ' + esc(m.inLabel), 'против среднего за ' + R.base + ' мес.') +
+        '<div class="card fade-in">' + (rows.length ? rows.map(row).join('') : '<div class="empty">Расходов нет</div>') + '</div>' +
+        (items.length ? '<div class="card fade-in"><h2>По статьям ДДС</h2>' + items.map(row).join('') + '</div>' : '');
+    };
+    screen.innerHTML = header('Где утекают деньги', 'обновлено ' + esc(d.updated), { back: 'Деньги' }) +
+      sec('Главное') +
+      '<div class="card fade-in">' + (d.signals.length ? d.signals.map(signalRow).join('') : '<div class="empty">Необычных трат не нашлось</div>') + '</div>' +
+      sec('Подотчёт', 'за ' + R.advMonths + ' мес. · сотрудников: ' + a.count) +
+      '<div class="grid three fade-in">' + stat('Выдано', short(a.issued)) + stat('Отчитались', short(a.reported), a.returned ? 'вернули ' + short(a.returned) : '') +
+        stat('Не отчитано', '<span class="' + (a.unreported >= 1 ? 'red' : '') + '">' + short(a.unreported) + '</span>', 'остаток 1251') + '</div>' +
+      (a.issued && !a.reported && !a.returned ? '<div class="banner fade-in">' + I('warn', 18) + '<span>За ' + R.advMonths + ' мес. в 1С нет ни одного авансового отчёта и возврата. Спросите бухгалтера, вносятся ли отчёты.</span></div>' : '') +
+      (a.diff ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Расхождение с остатком 1251 в 1С: <b class="num">' + fmt(a.diff) + '</b></span></div>' : '') +
+      '<div class="card fade-in">' + (a.employees.length ? a.employees.map(e =>
+        '<div class="row">' + avatar(e.name) + '<div class="info"><div class="n">' + esc(e.name) + '</div>' +
+        '<div class="s num">выдано ' + short(e.issued) + ' · отчитано ' + short(e.reported + e.returned) + '</div>' +
+        (e.oldest ? '<div class="s"' + (e.flag ? ' style="color:var(--red)"' : '') + '>самая старая выдача ' + esc(e.oldest) + ' · ' + e.oldestDays + ' дн.</div>' : '') + '</div>' +
+        '<div class="right num"><span class="' + (e.unreported >= 1 ? 'red' : '') + '">' + short(e.unreported) + '</span><div class="s">не отчитано</div></div></div>').join('')
+        : '<div class="empty">Выдач под отчёт не было</div>') + '</div>' +
+      (d.oneOffs.length ? sec('Крупные платежи новым получателям', 'больше ' + short(R.oneOff)) + '<div class="card fade-in">' + d.oneOffs.map(p =>
+        '<div class="row">' + avatar(p.name) + '<div class="info"><div class="n">' + esc(p.name) + '</div><div class="s">' + esc(p.date) + '</div></div><div class="right num">' + short(p.sum) + '</div></div>').join('') + '</div>' : '') +
+      d.months.slice().reverse().map(monthCard).join('') +
+      '<div class="tip-text fade-in">Флаг — если больше среднего на ' + R.pct + '% и на ' + short(R.min) + '. Переводы между своими счетами не считаются.</div>' +
+      '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="leaks">' + I('download', 18) + 'Excel в чат</button></div>';
+  }
+
   async function renderMoney(refresh) {
+    if (S.leaks) return renderLeaks(refresh);
     const shell = header('Деньги и долги', 'на сегодня');
     screen.innerHTML = shell + skel(130, 160, 200);
     let d;
@@ -1007,6 +1065,7 @@
         '<div class="meta split"><span>Нам должны <b class="num">' + short(d.debtTotal) + '</b></span><span>Мы должны <b class="num">' + short(d.credTotal) + '</b></span></div>' +
         '<div class="meta" style="margin-top:8px"><span>Итого с учётом долгов <b class="num">' + short(balance) + '</b></span></div></div>' +
       runwayBlock(d.runway) +
+      '<div id="leaksBox"></div>' +
       sec('Счета') +
       '<div class="card fade-in">' + (d.cash.length ? d.cash.map(x =>
         '<div class="row">' + iconBox('bank', 'violet') + '<div class="info"><div class="n">' + esc(x.name) + '</div></div><div class="right num">' + short(x.sum) + '</div></div>'
@@ -1021,6 +1080,7 @@
         '<div class="row">' + avatar(x.name) + '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="s">поставщик</div></div><div class="right num">' + short(x.sum) + '</div></div>'
       ).join('') : '<div class="empty">Долгов перед поставщиками нет</div>') + '</div>' +
       '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-mxls>' + I('download', 18) + 'Excel в чат</button></div>';
+    loadLeaksBox(refresh);
   }
 
   // ================= ПРОЕКТЫ =================
@@ -1301,23 +1361,24 @@
     else renderReports(refresh);
   }
 
-  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; render(); }
+  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; render(); }
   function openClient(key) { closeSheet(); haptic(); S.tab = 'clients'; S.client = key; render(); }
   function goBack() {
     if (S.sheet) return closeSheet();
     if (S.client) { S.client = null; render(); return; }
-    if (S.payroll) { S.payroll = false; render(); }
+    if (S.payroll) { S.payroll = false; render(); return; }
+    if (S.leaks) { S.leaks = false; render(); }
   }
   function updateBack() {
     if (!tg || !tg.BackButton) return;
-    if (S.sheet || S.client || S.payroll) tg.BackButton.show(); else tg.BackButton.hide();
+    if (S.sheet || S.client || S.payroll || S.leaks) tg.BackButton.show(); else tg.BackButton.hide();
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
 
   document.querySelector('.tabbar').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     haptic();
-    if (b.dataset.tab === S.tab && (S.client || S.payroll)) { S.client = null; S.payroll = false; render(); return; }
+    if (b.dataset.tab === S.tab && (S.client || S.payroll || S.leaks)) { S.client = null; S.payroll = false; S.leaks = false; render(); return; }
     goTab(b.dataset.tab);
   });
   document.getElementById('backdrop').addEventListener('click', closeSheet);
@@ -1326,7 +1387,7 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (onStages(t, ds)) return;
@@ -1340,6 +1401,7 @@
     if (ds.client) return openClient(ds.client);
     if (ds.go) { haptic(); return goTab(ds.go); }
     if ('payroll' in ds) { haptic(); S.payroll = true; return render(); }
+    if ('leaks' in ds) { haptic(); S.leaks = true; return render(); }
     if ('back' in ds) return goBack();
     if ('close' in ds) return closeSheet();
     if ('refresh' in ds) {
@@ -1350,7 +1412,7 @@
     if ('toggle' in ds) { haptic(); t.parentElement.classList.toggle('open'); return; }
     if (ds.send === 'report') return action(t, Object.assign({ api: 'report', type: 'profit' }, homeReq()), 'Отчёт о прибыли отправлен в чат');
     if (ds.send === 'excel') return action(t, Object.assign({ api: 'excel', type: 'profit' }, homeReq()), 'Excel отправлен в чат');
-    if (ds.rx) return action(t, ds.rx === 'money' || ds.rx === 'projects' ? { api: 'excel', type: ds.rx } : Object.assign({ api: 'excel', type: ds.rx }, homeReq()), 'Excel отправлен в чат');
+    if (ds.rx) return action(t, ds.rx === 'money' || ds.rx === 'projects' || ds.rx === 'leaks' ? { api: 'excel', type: ds.rx } : Object.assign({ api: 'excel', type: ds.rx }, homeReq()), 'Excel отправлен в чат');
     if (ds.actc) return action(t, { api: 'act', client: ds.actc, period: ds.ap || 'ty' }, 'Акт сверки отправлен в чат');
     if (ds.cxls) return action(t, { api: 'excel', type: 'contracts', client: ds.cxls }, 'Договоры в Excel отправлены в чат');
     if ('mxls' in ds) return action(t, { api: 'excel', type: 'money' }, 'Excel отправлен в чат');
