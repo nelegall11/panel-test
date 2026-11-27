@@ -1004,6 +1004,7 @@
       '<div class="card hero fade-in"><div class="label">На счетах и в кассе</div><div class="big num">' + fmt(d.cashTotal) + '</div>' +
         '<div class="meta split"><span>Нам должны <b class="num">' + short(d.debtTotal) + '</b></span><span>Мы должны <b class="num">' + short(d.credTotal) + '</b></span></div>' +
         '<div class="meta" style="margin-top:8px"><span>Итого с учётом долгов <b class="num">' + short(balance) + '</b></span></div></div>' +
+      runwayBlock(d.runway) +
       sec('Счета') +
       '<div class="card fade-in">' + (d.cash.length ? d.cash.map(x =>
         '<div class="row">' + iconBox('bank', 'violet') + '<div class="info"><div class="n">' + esc(x.name) + '</div></div><div class="right num">' + short(x.sum) + '</div></div>'
@@ -1018,6 +1019,42 @@
         '<div class="row">' + avatar(x.name) + '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="s">поставщик</div></div><div class="right num">' + short(x.sum) + '</div></div>'
       ).join('') : '<div class="empty">Долгов перед поставщиками нет</div>') + '</div>' +
       '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-mxls>' + I('download', 18) + 'Excel в чат</button></div>';
+  }
+
+  // ================= ЗАПАС ПРОЧНОСТИ (внутри «Денег») =================
+  // На сколько месяцев хватит денег, если поступлений не будет. Цифры считает бот (runwayData).
+  function runwayMonths(m) {
+    if (m === null || m === undefined) return '—';
+    if (m <= 0) return '0 мес.';
+    if (m < 0.1) return '&lt;0,1 мес.';
+    return '~' + m.toFixed(1).replace('.', ',') + ' мес.';
+  }
+  function runwayDays(m) {
+    if (m === null || m === undefined || m >= 1 || m <= 0) return '';
+    const n = Math.max(1, Math.round(m * 30));
+    return 'около ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'дня' : 'дней');
+  }
+  function runwayBlock(r) {
+    if (!r) return '';
+    const tone = m => m === null ? '' : m < 1 ? 'red' : '';
+    const e = r.expense, el = r.expenseLong;
+    return sec('Запас прочности', 'если поступлений не будет') +
+      '<div class="grid fade-in">' +
+        stat('Денег хватит на', '<span class="' + tone(r.months) + '">' + runwayMonths(r.months) + '</span>', runwayDays(r.months) || 'все счета и касса') +
+        stat('Без депозита', '<span class="' + tone(r.monthsNoDeposit) + '">' + runwayMonths(r.monthsNoDeposit) + '</span>', runwayDays(r.monthsNoDeposit) || 'касса и текущие счета') +
+      '</div>' +
+      (r.negatives || []).map(n => '<div class="banner fade-in">' + I('warn', 18) + '<span>Остаток на счёте отрицательный, проверьте с бухгалтером: <b>' +
+        esc(n.name) + '</b> <b class="num red" style="white-space:nowrap">' + fmt(n.sum) + '</b></span></div>').join('') +
+      lines(r.kinds.map(k => ({ name: k.name, value: fmt(k.sum), color: k.sum < 0 ? 'var(--red)' : '' }))
+        .concat([{ name: 'Всего денег', value: fmt(r.total), bold: true }])) +
+      '<div class="card fade-in"><h2>Средний расход в месяц <small>' + short(e.avg) + '</small></h2>' +
+        bars(e.breakdown, e.avg, i => COLORS[i % COLORS.length]) +
+        '<div class="meta" style="margin-top:10px"><span>' + e.months + ' мес.: ' + esc(e.label) + '</span>' +
+        '<span>за ' + el.months + ' мес. <b class="num">' + short(el.avg) + '</b></span></div>' +
+        '<div class="meta" style="margin-top:4px"><span>Переводы между своими счетами не считаются</span></div></div>' +
+      (r.excluded && r.excluded.length ? '<div class="card fade-in"><h2>Исключено из расчёта</h2>' +
+        r.excluded.map(x => '<div class="line"><span>' + esc(x.name) + '<small>' + esc(x.date) + ', вернулось ' + esc(x.returned) + '</small></span><span class="num">' + fmt(x.sum) + '</span></div>').join('') +
+        '<div class="meta" style="margin-top:8px"><span>Разовые платежи больше ' + short(r.rule.min) + ', которые тот же контрагент вернул за ' + r.rule.days + ' дн.</span></div></div>' : '');
   }
 
   // ================= ЗАРПЛАТА =================
