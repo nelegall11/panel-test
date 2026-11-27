@@ -1046,7 +1046,8 @@
       (d.oneOffs.length ? sec('Крупные платежи новым получателям', 'больше ' + short(R.oneOff)) + '<div class="card fade-in">' + d.oneOffs.map(p =>
         '<div class="row">' + avatar(p.name) + '<div class="info"><div class="n">' + esc(p.name) + '</div><div class="s">' + esc(p.date) + '</div></div><div class="right num">' + short(p.sum) + '</div></div>').join('') + '</div>' : '') +
       d.months.slice().reverse().map(monthCard).join('') +
-      '<div class="tip-text fade-in">Флаг — если больше среднего на ' + R.pct + '% и на ' + short(R.min) + '. Переводы между своими счетами не считаются.</div>' +
+      '<div class="tip-text fade-in">Флаг — если больше среднего на ' + R.pct + '% и на ' + short(R.min) + '. Переводы между своими счетами не считаются.' +
+        ((d.refunded || []).length ? ' Исключены разовые платежи, которые вернулись: ' + d.refunded.map(x => esc(x.date) + ' ' + esc(x.name) + ' ' + short(x.sum) + ' (вернулось ' + esc(x.returned) + ')').join('; ') + '.' : '') + '</div>' +
       '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="leaks">' + I('download', 18) + 'Excel в чат</button></div>';
   }
 
