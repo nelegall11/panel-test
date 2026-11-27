@@ -1102,6 +1102,11 @@
     const cls = STAGE_BADGE[s.status];
     return '<span class="badge ' + cls + '"' + (cls ? '' : ' style="color:var(--hint)"') + '><i' + (cls ? '' : ' style="background:var(--hint)"') + '></i>' + esc(s.statusText) + '</span>';
   }
+  // ссылка на Google Таблицу с графиками (открывается в браузере телефона)
+  function sheetLink() {
+    const url = projData && projData.stagesSheetUrl;
+    return url ? '<div style="margin-top:10px"><a href="#" data-glink="' + esc(url) + '" style="color:var(--hint);font-size:var(--fs-sm)">' + I('file', 14) + ' Открыть таблицу графиков</a></div>' : '';
+  }
   function stagesBlock(p) {
     const s = p.schedule;
     if (!s) return '<div class="card"><h2>Этапы оплаты</h2><div class="empty">Графика оплат пока нет</div>' +
@@ -1123,7 +1128,8 @@
       '<div class="actions' + (s.confirmed ? ' one' : '') + '" style="margin-top:12px">' +
         (s.confirmed ? '' : '<button class="btn" data-sconfirm>' + I('check', 18) + 'Подтвердить черновик</button>') +
         '<button class="btn secondary" data-sedit>' + I('file', 18) + 'Изменить</button></div>' +
-      (s.updated ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:8px">сохранено ' + esc(s.updated) + '</div>' : '') + '</div>';
+      (s.updated ? '<div style="color:var(--hint);font-size:var(--fs-xs);margin-top:8px">сохранено ' + esc(s.updated) + '</div>' : '') +
+      sheetLink() + '</div>';
   }
   function openProject(key) {
     const p = findProj(key);
@@ -1191,6 +1197,7 @@
     }
   }
   function onStages(t, ds) {
+    if (ds.glink) { if (tg && tg.openLink) tg.openLink(ds.glink); else window.open(ds.glink, '_blank'); return true; }
     if ('proj' in ds) { haptic(); openProject(ds.proj); return true; }
     if ('sedit' in ds) { haptic(); stageDraft = null; openEditor(); return true; }
     if ('sadd' in ds) { readEditor(); stageDraft.stages.push({ name: 'Этап ' + (stageDraft.stages.length + 1), percent: null, amount: null, dateIso: '' }); openEditor(); return true; }
@@ -1319,7 +1326,7 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (onStages(t, ds)) return;
