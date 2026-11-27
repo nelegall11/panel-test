@@ -405,89 +405,88 @@
   .tab.active .ic { background: var(--accent-soft); }
   .tab.active { font-weight: 700; }
 </style>
-<style id="today-css">
-  /* ===== экран «Сегодня»: спокойный премиальный банкинг ===== */
-  /* отдельный блок: design/variants/_src/apply.py заменяет только <style> без атрибутов */
-  .td { --td-accent: var(--line-c); font-variant-numeric: tabular-nums; }
-  .td .top { margin-bottom: 4px; }
-  .td-nb { white-space: nowrap; }
-  .td-hero { padding: 18px 2px 6px; }
-  .td-big { font-size: 56px; font-weight: 750; letter-spacing: -2.2px; line-height: 1; color: var(--text); }
-  .td-big small { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-left: 8px; color: var(--text-2); }
-  .td-cap { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--hint); font-size: 14px; }
-  .td-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .td-scale { position: relative; margin: 26px 6px 30px; }
-  .td-track { position: relative; height: 6px; }
-  .td-track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; opacity: .55; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
-  .td-track i + i { margin-left: 3px; }
-  .td-marker { position: absolute; top: -7px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%;
-    background: var(--surface); border: 4px solid; box-sizing: border-box; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
-  .td-ticks { position: absolute; left: 0; right: 0; top: 14px; font-size: 11px; color: var(--hint); }
-  .td-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .td-ticks span:first-child { transform: none; }
-  .td-ticks span:last-child { transform: translateX(-100%); }
-  .td-with { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 15px; }
-  .td-with .i { color: var(--td-accent); }
-  .td-with b { color: var(--text); font-weight: 650; }
-  .td-verdict { margin: 14px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+<style id="rise-css">
+  /* ===== RISE: токены и общие элементы (design/rise-design/DESIGN.md) =====
+     Отдельный блок: design/variants/_src/apply.py заменяет только <style> без атрибутов. */
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+  :root {
+    --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-num: var(--font); --font-head: var(--font);
+    --r-card: 22px; --r-tile: 16px;
+    --shadow-card: 0 1px 2px rgba(18,24,38,.05), 0 8px 24px rgba(18,24,38,.06);
+    /* плавающее меню на 5 пунктов */
+    --tabbar-inset: 12px; --tabbar-bottom: 14px; --r-tabbar: 24px; --tabbar-border-top: none;
+    --tabbar-shadow: 0 1px 2px rgba(18,24,38,.05), 0 8px 24px rgba(18,24,38,.06);
+    --tabbar-blur: none; --tabbar-pad: 0px; --tabbar-safe: 0px; --tabbar-space: 112px;
+  }
+  :root, :root[data-theme="light"] {
+    --bg: #F4F5F1; --surface: #FFFFFF; --surface-2: #F4F5F1;
+    --text: #121826; --text-2: #5C6474; --hint: #5C6474;
+    --line: #ECEDE8; --line-strong: #DCDED6;
+    --accent: #16245C; --accent-text: #FFFFFF; --accent-ink: #16245C; --accent-soft: #E8ECF7;
+    --neg: #C9302C; --neg-soft: #FDECEA; --warn: #9A5800; --warn-soft: #FFF1D6; --pos: #17784A; --pos-soft: #E4F4EA;
+    --info: #16245C; --info-soft: #E8ECF7; --line-c: #16245C;
+    --card-border: none; --tabbar-bg: #FFFFFF; --tabbar-fg: #5C6474; --tabbar-active: #16245C;
+    --rise-hero: #E9EEFB; --rise-hero-line: #DCE3F7; --rise-bar-1: #16245C; --rise-bar-2: #7E8BC0; --rise-bar-3: #B9C3E6;
+  }
+  :root[data-theme="dark"] {
+    /* в DESIGN.md только светлая тема; тёмная — те же роли на тёмном фоне */
+    --accent-soft: #232A44; --line-c: #9FB0EE; --info: #9FB0EE;
+    --card-border: 1px solid var(--line); --tabbar-bg: var(--surface); --tabbar-active: #C9D3F5;
+    --rise-hero: #1A2036; --rise-hero-line: #283050; --rise-bar-1: #9FB0EE; --rise-bar-2: #6673A8; --rise-bar-3: #3C4670;
+  }
+  body { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .card { box-shadow: var(--shadow-card); }
+  .tabbar { height: 68px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tab { font-size: 11px; gap: 2px; }
+  .tab .ic { width: 48px; height: 30px; border-radius: 15px; }
+  .tab.active { font-weight: 800; }
 
-  .td-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 18px; }
-  .td-card-h { display: flex; justify-content: space-between; align-items: baseline; font-weight: 650; font-size: 15px; margin-bottom: 10px; }
-  .td-legend { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 12px; color: var(--hint); }
-  .td-legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--td-accent); margin-left: 6px; }
-  .td-legend .td-lg-dash { border-top: 2px dashed var(--hint); }
-  .td-svg { display: block; width: 100%; height: 160px; overflow: visible; }
-  .td-svg .td-line { fill: none; stroke: var(--td-accent); stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .td-svg .td-area { fill: var(--td-accent); opacity: .07; }
-  .td-svg .td-flat { fill: none; stroke: var(--hint); stroke-width: 1.6; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
-  .td-svg .td-zero { stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .td-svg .td-neg { fill: var(--neg); opacity: .07; }
-  .td-svg .td-zline { stroke: var(--neg); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
-  .td-svg .td-zdot { fill: var(--neg); }
-  .td-svg .td-now { fill: var(--td-accent); }
-  .td-chart-wrap { position: relative; }
-  .td-lbl { position: absolute; font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; transform: translateY(-150%); }
-  .td-lbl.td-up { color: var(--td-accent); }
-  .td-step { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--surface); border: 2px solid var(--td-accent); }
-  .td-sum { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--hint); line-height: 1.6; }
-  .td-sum b { color: var(--text); font-weight: 650; }
-  .td-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--hint); margin-top: 6px; }
-  .td-chart-notes { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--text-2); }
-  .td-note-neg { color: var(--neg); font-weight: 600; }
+  /* логотип: тёмно-синий квадрат с тремя растущими столбиками + название */
+  .rs-logo { display: flex; align-items: center; gap: 9px; }
+  .rs-logo i { width: 32px; height: 32px; border-radius: 9px; background: #16245C; display: flex; align-items: center; justify-content: center; }
+  .rs-logo b { font-size: 19px; font-weight: 800; letter-spacing: .06em; color: var(--accent-ink); }
+  :root[data-theme="dark"] .rs-logo b { color: #C9D3F5; }
 
-  .td-h { display: flex; justify-content: space-between; align-items: baseline; margin: 30px 2px 12px; font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
-  .td-h small { font-size: 12px; font-weight: 400; color: var(--hint); letter-spacing: 0; }
-  .td-acts { display: flex; flex-direction: column; gap: 10px; }
-  .td-act { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px;
-    transition: opacity .2s, transform .2s; }
-  .td-act.td-gone { opacity: 0; transform: translateX(24px); }
-  .td-act-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .td-act-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .td-go { color: var(--hint); font-size: 13px; display: inline-flex; align-items: center; gap: 2px; }
-  .td-amount { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; color: var(--text); }
-  .td-what { margin-top: 6px; font-size: 15px; color: var(--text-2); line-height: 1.35; overflow-wrap: anywhere; }
-  .td-meta { margin-top: 4px; font-size: 13px; color: var(--hint); }
-  .td-check { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: transparent; color: var(--hint);
-    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
-  .td-check:active { background: var(--pos-soft); color: var(--pos); border-color: var(--pos); }
-  .td-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
-    border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-  .td-btn-main { background: var(--td-accent); border-color: var(--td-accent); color: var(--bg); }
-  .td-more { display: block; width: 100%; margin-top: 10px; padding: 13px; border-radius: 14px; border: 1px dashed var(--line-strong);
-    background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .td-empty { text-align: center; color: var(--hint); }
-
-  .td-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .td-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
-  .td-tile-v { font-size: 22px; font-weight: 700; letter-spacing: -0.6px; color: var(--text); }
-  .td-tile-l { margin-top: 4px; font-size: 13px; color: var(--hint); }
-  .td-tile-s { margin-top: 2px; font-size: 11px; color: var(--hint); }
-  .td-be { padding: 6px 18px; }
-  .td-be-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
-  .td-be-row:first-child { border-top: none; }
-  .td-be-row b { color: var(--text); font-weight: 650; }
-  .td-be .td-meta { padding-bottom: 10px; }
-  .td-pos { color: var(--pos) !important; } .td-neg-t { color: var(--neg) !important; }
+  /* ===== экран «Сегодня» ===== */
+  .rs { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+  .rs-nb { white-space: nowrap; }
+  .rs-top { display: flex; justify-content: space-between; align-items: center; }
+  .rs-date { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
+  .rs-hero { background: var(--rise-hero); border: 1px solid var(--rise-hero-line); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+  .rs-label { font-size: 14px; color: var(--text-2); font-weight: 700; }
+  .rs-sum { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .rs-big { font-size: 44px; line-height: 50px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+  .rs-week { font-size: 13.5px; color: var(--text-2); font-weight: 700; padding-bottom: 8px; white-space: nowrap; }
+  .rs-spark { display: block; width: 100%; height: 54px; margin-top: 4px; overflow: visible; }
+  .rs-spark text { font-family: var(--font); font-size: 10.5px; font-weight: 600; fill: var(--text-2); }
+  .rs-spark .rs-now-t { font-weight: 800; fill: var(--text); }
+  .rs-split { display: flex; gap: 3px; height: 8px; margin-top: 8px; border-radius: 4px; overflow: hidden; }
+  .rs-split-l { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--text-2); font-weight: 600; margin-top: 2px; }
+  .rs-split-l b { color: var(--text); }
+  .rs-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: var(--surface); }
+  .rs-note i { width: 8px; height: 8px; border-radius: 4px; margin-top: 6px; flex: none; }
+  .rs-note span { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .rs-card { background: var(--surface); border: var(--card-border); border-radius: 22px; box-shadow: var(--shadow-card); }
+  .rs-rows { padding: 2px 18px; }
+  .rs-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); cursor: pointer; }
+  .rs-row:last-child { border-bottom: none; }
+  .rs-ic { width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .rs-row-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rs-row-t b { font-size: 15px; font-weight: 800; }
+  .rs-row-t span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
+  .rs-row-v { font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .rs-row .chev { color: var(--text-2); display: flex; }
+  .rs-feed { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .rs-feed-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .rs-feed-h b { font-size: 16px; font-weight: 800; }
+  .rs-feed-h a { font-size: 13px; font-weight: 700; color: var(--accent-ink); text-decoration: none; cursor: pointer; }
+  :root[data-theme="dark"] .rs-feed-h a { color: var(--line-c); }
+  .rs-item { display: flex; gap: 12px; align-items: flex-start; }
+  .rs-check { width: 24px; height: 24px; border-radius: 12px; background: #16245C; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; color: #fff; }
+  .rs-item-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rs-item-t b { font-size: 14.5px; font-weight: 700; line-height: 20px; }
+  .rs-item-t span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -495,10 +494,11 @@
 <main id="screen"></main>
 
 <nav class="tabbar">
-  <button class="tab active" data-tab="today"><span class="ic" data-icon="today"></span>Сегодня</button>
+  <button class="tab active" data-tab="today"><span class="ic" data-icon="house"></span>Сегодня</button>
   <button class="tab" data-tab="projects"><span class="ic" data-icon="folder"></span>Проекты</button>
   <button class="tab" data-tab="money"><span class="ic" data-icon="wallet"></span>Деньги</button>
-  <button class="tab" data-tab="reports"><span class="ic" data-icon="file"></span>Отчёты</button>
+  <button class="tab" data-tab="home"><span class="ic" data-icon="bars"></span>Аналитика</button>
+  <button class="tab" data-tab="reports"><span class="ic" data-icon="dots"></span>Ещё</button>
 </nav>
 
 <div class="backdrop" id="backdrop"></div>
@@ -597,6 +597,9 @@
     in: '<path d="M17 7L7 17"/><path d="M17 17H7V7"/>',
     out: '<path d="M7 17L17 7"/><path d="M7 7h10v10"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    house: '<path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
+    bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    dots: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
     today: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
   };
@@ -748,7 +751,7 @@
 
   function homeShell(d) {
     const p = d ? d.period : { label: '…', sub: 'загрузка из 1С', canPrev: false, canNext: false };
-    return header('Прибыль', d ? 'обновлено ' + esc(d.updated) : 'загрузка из 1С…', { back: 'Отчёты' }) +
+    return header('Аналитика', d ? 'прибыль · обновлено ' + esc(d.updated) : 'загрузка из 1С…') +
       '<div class="seg">' + MODES.map(m => '<button class="' + (m[0] === S.mode ? 'on' : '') + '" data-mode="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
       '<div class="period">' +
         '<button class="arrow" data-step="-1" aria-label="Предыдущий период"' + (p.canPrev ? '' : ' disabled') + '>' + I('left', 22, 2.2) + '</button>' +
@@ -974,10 +977,9 @@
     const label = home ? home.period.label : 'выбранный период';
     const item = (icon, tone, title, sub, right) =>
       '<div class="row">' + iconBox(icon, tone) + '<div class="info"><div class="n">' + title + '</div><div class="s">' + sub + '</div></div>' + right + '</div>';
-    screen.innerHTML = header('Отчёты', 'подробности и файлы в чат', { refresh: false }) +
+    screen.innerHTML = header('Ещё', 'разделы и файлы в чат', { refresh: false }) +
       sec('Разделы') +
       '<div class="card fade-in">' +
-        '<div class="row click" data-go="home">' + iconBox('chart', 'blue') + '<div class="info"><div class="n">Прибыль и расходы</div><div class="s">по месяцам, кварталам и годам</div></div><span class="chev">' + I('right', 18, 2.2) + '</span></div>' +
         '<div class="row click" data-go="clients">' + iconBox('users', 'blue') + '<div class="info"><div class="n">Клиенты</div><div class="s">выручка, долги, акты сверки</div></div><span class="chev">' + I('right', 18, 2.2) + '</span></div>' +
       '</div>' +
       sec('Зарплата') +
@@ -994,13 +996,13 @@
       '<div class="card fade-in">' +
         item('wallet', 'orange', 'Деньги и долги', 'остатки, должники, поставщики', sendBtn('data-rx="money"')) +
       '</div>' +
-      '<div class="tip-text fade-in">Период для отчётов — тот, что выбран в разделе «Прибыль». Акт сверки — в карточке клиента или в списке должников.</div>';
+      '<div class="tip-text fade-in">Период для отчётов — тот, что выбран в «Аналитике». Акт сверки — в карточке клиента или в списке должников.</div>';
   }
 
   // ================= КЛИЕНТЫ =================
   async function renderClients(refresh) {
     if (S.client) return renderClient(S.client, refresh);
-    const shell = header('Клиенты', 'выручка за ' + new Date().getFullYear() + ' и долги на сегодня', { back: 'Отчёты' });
+    const shell = header('Клиенты', 'выручка за ' + new Date().getFullYear() + ' и долги на сегодня', { back: 'Ещё' });
     screen.innerHTML = shell + skel(46, 46, 90, 300);
     let list;
     try { list = await api({ api: 'clients' }, { refresh }); }
@@ -1082,98 +1084,56 @@
   }
 
   // ================= ДЕНЬГИ =================
-  // ================= СЕГОДНЯ (первый экран) =================
-  // Что происходит и что делать. Цифры и правила — в боте (todayData), здесь только подача:
-  // главная цифра со шкалой, деньги на 60 дней (SVG), карточки действий, плитки 2×2.
-  // Стили экрана — в <style id="today-css"> (apply.py его не трогает).
-  let todayD = null, pendingProj = null, pendingAnchor = null, todayMore = false;
+  // ================= СЕГОДНЯ (RISE, первый экран) =================
+  // Макет: design/rise-design/screens/NToday.dc.html. Цифры — из бота (todayData().rise), здесь только подача.
+  // Стили — <style id="rise-css">. Чего нет в данных — не рисуем.
+  let todayD = null, pendingProj = null, pendingAnchor = null;
   const LIGHT = { red: 'var(--neg)', yellow: 'var(--warn)', green: 'var(--pos)' };
-  const mes = m => m == null ? '—' : m < 0.1 ? '&lt;0,1' : m.toFixed(1).replace('.', ',');
-  const nb = s => '<span class="td-nb">' + s + '</span>';
+  const nb = s => '<span class="rs-nb">' + s + '</span>';
+  const mln = n => (n < 0 ? '−' : '') + (Math.abs(n) / 1e6).toFixed(1).replace('.', ',');
+  const LOGO_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="13" width="4" height="7.5" rx="1.3" fill="#FFFFFF" fill-opacity="0.55"/><rect x="10" y="8.5" width="4" height="12" rx="1.3" fill="#FFFFFF" fill-opacity="0.8"/><rect x="16.5" y="3.5" width="4" height="17" rx="1.3" fill="#FFFFFF"/></svg>';
+  const riseLogo = name => '<div class="rs-logo"><i>' + LOGO_SVG + '</i>' + (name ? '<b>' + esc(name) + '</b>' : '') + '</div>';
 
-  // шкала 0–3+ мес: зоны по порогам, маркер — текущее значение
-  function tdScale(d) {
-    const max = d.thresholds.yellow * 4 / 3; // «3+» — последняя четверть шкалы
-    const pos = v => Math.max(0, Math.min(100, v / max * 100));
-    const r = pos(d.thresholds.red), y = pos(d.thresholds.yellow), m = pos(d.tiles.months || 0);
-    return '<div class="td-scale" role="img" aria-label="Запас ' + mes(d.tiles.months) + ' мес">' +
-      '<div class="td-track"><i style="left:0;width:' + r + '%;background:var(--neg)"></i><i style="left:' + r + '%;width:' + (y - r) + '%;background:var(--warn)"></i>' +
-      '<i style="left:' + y + '%;right:0;background:var(--pos)"></i></div>' +
-      '<span class="td-marker" style="left:' + m + '%;border-color:' + LIGHT[d.light] + '"></span>' +
-      '<div class="td-ticks"><span style="left:0">0</span><span style="left:' + r + '%">' + String(d.thresholds.red).replace('.', ',') + '</span>' +
-      '<span style="left:' + y + '%">' + d.thresholds.yellow + '</span><span style="left:100%">' + d.thresholds.yellow + '+</span></div></div>';
+  // мини-график: 30 дней факта (сплошная) + 30 дней прогноза (пунктир)
+  function riseSpark(x) {
+    const W = 302, base = 46, top = 4, fact = x.fact || [], fc = x.forecast || [];
+    if (fact.length < 2) return '';
+    const all = fact.concat(fc), hi = Math.max.apply(null, all), lo = Math.min(0, Math.min.apply(null, all));
+    const Y = v => (top + (hi - v) / ((hi - lo) || 1) * (base - top)).toFixed(1);
+    const half = fc.length ? W / 2 : W;
+    const fx = i => (i / (fact.length - 1) * half).toFixed(1);
+    const px = i => (half + (i + 1) / fc.length * (W - half)).toFixed(1);
+    const factPath = fact.map((v, i) => (i ? 'L' : 'M') + fx(i) + ' ' + Y(v)).join(' ');
+    const fcPath = fc.length ? 'M' + half + ' ' + Y(fact[fact.length - 1]) + ' ' + fc.map((v, i) => 'L' + px(i) + ' ' + Y(v)).join(' ') : '';
+    const fromLbl = x.factFrom ? x.factFrom.slice(0, 2).replace(/^0/, '') + ' ' + ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'][Number(x.factFrom.slice(3, 5)) - 1] : '';
+    return '<svg class="rs-spark" viewBox="0 0 ' + W + ' 54" preserveAspectRatio="none" role="img" aria-label="Деньги за месяц и прогноз на месяц вперёд">' +
+      '<path d="' + factPath + ' L' + half + ' ' + base + ' L0 ' + base + ' Z" fill="var(--rise-bar-1)" fill-opacity="0.10"/>' +
+      '<path d="' + factPath + '" fill="none" stroke="var(--rise-bar-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+      (fcPath ? '<path d="' + fcPath + '" fill="none" stroke="var(--rise-bar-1)" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' : '') +
+      '<circle cx="' + half + '" cy="' + Y(fact[fact.length - 1]) + '" r="4.5" fill="var(--surface)" stroke="var(--rise-bar-1)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+      '<text x="0" y="53">' + fromLbl + '</text><text x="' + half + '" y="53" text-anchor="middle" class="rs-now-t">сегодня</text>' +
+      (fc.length ? '<text x="' + W + '" y="53" text-anchor="end">прогноз</text>' : '') + '</svg>';
   }
 
-  // деньги на 60 дней: сплошная — с ожидаемыми оплатами, пунктир — если ничего не придёт
-  function tdChart(f) {
-    const W = 340, H = 160, padT = 30, padB = 22, n = f.days;
-    const ev = {}; f.events.forEach(e => { ev[e.day] = (ev[e.day] || 0) + e.amount; });
-    const withPts = [], flat = [];
-    let bal = f.start, hi = f.start, lo = f.start - f.burn * n;
-    for (let d = 0; d <= n; d++) {
-      if (d > 0) { bal -= f.burn; if (ev[d]) { withPts.push([d, bal]); bal += ev[d]; } }
-      withPts.push([d, bal]); flat.push([d, f.start - f.burn * d]);
-      hi = Math.max(hi, bal); lo = Math.min(lo, bal);
-    }
-    lo = Math.min(lo, 0); hi = Math.max(hi, 1);
-    const pad = (hi - lo) * 0.08;
-    const X = d => (d / n * W).toFixed(1), Y = v => (padT + (hi + pad - v) / (hi + pad - lo + pad) * (H - padT - padB)).toFixed(1);
-    const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1])).join(' ');
-    const y0 = Y(0);
-    const zx = f.zeroDay != null && f.zeroDay <= n ? X(f.zeroDay) : null;
-    const lastWith = withPts[withPts.length - 1][1];
-    // итог: те же числа, что считает бот (старт − расход × дни + все поступления)
-    const incoming = f.incoming != null ? f.incoming : f.events.reduce((s, e) => s + e.amount, 0);
-    const spend = f.spend != null ? f.spend : f.burn * n;
-    const end = f.end != null ? f.end : lastWith;
-    // подписи: сколько сейчас и сколько всего придёт (все ступеньки, а не одна)
-    const pct = v => (v / W * 100).toFixed(1) + '%', top = v => (Number(Y(v)) / H * 100).toFixed(1) + '%';
-    const first = f.events[0];
-    const steps = f.events.map(e => {
-      const after = withPts.filter(p => p[0] === e.day).pop();
-      return '<i class="td-step" style="left:' + pct(Number(X(e.day))) + ';top:' + top(after[1]) + '" title="+' + short(e.amount) + '"></i>';
-    }).join('');
-    const labels = '<span class="td-lbl" style="left:0;top:' + top(f.start) + '">' + short(f.start) + '</span>' +
-      (first ? '<span class="td-lbl td-up" style="left:' + pct(Number(X(first.day)) - 4) + ';top:' + top(hi) + '">+' + short(incoming) +
-        (f.events.length > 1 ? ' · ' + f.events.length + ' ' + (f.events.length < 5 ? 'оплаты' : 'оплат') : '') + '</span>' : '') + steps;
-    return '<div class="td-chart-wrap">' + labels + '<svg class="td-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-      '<rect x="0" y="' + y0 + '" width="' + W + '" height="' + (H - padB - y0) + '" class="td-neg"/>' +
-      '<line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" class="td-zero"/>' +
-      '<path d="' + path(flat) + '" class="td-flat"/>' +
-      '<path d="' + path(withPts) + ' L' + W + ' ' + y0 + ' L0 ' + y0 + ' Z" class="td-area"/>' +
-      '<path d="' + path(withPts) + '" class="td-line"/>' +
-      (zx ? '<line x1="' + zx + '" x2="' + zx + '" y1="' + y0 + '" y2="' + (H - padB) + '" class="td-zline"/><circle cx="' + zx + '" cy="' + y0 + '" r="3.5" class="td-zdot"/>' : '') +
-      '<circle cx="0" cy="' + Y(f.start) + '" r="4" class="td-now"/>' +
-      '</svg></div>' +
-      '<div class="td-axis"><span>сегодня</span><span>' + esc(f.midLabel || '') + '</span><span>' + esc(f.endLabel) + '</span></div>' +
-      '<div class="td-chart-notes">' +
-        (f.zeroLabel ? '<span class="td-note-neg">' + nb('деньги кончатся ~' + esc(f.zeroLabel)) + '</span>' : '') +
-        '<span>' + nb('через ' + f.days + ' дн. ' + short(end)) + '</span></div>' +
-      '<div class="td-sum">' + nb(short(f.start)) + ' − ' + nb(short(spend) + ' расход') + ' + ' + nb(short(incoming) + ' поступления') + ' = <b>' + nb(short(end)) + '</b></div>';
-  }
-
-  function tdAction(a, i) {
-    const btn = a.button === 'write'
-      ? '<button class="td-btn td-btn-main" data-tdo="' + i + '">' + I('send', 15) + 'Написать</button>'
-      : '<button class="td-btn" data-tdo="' + i + '">' + I('file', 15) + 'Спросить бухгалтера</button>';
-    return '<div class="td-act click" data-act="' + i + '">' +
-      '<div class="td-act-top"><div class="td-amount">' + nb(short(a.amount)) + '</div>' +
-        '<button class="td-check" data-tdone="' + i + '" aria-label="Сделано, скрыть на ' + (todayD.doneHideDays || 7) + ' дней">' + I('check', 16, 2.4) + '</button></div>' +
-      '<div class="td-what">' + esc(a.title) + ' · ' + esc(a.what) + '</div>' +
-      (a.meta ? '<div class="td-meta">' + esc(a.meta) + '</div>' : '') +
-      '<div class="td-act-foot">' + btn + '<span class="td-go">Подробнее' + I('right', 14, 2.2) + '</span></div></div>';
-  }
-
-  function tdTile(label, value, sub, cls) {
-    return '<div class="td-tile"><div class="td-tile-v ' + (cls || '') + '">' + nb(value) + '</div><div class="td-tile-l">' + label + '</div>' + (sub ? '<div class="td-tile-s">' + sub + '</div>' : '') + '</div>';
+  const RS_IC = {
+    owed: ['var(--neg-soft)', 'var(--neg)', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'],
+    inc: ['var(--pos-soft)', 'var(--pos)', '<path d="M12 5v14M6 13l6 6 6-6"/>'],
+    out: ['var(--accent-soft)', 'var(--accent-ink)', '<path d="M12 19V5M6 11l6-6 6 6"/>']
+  };
+  function rsRow(ic, title, sub, value, attrs) {
+    const c = RS_IC[ic];
+    return '<div class="rs-row click" ' + attrs + '><div class="rs-ic" style="background:' + c[0] + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + c[1] +
+      '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c[2] + '</svg></div>' +
+      '<div class="rs-row-t"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' +
+      '<span class="rs-row-v">' + value + '</span><span class="chev">' + I('right', 18, 2) + '</span></div>';
   }
 
   async function renderToday(refresh) {
-    const shell = '<div class="td">' + header('Сегодня', 'загрузка из 1С…') + '</div>';
-    screen.innerHTML = shell + skel(190, 210, 150, 150);
+    const cachedName = todayD && todayD.rise ? todayD.rise.product : '';
+    screen.innerHTML = '<div class="rs"><div class="rs-top">' + riseLogo(cachedName) + '<span class="rs-date">загрузка из 1С…</span></div>' + skel(300, 190, 150) + '</div>';
     let d;
     try { d = await api({ api: 'today' }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
+    catch (e) { screen.innerHTML = '<div class="rs"><div class="rs-top">' + riseLogo(cachedName) + '</div>' + errorState(e) + '</div>'; return; }
     if (S.tab !== 'today') return;
     todayD = d;
     drawToday();
@@ -1181,115 +1141,34 @@
   }
 
   function drawToday() {
-    const d = todayD, t = d.tiles, b = d.breakeven, f = d.forecast;
-    if (f && !f.midLabel) { const m = new Date(Date.now() + f.days / 2 * 864e5); f.midLabel = m.getDate() + ' ' + ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'][m.getMonth()]; }
-    const all = d.actions.concat(d.actionsMore || []);
-    const shown = todayMore ? all : all.slice(0, 3);
-    const rest = all.length - 3;
-    screen.innerHTML = '<div class="td fade-in">' +
-      header('Сегодня', esc(d.date) + ' · обновлено ' + esc(d.updated.split(' ')[1] || d.updated)) +
-      // 1) главная цифра
-      '<section class="td-hero">' +
-        '<div class="td-big">' + nb(mes(t.months)) + '<small>мес</small></div>' +
-        '<div class="td-cap"><span class="td-dot" style="background:' + LIGHT[d.light] + '"></span>денег хватит, если ничего не придёт</div>' +
-        tdScale(d) +
-        '<div class="td-with">' + I('up', 16, 2.2) + '<span>С долгами клиентов — <b>' + nb(mes(t.monthsWith) + ' мес') + '</b></span></div>' +
-        '<p class="td-verdict">' + esc((d.lightText.match(/(Главное сейчас.*|Следите.*|Запас в порядке.*)$/) || [d.lightText])[0]) + '</p>' +
+    const x = todayD.rise;
+    if (!x) { screen.innerHTML = state('alert', 'Нет данных', 'Обновите бота до новой версии.'); return; }
+    const sp = x.split, ro = x.runout;
+    const pos = v => Math.max(0, v);
+    const week = x.week && Math.abs(x.week.change) >= 1e5 ? (x.week.change > 0 ? '+' : '') + mln(x.week.change) + ' за неделю' : '';
+    const runText = ro.all ? 'Всех денег, включая депозит, хватит <b>до ' + esc(ro.all.label) + '</b>.' +
+      (ro.withDebts && x.owed.total >= 1 ? ' Если клиенты заплатят долги — до ' + esc(ro.withDebts.label) + '.' : '') : '';
+    const rows = [];
+    if (x.owed.total >= 1) rows.push(rsRow('owed', 'Вам должны', x.owed.overdue >= 1 ? 'из них ' + nb(short(x.owed.overdue).replace(' ₸', '')) + ' просрочено' : 'всё в срок', nb(short(x.owed.total)), 'data-go="projects"'));
+    if (x.incoming.show) rows.push(rsRow('inc', 'Придёт в ' + esc(x.month.name), 'оплаты клиентов по этапам', nb(short(x.incoming.amount)), 'data-go="projects"'));
+    if (x.outgoing.amount >= 1) rows.push(rsRow('out', 'Уйдёт в ' + esc(x.month.name), 'в среднем за 6 мес.', nb('≈ ' + short(x.outgoing.amount)), 'data-go="money"'));
+    screen.innerHTML = '<div class="rs fade-in">' +
+      '<div class="rs-top">' + riseLogo(x.product) + '<span class="rs-date">' + esc(x.dateLabel) + '</span></div>' +
+      '<section class="rs-hero"><span class="rs-label">Сейчас на счетах</span>' +
+        '<div class="rs-sum"><span class="rs-big">' + short(x.total) + '</span>' + (week ? '<span class="rs-week">' + week + '</span>' : '') + '</div>' +
+        riseSpark(x) +
+        '<div class="rs-split"><div style="flex:' + pos(sp.accounts) + ';background:var(--rise-bar-1)"></div><div style="flex:' + pos(sp.cash) + ';background:var(--rise-bar-2)"></div><div style="flex:' + pos(sp.deposit) + ';background:var(--rise-bar-3)"></div></div>' +
+        '<div class="rs-split-l"><span>счета <b class="rs-nb"' + (sp.accounts < 0 ? ' style="color:var(--neg)"' : '') + '>' + mln(sp.accounts) + '</b></span><span>касса <b class="rs-nb">' + mln(sp.cash) + '</b></span>' +
+          '<span>депозит <b class="rs-nb">' + mln(sp.deposit) + ' млн</b></span></div>' +
+        (runText ? '<div class="rs-note"><i style="background:' + LIGHT[ro.light] + '"></i><span>' + runText + '</span></div>' : '') +
       '</section>' +
-      // 2) деньги на 60 дней
-      (f ? '<section class="td-card"><div class="td-card-h"><span>Деньги на ' + f.days + ' дней</span>' +
-        '<span class="td-legend"><i class="td-lg-line"></i>с оплатами<i class="td-lg-dash"></i>без</span></div>' + tdChart(f) + '</section>' : '') +
-      // 3) действия
-      '<div class="td-h">Что сделать' + (d.hiddenDone ? '<small>скрыто сделанных: ' + d.hiddenDone + '</small>' : '') + '</div>' +
-      (all.length ? '<div class="td-acts">' + shown.map((a, i) => tdAction(a, i)).join('') + '</div>' +
-        (rest > 0 ? '<button class="td-more" data-tdmore>' + (todayMore ? 'Свернуть' : 'Ещё ' + rest) + '</button>' : '')
-        : '<div class="td-card td-empty">Срочных дел нет</div>') +
-      // 4) цифры 2×2
-      '<div class="td-h">Цифры</div>' +
-      '<div class="td-tiles">' +
-        tdTile('деньги сейчас', short(t.cash)) +
-        tdTile('долги клиентов', short(t.debts)) +
-        tdTile('ожидается за ' + t.expectedDays + ' дней', short(t.expected), t.draftsPending ? 'черновиков графиков: ' + t.draftsPending : '') +
-        tdTile('расход в месяц', short(d.expenseMonth != null ? d.expenseMonth : b.need)) +
-      '</div>' +
-      // точка безубыточности — коротко
-      '<div class="td-h">Точка безубыточности</div>' +
-      '<section class="td-card td-be" style="margin-top:0">' +
-        '<div class="td-be-row"><span>Чтобы выйти в ноль</span><b>' + nb(short(b.need) + ' / мес') + '</b></div>' +
-        (b.projectsPerMonth ? '<div class="td-be-row"><span>это примерно</span><b>' + nb(String(b.projectsPerMonth).replace('.', ',') + ' проекта в месяц') + '</b></div>' : '') +
-        '<div class="td-be-row"><span>поступало в среднем</span><b>' + nb(short(b.income) + ' / мес') + '</b></div>' +
-        '<div class="td-be-row"><span>' + (b.gap >= 0 ? 'запас сверх нуля' : 'не хватает до нуля') + '</span><b class="' + (b.gap >= 0 ? 'td-pos' : 'td-neg-t') + '">' + nb(short(Math.abs(b.gap))) + '</b></div>' +
-        '<div class="td-meta" style="margin-top:6px">' + esc(b.label) + (b.cheque ? ' · средний чек ' + short(b.cheque) : '') + '</div>' +
-      '</section></div>';
+      (rows.length ? '<section class="rs-card rs-rows">' + rows.join('') + '</section>' : '') +
+      (x.finds.length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>' + esc(x.product) + ' в этом месяце</b><a data-leaks>Подробнее</a></div>' +
+        x.finds.map(f => '<div class="rs-item"><div class="rs-check">' + I('check', 13, 3.2) + '</div><div class="rs-item-t"><b>' + esc(f.title) + '</b>' + (f.sub ? '<span>' + esc(f.sub) + '</span>' : '') + '</div></div>').join('') +
+      '</section>' : '') +
+    '</div>';
   }
 
-  // кнопки карточек: «Написать» / «Спросить бухгалтера», «Сделано», «Ещё N»
-  async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
-    try {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
-    } catch (e) { return false; }
-  }
-  function tdList() { return todayD.actions.concat(todayD.actionsMore || []); }
-  async function tdDo(i) {
-    const a = tdList()[i]; if (!a) return;
-    haptic('medium');
-    if (a.button === 'write' && a.phone) {
-      const url = 'https://wa.me/' + String(a.phone).replace(/\D/g, '') + '?text=' + encodeURIComponent(a.message);
-      if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
-      return;
-    }
-    const ok = await copyText(a.message);
-    if (ok) { toast(a.button === 'write' ? 'Текст напоминания скопирован — вставьте в чат с клиентом' : 'Вопрос скопирован — отправьте бухгалтеру'); return; }
-    // буфер обмена недоступен — показываем текст, его можно выделить или скопировать кнопкой
-    openSheet(sheetHead(a.button === 'write' ? 'Напоминание клиенту' : 'Вопрос бухгалтеру', esc(a.title)) +
-      '<div class="card"><div id="tdMsg" style="white-space:pre-wrap;user-select:text;-webkit-user-select:text;line-height:1.5">' + esc(a.message) + '</div></div>' +
-      '<div class="actions one"><button class="btn" data-tdcopy="' + i + '">' + I('file', 18) + 'Скопировать</button></div>');
-  }
-  async function tdDone(i, btn) {
-    const a = tdList()[i]; if (!a) return;
-    haptic('light');
-    const card = btn.closest('.td-act'); if (card) card.classList.add('td-gone');
-    try { await api({ api: 'action_done', id: a.id, text: a.text }, { action: true }); }
-    catch (e) { if (card) card.classList.remove('td-gone'); toast('Не получилось отметить'); return; }
-    const k = JSON.stringify({ api: 'today' });
-    const left = tdList().filter(x => x !== a);
-    todayD = Object.assign({}, todayD, { actions: left.slice(0, 3), actionsMore: left.slice(3), actionsAll: left.length, hiddenDone: (todayD.hiddenDone || 0) + 1 });
-    memo[k] = todayD; lsSet(k, todayD);
-    setTimeout(() => { if (S.tab === 'today') drawToday(); }, 220);
-    toast('Скрыто на ' + (todayD.doneHideDays || 7) + ' дней');
-  }
-  function onToday(t, ds) {
-    if (ds.tdo !== undefined) { tdDo(Number(ds.tdo)); return true; }
-    if (ds.tdone !== undefined) { tdDone(Number(ds.tdone), t); return true; }
-    if ('tdmore' in ds) { haptic(); todayMore = !todayMore; drawToday(); return true; }
-    if (ds.tdcopy !== undefined) {
-      const a = tdList()[Number(ds.tdcopy)];
-      copyText(a ? a.message : '').then(ok => {
-        if (ok) { closeSheet(); toast('Скопировано'); return; }
-        const el = document.getElementById('tdMsg'); // выделить текст, чтобы скопировать вручную
-        if (el) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-        toast('Выделили текст — скопируйте его');
-      });
-      return true;
-    }
-    return false;
-  }
-
-  // переход из действия в подробный экран
-  function goAction(i) {
-    const a = todayD && tdList()[i];
-    if (!a) return;
-    haptic();
-    const g = a.go || {};
-    closeSheet();
-    S.client = null; S.payroll = false; S.leaks = !!g.leaks;
-    pendingProj = g.proj || null; pendingAnchor = g.anchor || null;
-    S.tab = g.tab || 'today';
-    if (S.tab === 'projects') S.projFilter = 'all';
-    render();
-  }
   // после загрузки «Проектов»: открыть нужный проект или прокрутить к блоку
   function afterProjects() {
     if (pendingProj) { const k = pendingProj; pendingProj = null; openProject(k); }
@@ -1621,7 +1500,7 @@
 
   // ================= ЗАРПЛАТА =================
   async function renderPayroll(refresh) {
-    const shell = header('Зарплата', 'начислено и выплачено', { back: 'Отчёты' }) + chips(S.payPeriod, 'data-pp');
+    const shell = header('Зарплата', 'начислено и выплачено', { back: 'Ещё' }) + chips(S.payPeriod, 'data-pp');
     screen.innerHTML = shell + skel(90, 160, 160);
     let d;
     try { d = await api({ api: 'payroll', period: S.payPeriod }, { refresh }); }
@@ -1629,7 +1508,7 @@
     if (S.tab !== 'reports' || !S.payroll) return;
     const t = d.total;
 
-    screen.innerHTML = header('Зарплата', esc(d.label) + ' · сотрудников: ' + d.headcount, { back: 'Отчёты' }) + chips(S.payPeriod, 'data-pp') +
+    screen.innerHTML = header('Зарплата', esc(d.label) + ' · сотрудников: ' + d.headcount, { back: 'Ещё' }) + chips(S.payPeriod, 'data-pp') +
       '<div class="grid three fade-in">' +
         stat('Начислено', short(t.accrued)) +
         stat('На руки', short(t.net), 'удержано ' + short(t.withheld)) +
@@ -1668,7 +1547,7 @@
     else renderReports(refresh);
   }
 
-  const REPORT_SUBS = ['home', 'clients']; // открываются из «Отчётов»
+  const REPORT_SUBS = ['clients']; // открываются из «Ещё»
   function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; render(); }
   function openClient(key) { closeSheet(); haptic(); S.tab = 'clients'; S.client = key; render(); }
   function goBack() {
@@ -1700,8 +1579,6 @@
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (onStages(t, ds)) return;
-    if (onToday(t, ds)) return;
-    if (ds.act) return goAction(Number(ds.act));
     if (ds.mode) { if (ds.mode !== S.mode) { haptic(); S.mode = ds.mode; render(); } return; }
     if (ds.step) { haptic(); S.offset[S.mode] += Number(ds.step); render(); return; }
     if (ds.month) { const a = ds.month.split(','); return openMonth(a[0], a[1]); }
@@ -1712,7 +1589,7 @@
     if (ds.client) return openClient(ds.client);
     if (ds.go) { haptic(); return goTab(ds.go); }
     if ('payroll' in ds) { haptic(); S.payroll = true; return render(); }
-    if ('leaks' in ds) { haptic(); S.leaks = true; return render(); }
+    if ('leaks' in ds) { haptic(); closeSheet(); S.tab = 'money'; S.client = null; S.payroll = false; S.leaks = true; return render(); }
     if ('back' in ds) return goBack();
     if ('close' in ds) return closeSheet();
     if ('refresh' in ds) {
