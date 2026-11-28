@@ -813,7 +813,8 @@
   //     а свежие данные подгружаются в фоне и тихо подменяют старые;
   //  2) пока открыта главная, другие вкладки загружаются заранее (prefetch).
   // Кнопка «Обновить» по-прежнему берёт данные из 1С в обход всех кэшей.
-  const LS = 'koz1:', LS_DAYS = 7;
+  // рабочая и тестовая панели живут на одном домене (nelegall11.github.io) — кэш раздельный по ссылке API
+  const LS = 'koz1:' + ((API_URL.match(/\/s\/([^/]+)/) || [])[1] || '').slice(-8) + ':', LS_DAYS = 7;
   const inflight = {}, pending = {};
   let viewKey = null;
   function lsGet(key) {
@@ -1329,7 +1330,10 @@
     const cachedName = todayD && todayD.rise ? todayD.rise.product : '';
     screen.innerHTML = '<div class="rs"><div class="rs-top">' + riseLogo(cachedName) + '<span class="rs-date">загрузка из 1С…</span></div>' + skel(300, 190, 150) + '</div>';
     let d;
-    try { d = await api({ api: 'today' }, { refresh }); }
+    try {
+      d = await api({ api: 'today' }, { refresh });
+      if (d && !d.rise) { d = await fetchApi({ api: 'today' }, false); memo['{"api":"today"}'] = d; lsSet('{"api":"today"}', d); } // сохранён ответ старой версии
+    }
     catch (e) { screen.innerHTML = '<div class="rs"><div class="rs-top">' + riseLogo(cachedName) + '</div>' + errorState(e) + '</div>'; return; }
     if (S.tab !== 'today') return;
     todayD = d;
