@@ -467,6 +467,8 @@
   .rs-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: var(--surface); }
   .rs-note i { width: 8px; height: 8px; border-radius: 4px; margin-top: 6px; flex: none; }
   .rs-note span { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .rs-alarm { background: var(--neg-soft); margin-top: 8px; }
+  .rs-alarm span { color: var(--neg); }
   .rs-card { background: var(--surface); border: var(--card-border); border-radius: 22px; box-shadow: var(--shadow-card); }
   .rs-rows { padding: 2px 18px; }
   .rs-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); cursor: pointer; }
@@ -627,6 +629,9 @@
   .an-svg .an-n { font: 800 11.5px var(--font); }
   .an-profit { font-size: 22px; font-weight: 800; white-space: nowrap; }
   .an-sep { height: 1px; background: var(--line); margin: 2px 0; }
+  .an-pm { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+  .an-pm b { font-weight: 800; }
+  .an-pm small { font-size: 11.5px; }
   .an-conn { display: flex; align-items: center; gap: 12px; }
   .an-conn .pj-t b { white-space: normal; }
   .mn-note span span { font-size: inherit; }
@@ -649,7 +654,8 @@
   .mr-link b { font-size: 15px; font-weight: 700; }
   .mr-link small { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
   .mr-link .i { color: var(--text-2); flex: none; }
-  .mr-check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+  .mr-check { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
+  .mr-q { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
   /* ===== «Первый запуск» ===== */
   body.onb .tabbar { display: none; }
   .onb-w { display: flex; flex-direction: column; gap: 20px; padding: 36px 8px 8px; }
@@ -1294,7 +1300,8 @@
   const RS_IC = {
     owed: ['var(--neg-soft)', 'var(--neg)', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'],
     inc: ['var(--pos-soft)', 'var(--pos)', '<path d="M12 5v14M6 13l6 6 6-6"/>'],
-    out: ['var(--accent-soft)', 'var(--accent-ink)', '<path d="M12 19V5M6 11l6-6 6 6"/>']
+    out: ['var(--accent-soft)', 'var(--accent-ink)', '<path d="M12 19V5M6 11l6-6 6 6"/>'],
+    maybe: ['var(--surface-2)', 'var(--text-2)', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']
   };
   function rsRow(ic, title, sub, value, attrs) {
     const c = RS_IC[ic];
@@ -1330,10 +1337,11 @@
     const pos = v => Math.max(0, v);
     const week = x.week && Math.abs(x.week.change) >= 1e5 ? (x.week.change > 0 ? '+' : '') + mln(x.week.change) + ' за неделю' : '';
     const runText = ro.all ? 'Всех денег, включая депозит, хватит <b>до ' + esc(ro.all.label) + '</b>.' +
-      (ro.withDebts && x.owed.total >= 1 ? ' Если клиенты заплатят долги — до ' + esc(ro.withDebts.label) + '.' : '') : '';
+      (ro.withDebts && x.owed.total >= 1 ? ' Если клиенты заплатят все долги полностью — до ' + esc(ro.withDebts.label) + '.' : '') : '';
     const rows = [];
     if (x.owed.total >= 1) rows.push(rsRow('owed', 'Вам должны', x.owed.overdue >= 1 ? 'из них ' + nb(short(x.owed.overdue).replace(' ₸', '')) + ' просрочено' : 'всё в срок', nb(short(x.owed.total)), 'data-go="projects"'));
-    if (x.incoming.show) rows.push(rsRow('inc', 'Придёт в ' + esc(x.month.name), x.incoming.conditional ? 'этапы, обещания, долги' : 'этапы и обещания', nb((x.incoming.conditional ? '≈ ' : '') + short(x.incoming.amount)), 'data-cal'));
+    if (x.incoming.show) rows.push(rsRow('inc', 'Придёт в ' + esc(x.month.name), 'подтверждённые этапы и обещания', nb(short(x.incoming.amount)), 'data-cal'));
+    if (x.maybe >= 1) rows.push(rsRow('maybe', 'Ещё могут прийти', 'долги без даты оплаты', nb(short(x.maybe)), 'data-go="projects"'));
     if (x.outgoing.amount >= 1) rows.push(rsRow('out', 'Уйдёт в ' + esc(x.month.name), 'по плану расходов', nb('≈ ' + short(x.outgoing.amount)), 'data-cal'));
     screen.innerHTML = '<div class="rs fade-in">' +
       '<div class="rs-top">' + riseLogo(x.product) + '<span class="rs-date">' + esc(x.dateLabel) + '</span></div>' +
@@ -1344,6 +1352,7 @@
         '<div class="rs-split-l"><span>счета <b class="rs-nb"' + (sp.accounts < 0 ? ' style="color:var(--neg)"' : '') + '>' + mln(sp.accounts) + '</b></span><span>касса <b class="rs-nb">' + mln(sp.cash) + '</b></span>' +
           '<span>депозит <b class="rs-nb">' + mln(sp.deposit) + ' млн</b></span></div>' +
         (runText ? '<div class="rs-note"><i style="background:' + LIGHT[ro.light] + '"></i><span>' + runText + '</span></div>' : '') +
+        (x.free && x.free.days < x.freeWarnDays ? '<div class="rs-note rs-alarm"><i style="background:var(--neg)"></i><span>Свободных денег (без депозита) хватит <b>до ' + esc(x.free.label) + '</b>.</span></div>' : '') +
       '</section>' +
       (rows.length ? '<section class="rs-card rs-rows">' + rows.join('') + '</section>' : '') +
       // «в этом месяце» — только если в журнале напоминаний за месяц есть события; иначе «заметил»
@@ -1484,7 +1493,8 @@
       (f ? '<section class="rs-card mn-fc"><div class="mn-fc-h"><b>Прогноз на ' + f.days + ' дней</b><span class="mn-legend"><span><i class="l"></i>с оплатами</span><span><i class="dsh"></i>без</span></span></div>' +
         moneyChart(f, ra && ra.label) +
         '<div class="mn-axis"><span>сегодня</span><span>' + esc(dShort(new Date(Date.now() + 30 * 864e5).toLocaleDateString('ru-RU'))) + '</span><span>' + esc(f.endLabel) + '</span></div>' +
-        '<span class="mn-cap">Ступеньки вниз — зарплата ' + esc(days) + ' числа, налоги ' + esc(tdays) + '-го.' + (ra ? ' <b style="color:var(--neg)">Без оплат деньги кончатся ' + esc(ra.label) + '.</b>' : '') + '</span></section>' : '') +
+        '<span class="mn-cap">Ступеньки вниз — зарплата ' + esc(days) + ' числа, налоги ' + esc(tdays) + '-го. Ступеньки вверх — только подтверждённые этапы и обещания клиентов.' + (ra ? ' <b style="color:var(--neg)">Без оплат деньги кончатся ' + esc(ra.label) + '.</b>' : '') + '</span>' +
+        (m.maybe >= 1 ? '<div class="mn-note" style="justify-content:space-between"><span>Ещё могут прийти — долги без даты оплаты, в прогноз не входят</span><b class="rs-nb">' + short(m.maybe) + '</b></div>' : '') + '</section>' : '') +
       (m.breakdown.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Уходит ' + short(m.spend) + ' в месяц</b><span style="color:' + (bal >= 0 ? 'var(--pos)' : 'var(--neg)') + ';font-weight:700;font-size:12.5px;white-space:nowrap">приходит ' + mln(m.income) + '</span></div>' +
         '<div class="mn-grid">' + m.breakdown.map(b => '<span class="mn-n">' + esc(b.name) + '</span><div class="mn-bar"><i style="width:' + (b.sum / maxB * 100).toFixed(0) + '%"></i></div><span class="mn-v">' + short(b.sum) + '</span>').join('') + '</div>' +
         '<span class="mn-cap">В среднем за ' + esc(m.label) + '. Переводы между своими счетами и вернувшиеся разовые платежи не считаются.</span></section>' : '') +
@@ -1529,9 +1539,10 @@
         '<b>' + esc(c.name) + '</b>' + (calM < C.length - 1 ? '<button class="pj-link" data-cmon="1" aria-label="Следующий месяц">' + I('right', 16, 2.2) + '</button>' : '') + '</span></div>' +
       '<section class="rs-card pj-main"><span class="rs-label">' + esc(c.name) + (c.todayDay ? ' · с завтрашнего дня' : '') + '</span>' +
         '<div class="cl-sum"><div><span>Придёт</span><b style="color:var(--pos)">+' + nb(mln(c.incoming) + ' млн') + '</b></div><div><span>Уйдёт</span><b>−' + nb(mln(c.outgoing) + ' млн') + '</b></div></div>' +
-        '<div class="mn-note" style="justify-content:space-between"><span>К ' + esc(c.lastLabel) + ' останется</span><b class="rs-nb" style="' + (c.end < 0 ? 'color:var(--neg)' : '') + '">≈ ' + short(c.end) + '</b></div></section>' +
+        '<div class="mn-note" style="justify-content:space-between"><span>К ' + esc(c.lastLabel) + ' останется</span><b class="rs-nb" style="' + (c.end < 0 ? 'color:var(--neg)' : '') + '">≈ ' + short(c.end) + '</b></div>' +
+        (c.maybe >= 1 ? '<span class="mn-cap">Ещё могут прийти ' + nb(short(c.maybe)) + ' — долги без даты оплаты. В «придёт» не входят.</span>' : '') + '</section>' +
       '<section class="rs-card cl-grid-c"><div class="cl-grid">' + cells + '</div>' +
-        '<span class="mn-cap">Каждый день по плану уходит ≈ ' + short(c.otherPerDay) + ' на прочие расходы. Даты оплат долгов без обещаний и этапов — условные.</span></section>' +
+        '<span class="mn-cap">Каждый день по плану уходит ≈ ' + short(c.otherPerDay) + ' на прочие расходы. Зелёные точки — подтверждённые этапы и обещания клиентов.</span></section>' +
       (days.length ? evCards : '<section class="rs-card cl-ev"><div class="pj-muted">' + (calDay ? 'В этот день платежей по плану нет.' : 'В этом месяце платежей по плану нет.') + '</div></section>') +
     '</div>';
   }
@@ -1589,9 +1600,10 @@
         '<div class="mn-note"><i style="background:' + (d.avgGap >= 0 ? 'var(--pos)' : 'var(--warn)') + '"></i><span>За ' + d.months.length + ' месяцев ' +
           (d.avgGap >= 0 ? 'приходит в среднем <b>на ' + nb(mln(d.avgGap) + ' млн') + ' больше</b>, чем уходит.' : 'уходит в среднем <b>на ' + nb(mln(-d.avgGap) + ' млн') + ' больше</b>, чем приходит.') + '</span></div>' +
       '</section>' +
-      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Прибыль за ' + esc(pr.label.toLowerCase()) + '</b><span class="an-profit" style="color:' + (pr.profit >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (pr.profit >= 0 ? '+' : '−') + nb(mln(Math.abs(pr.profit)) + ' млн ₸') + '</span></div>' +
-        '<span class="mn-cap">Выручка по актам ' + nb(mln(pr.revenue) + ' млн') + ' − расходы ' + nb(mln(pr.expenses) + ' млн') + '. Считается по документам в 1С, а не по деньгам на счёте.' +
-          (pr.revenue < 1 ? ' В ' + esc(pr.gen) + ' не было ни одного акта.' : '') + '</span>' +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Прибыль за ' + pr.months.length + ' месяца</b><span class="an-profit" style="color:' + (pr.profit >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (pr.profit >= 0 ? '+' : '−') + nb(mln(Math.abs(pr.profit)) + ' млн ₸') + '</span></div>' +
+        '<span class="mn-cap">' + esc(pr.from) + ' — ' + esc(pr.to.toLowerCase()) + ': выручка по актам ' + nb(mln(pr.revenue) + ' млн') + ' − расходы ' + nb(mln(pr.expenses) + ' млн') + '. Считается по документам в 1С, а не по деньгам на счёте.</span>' +
+        '<div class="an-pm">' + pr.months.map(x => '<span>' + esc(x.label) + ' <b style="color:' + (x.profit >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (x.profit >= 0 ? '+' : '−') + nb(mln(Math.abs(x.profit))) + '</b>' + (x.revenue < 1 ? ' <small>актов нет</small>' : '') + '</span>').join('') + '</div>' +
+        '<span class="mn-cap">В проектном бизнесе прибыль месяц к месяцу скачет: акты закрываются неравномерно, поэтому смотрим сразу ' + pr.months.length + ' месяца.</span>' +
         '<div class="an-sep"></div>' +
         '<div class="an-conn"><div class="rs-ic" style="background:var(--surface-2);width:36px;height:36px;border-radius:12px">' + I('folder', 18) + '</div>' +
           '<div class="pj-t"><b>Прибыль по каждому проекту</b><span style="white-space:normal">Бухгалтер начнёт отмечать проект в расходах — настроим вместе</span></div>' +
@@ -1666,8 +1678,11 @@
       (d.value.length ? '<section class="rs-card pj-main"><span class="rs-label">Польза ' + esc(d.product) + ' за ' + esc(d.quarter) + '</span>' +
         '<div class="mr-val">' + d.value.map(v => '<span>' + esc(v.name) + '</span><b>' + (v.kind === 'money' ? short(v.value) : v.value) + '</b>').join('') + '</div></section>' : '') +
       '<section class="rs-card mn-out"><div class="mn-fc-h" style="align-items:center"><span class="pj-t"><b>Разбор месяца</b><span>созвон ' + d.review.minutes + ' минут · ' + esc(d.review.label) + '</span></span></div></section>' +
-      '<section class="rs-card mn-out click" data-order><div class="mr-order">' + ring(o.percent) + '<span class="pj-t"><b>Порядок в учёте</b><span style="white-space:normal">' +
-        (o.total - o.passed ? (o.total - o.passed) + ' ' + ((o.total - o.passed) === 1 ? 'вопрос' : (o.total - o.passed) < 5 ? 'вопроса' : 'вопросов') + ' бухгалтеру · пройдено ' + o.passed + ' из ' + o.total : 'все ' + o.total + ' проверки пройдены') + '</span></span>' + I('right', 18, 2) + '</div></section>' +
+      (() => { const bad = o.checks.filter(c => !c.ok), n = bad.length;
+        return '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Порядок в учёте</b><span class="mr-q" style="color:' + (n ? 'var(--warn)' : 'var(--pos)') + '">' +
+          (n ? n + ' ' + (n === 1 ? 'вопрос' : n < 5 ? 'вопроса' : 'вопросов') + ' бухгалтеру' : 'вопросов нет') + '</span></div>' +
+          (n ? bad.map(c => '<div class="mr-check"><span class="rs-check rs-find">!</span><span class="pj-t"><b style="white-space:normal">' + esc(c.name.replace(/^Нет /, 'Есть ').replace(/^Все оплаты разнесены по договорам$/, 'Оплаты без договора').replace(/^Подотчёт закрыт отчётами$/, 'Подотчёт без отчётов').replace(/^Счета закрыты актами или оплачены$/, 'Счета без оплаты и без акта').replace(/^Есть минуса на счетах$/, 'Минус на счёте')) + '</b><span style="white-space:normal">' + esc(c.detail) + '</span></span></div>').join('')
+            : '<span class="mn-cap">Все проверки по данным 1С пройдены.</span>') + '</section>'; })() +
       '<section class="rs-card mr-list">' +
         link('data-go="excel"', 'Отчёты и Excel', 'файлы в чат') +
         link('data-go="home"', 'Прибыль и расходы', 'по месяцам, кварталам и годам') +
