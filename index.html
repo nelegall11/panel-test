@@ -563,6 +563,107 @@
   .rm-copy { height: 48px; border-radius: 24px; border: 1.5px solid var(--line); background: transparent; color: var(--text); font: 800 15px var(--font); cursor: pointer; }
   .rm-date { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface-2); border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--text-2); }
   .rm-date input { border: none; background: transparent; font: 800 15px var(--font); color: var(--text); }
+  /* ===== экран «Деньги» ===== */
+  .mn-cal { display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 800; }
+  .mn-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .mn-tile { background: var(--surface-2); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .mn-tile span { font-size: 13px; color: var(--text-2); font-weight: 700; }
+  .mn-tile b { font-size: 16px; font-weight: 800; }
+  .mn-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; padding: 11px 14px; border-radius: 16px; background: var(--surface-2); }
+  .mn-note i { width: 8px; height: 8px; border-radius: 4px; margin-top: 6px; flex: none; }
+  .mn-note span { font-size: 13.5px; line-height: 19px; font-weight: 600; }
+  .mn-fc, .mn-out { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .mn-fc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .mn-fc-h b { font-size: 16px; font-weight: 800; }
+  .mn-legend { display: flex; gap: 10px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+  .mn-legend span { display: flex; align-items: center; gap: 5px; }
+  .mn-legend .l { width: 14px; height: 3px; border-radius: 2px; background: var(--rise-bar-1); }
+  .mn-legend .dsh { width: 14px; height: 0; border-top: 2px dashed #8A8F99; }
+  .mn-svg { display: block; width: 100%; height: 112px; overflow: visible; }
+  .mn-svg .mn-up { font: 800 12px var(--font); fill: var(--rise-bar-1); }
+  .mn-axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); font-weight: 600; }
+  .mn-cap { font-size: 13.5px; color: var(--text-2); font-weight: 600; line-height: 1.4; }
+  .mn-grid { display: grid; grid-template-columns: 118px minmax(0, 1fr) 70px; align-items: center; column-gap: 10px; row-gap: 8px; font-size: 13px; font-weight: 600; }
+  .mn-n { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mn-bar { height: 8px; border-radius: 4px; background: var(--line); }
+  .mn-bar i { display: block; height: 8px; border-radius: 4px; background: var(--rise-bar-1); }
+  .mn-v { text-align: right; font-weight: 800; white-space: nowrap; }
+  /* ===== «Календарь» ===== */
+  .cl-mon { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 800; color: var(--accent-ink); }
+  :root[data-theme="dark"] .cl-mon { color: var(--line-c); }
+  .cl-mon .pj-link { display: flex; padding: 4px; }
+  .cl-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .cl-sum div { display: flex; flex-direction: column; gap: 1px; }
+  .cl-sum div > span { font-size: 13.5px; color: var(--text-2); font-weight: 700; }
+  .cl-sum b { font-size: 26px; font-weight: 800; }
+  .cl-grid-c { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .cl-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; }
+  .cl-wd { font-size: 13px; color: var(--text-2); font-weight: 700; text-align: center; padding-bottom: 4px; }
+  .cl-day { height: 38px; border: none; border-radius: 12px; background: transparent; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 500 14px var(--font); cursor: pointer; padding: 0; }
+  .cl-day.has { font-weight: 800; }
+  .cl-day.past { color: var(--text-2); opacity: .55; }
+  .cl-day.today { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+  .cl-day.on { background: #16245C; color: #FFFFFF; }
+  .cl-dots { display: flex; gap: 3px; height: 5px; }
+  .cl-dots i { width: 5px; height: 5px; border-radius: 3px; display: block; }
+  .cl-ev { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .cl-date { font-size: 14px; color: var(--text-2); font-weight: 700; }
+  .cl-row { display: flex; align-items: center; gap: 12px; }
+  .cl-row[data-proj] { cursor: pointer; }
+  .cl-amt { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  /* ===== «Аналитика» ===== */
+  .an-chip { display: flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--surface); box-shadow: var(--shadow-card); font-size: 13.5px; font-weight: 800; }
+  .an-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 2px; }
+  .an-two > div { display: flex; flex-direction: column; gap: 2px; }
+  .an-two b { font-size: 26px; font-weight: 800; }
+  .an-k { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--text-2); font-weight: 700; }
+  .an-k i { width: 10px; height: 10px; border-radius: 5px; }
+  .an-cmp { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .an-cmp.ok { background: var(--pos-soft); color: var(--pos); } .an-cmp.bad { background: var(--neg-soft); color: var(--neg); }
+  .an-svg { display: block; width: 100%; height: 146px; margin-top: 10px; overflow: visible; }
+  .an-svg .an-t { font: 800 12px var(--font); }
+  .an-svg .an-m { font: 600 11px var(--font); fill: var(--text-2); }
+  .an-svg .an-m.cur { font-weight: 800; fill: var(--text); }
+  .an-svg .an-n { font: 800 11.5px var(--font); }
+  .an-profit { font-size: 22px; font-weight: 800; white-space: nowrap; }
+  .an-sep { height: 1px; background: var(--line); margin: 2px 0; }
+  .an-conn { display: flex; align-items: center; gap: 12px; }
+  .an-conn .pj-t b { white-space: normal; }
+  .mn-note span span { font-size: inherit; }
+  .an-top { grid-template-columns: 112px minmax(0, 1fr) 70px; }
+  /* ===== «Налоги и зарплата» ===== */
+  .tx-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
+  .tx-row span { font-weight: 700; min-width: 0; }
+  .tx-row b { font-weight: 800; white-space: nowrap; }
+  /* ===== «Ещё» ===== */
+  .mr-val { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; column-gap: 12px; font-size: 15px; font-weight: 600; margin-top: 6px; }
+  .mr-val b { font-weight: 800; white-space: nowrap; }
+  .mr-order { display: flex; align-items: center; gap: 16px; }
+  .mr-order .pj-t { flex: 1; }
+  .mr-order > .i { color: var(--text-2); }
+  .mr-pct { font: 800 13px var(--font); fill: var(--text); }
+  .mr-list { padding: 2px 18px; }
+  .mr-link { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .mr-link:last-child { border-bottom: none; }
+  .mr-link > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .mr-link b { font-size: 15px; font-weight: 700; }
+  .mr-link small { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+  .mr-link .i { color: var(--text-2); flex: none; }
+  .mr-check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+  /* ===== «Первый запуск» ===== */
+  body.onb .tabbar { display: none; }
+  .onb-w { display: flex; flex-direction: column; gap: 20px; padding: 36px 8px 8px; }
+  .onb-logo i { width: 44px; height: 44px; border-radius: 13px; }
+  .onb-logo b { font-size: 24px; }
+  .onb-h { display: flex; flex-direction: column; gap: 8px; }
+  .onb-h b { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; }
+  .onb-h span { font-size: 15px; color: var(--text-2); font-weight: 600; }
+  .onb-f { padding: 14px 16px; display: flex; align-items: center; gap: 14px; }
+  .onb-ic { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .onb-v { font-size: 22px !important; font-weight: 800; letter-spacing: -0.02em; }
+  .pj-t b span { font-size: inherit; color: inherit; font-weight: inherit; }
+  .onb-ro { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-2); font-weight: 600; padding: 0 4px; }
+  .onb-go { height: 56px; border-radius: 28px; font-size: 15px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -573,7 +674,7 @@
   <button class="tab active" data-tab="today"><span class="ic" data-icon="house"></span>Сегодня</button>
   <button class="tab" data-tab="projects"><span class="ic" data-icon="folder"></span>Проекты</button>
   <button class="tab" data-tab="money"><span class="ic" data-icon="wallet"></span>Деньги</button>
-  <button class="tab" data-tab="home"><span class="ic" data-icon="bars"></span>Аналитика</button>
+  <button class="tab" data-tab="analytics"><span class="ic" data-icon="bars"></span>Аналитика</button>
   <button class="tab" data-tab="reports"><span class="ic" data-icon="dots"></span>Ещё</button>
 </nav>
 
@@ -589,7 +690,7 @@
   if (tg) { tg.ready(); tg.expand(); }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false };
+  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false, cal: false };
   const memo = {};
   const charts = {};
   const screen = document.getElementById('screen');
@@ -673,6 +774,7 @@
     in: '<path d="M17 7L7 17"/><path d="M17 17H7V7"/>',
     out: '<path d="M7 17L17 7"/><path d="M7 7h10v10"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    down: '<path d="M4 8l6 6 4-4 6 7"/><path d="M15 17h5v-5"/>',
     house: '<path d="M4 11.5L12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
     bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
     dots: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
@@ -827,7 +929,7 @@
 
   function homeShell(d) {
     const p = d ? d.period : { label: '…', sub: 'загрузка из 1С', canPrev: false, canNext: false };
-    return header('Аналитика', d ? 'прибыль · обновлено ' + esc(d.updated) : 'загрузка из 1С…') +
+    return header('Прибыль и расходы', d ? 'обновлено ' + esc(d.updated) : 'загрузка из 1С…', { back: 'Ещё' }) +
       '<div class="seg">' + MODES.map(m => '<button class="' + (m[0] === S.mode ? 'on' : '') + '" data-mode="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
       '<div class="period">' +
         '<button class="arrow" data-step="-1" aria-label="Предыдущий период"' + (p.canPrev ? '' : ' disabled') + '>' + I('left', 22, 2.2) + '</button>' +
@@ -1048,16 +1150,12 @@
   const sendBtn = (attrs, text) => '<button class="btn-small" ' + attrs + '>' + I('send', 15) + (text || 'В чат') + '</button>';
 
   // ================= ОТЧЁТЫ =================
-  function renderReports() {
+  function renderExcel() {
     if (S.payroll) return renderPayroll();
     const label = home ? home.period.label : 'выбранный период';
     const item = (icon, tone, title, sub, right) =>
       '<div class="row">' + iconBox(icon, tone) + '<div class="info"><div class="n">' + title + '</div><div class="s">' + sub + '</div></div>' + right + '</div>';
-    screen.innerHTML = header('Ещё', 'разделы и файлы в чат', { refresh: false }) +
-      sec('Разделы') +
-      '<div class="card fade-in">' +
-        '<div class="row click" data-go="clients">' + iconBox('users', 'blue') + '<div class="info"><div class="n">Клиенты</div><div class="s">выручка, долги, акты сверки</div></div><span class="chev">' + I('right', 18, 2.2) + '</span></div>' +
-      '</div>' +
+    screen.innerHTML = header('Отчёты и Excel', 'файлы приходят в чат с ботом', { refresh: false, back: 'Ещё' }) +
       sec('Зарплата') +
       '<div class="card fade-in"><div class="row click" data-payroll>' + iconBox('users', 'violet') +
         '<div class="info"><div class="n">Начислено и выплачено</div><div class="s">по сотрудникам и месяцам</div></div>' +
@@ -1071,8 +1169,10 @@
       sec('На сегодня') +
       '<div class="card fade-in">' +
         item('wallet', 'orange', 'Деньги и долги', 'остатки, должники, поставщики', sendBtn('data-rx="money"')) +
+        item('folder', 'blue', 'Проекты', 'долги, авансы, оплаты без договора', sendBtn('data-rx="projects"')) +
+        item('alert', 'orange', 'Где утекают деньги', 'необычные траты и подотчёт', sendBtn('data-rx="leaks"')) +
       '</div>' +
-      '<div class="tip-text fade-in">Период для отчётов — тот, что выбран в «Аналитике». Акт сверки — в карточке клиента или в списке должников.</div>';
+      '<div class="tip-text fade-in">Период для отчётов — тот, что выбран в «Прибыль и расходы». Акт сверки — в карточке клиента или в списке должников.</div>';
   }
 
   // ================= КЛИЕНТЫ =================
@@ -1317,37 +1417,320 @@
       '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="leaks">' + I('download', 18) + 'Excel в чат</button></div>';
   }
 
+  // ================= ДЕНЬГИ (RISE) =================
+  // Макет: design/rise-design/screens/NMoney.dc.html. Данные — todayData() (бот): money (виды денег, «хватит до…»
+  // через ту же runout(), куда уходят деньги) и forecast (план расходов по дням + ожидаемые оплаты).
+  async function loadToday(refresh) {
+    const d = await api({ api: 'today' }, { refresh });
+    todayD = d;
+    return d;
+  }
+
+  // прогноз на 60 дней: сплошная — с оплатами, пунктир — без; ступеньки вниз — зарплата и налоги по плану
+  function moneyChart(f, zero) {
+    const W = 342, H = 112, base = 91, top = 16, n = f.days;
+    const ev = {}; f.events.forEach(e => { ev[e.day] = (ev[e.day] || 0) + e.amount; });
+    const withV = [f.start], noV = [f.start];
+    for (let d = 1; d <= n; d++) { withV.push(withV[d - 1] - f.out[d - 1] + (ev[d] || 0)); noV.push(noV[d - 1] - f.out[d - 1]); }
+    const hi = Math.max.apply(null, withV.concat(noV)), lo = Math.min(0, Math.min.apply(null, withV.concat(noV)));
+    const zeroY = base; // ноль — на линии base, ниже — красная зона
+    const Y = v => v >= 0 ? top + (hi - v) / (hi || 1) * (zeroY - top) : zeroY + Math.min(1, -v / ((-lo) || 1)) * (H - zeroY - 2);
+    const X = d => 5 + d / n * (W - 10);
+    // ломаная по дням: точка после расходов дня и (если есть оплата) точка после оплаты — это ступенька вверх
+    const path = (arr, withEv) => {
+      let dStr = 'M' + X(0).toFixed(1) + ' ' + Y(arr[0]).toFixed(1);
+      for (let d = 1; d <= n; d++) {
+        const before = arr[d - 1] - f.out[d - 1];
+        dStr += ' L' + X(d).toFixed(1) + ' ' + Y(before).toFixed(1);
+        if (withEv && ev[d]) dStr += ' L' + X(d).toFixed(1) + ' ' + Y(arr[d]).toFixed(1);
+      }
+      return dStr;
+    };
+    const big = f.events.slice().sort((a, b) => b.amount - a.amount).slice(0, 3);
+    const zx = f.zeroDay != null && f.zeroDay <= n ? X(f.zeroDay) : null;
+    return '<svg class="mn-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Прогноз денег на 60 дней' + (zero ? ': без оплат деньги кончатся ' + esc(zero) : '') + '">' +
+      '<rect x="0" y="' + zeroY + '" width="' + W + '" height="' + (H - zeroY) + '" fill="var(--neg)" fill-opacity="0.07"/>' +
+      '<line x1="0" y1="' + zeroY + '" x2="' + W + '" y2="' + zeroY + '" stroke="var(--line-strong)" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + path(noV, false) + '" fill="none" stroke="#8A8F99" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + path(withV, true) + '" fill="none" stroke="var(--rise-bar-1)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+      '<circle cx="' + X(0) + '" cy="' + Y(f.start).toFixed(1) + '" r="5" fill="var(--surface)" stroke="var(--rise-bar-1)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+      (zx ? '<circle cx="' + zx.toFixed(1) + '" cy="' + zeroY + '" r="5" fill="var(--neg)"/>' : '') +
+      big.map(e => '<text x="' + Math.min(W - 30, X(e.day) + 3).toFixed(1) + '" y="' + Math.max(11, Y(withV[e.day]) - 5).toFixed(1) + '" class="mn-up">+' + mln(e.amount) + '</text>').join('') +
+      '</svg>';
+  }
+
   async function renderMoney(refresh) {
     if (S.leaks) return renderLeaks(refresh);
-    const shell = header('Деньги и долги', 'на сегодня');
-    screen.innerHTML = shell + skel(130, 160, 200);
+    if (S.cal) return renderCalendar(refresh);
+    const top = '<div class="pj-top"><span class="pj-title">Деньги</span><button class="pj-link mn-cal" data-cal>Календарь' + I('right', 16, 2.2) + '</button></div>';
+    screen.innerHTML = '<div class="rs">' + top + skel(230, 200, 160) + '</div>';
     let d;
-    try { d = await api({ api: 'money' }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
-    if (S.tab !== 'money') return;
-    const balance = d.cashTotal + d.debtTotal - d.credTotal;
+    try { d = await loadToday(refresh); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + top + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'money' || S.leaks || S.cal) return;
+    const m = d.money, f = d.forecast, sp = m.split, light = d.rise ? d.rise.runout.light : 'yellow';
+    if (!m) { screen.innerHTML = '<div class="rs">' + top + state('alert', 'Нет данных', 'Обновите бота до новой версии.') + '</div>'; return; }
+    const tile = (label, v) => '<div class="mn-tile"><span>' + label + '</span><b class="rs-nb"' + (v < 0 ? ' style="color:var(--neg)"' : '') + '>' + mln(v) + ' млн</b></div>';
+    const ra = m.runoutAll, rn = m.runoutNoDeposit;
+    const days = m.plan.salaryDays.join(' и '), tdays = m.plan.taxDays.join(' и ');
+    const maxB = Math.max.apply(null, m.breakdown.map(b => b.sum).concat([1]));
+    const bal = m.income - m.spend;
+    screen.innerHTML = '<div class="rs fade-in">' + top +
+      '<section class="rs-card pj-main"><span class="rs-label">Деньги сейчас</span><span class="rs-big">' + short(m.total) + '</span>' +
+        '<div class="mn-tiles">' + tile('Счета', sp.accounts) + tile('Касса', sp.cash) + tile('Депозит', sp.deposit) + '</div>' +
+        (ra ? '<div class="mn-note"><i style="background:' + LIGHT[light] + '"></i><span>Всех денег хватит <b>до ' + esc(ra.label) + '</b>.' +
+          (sp.deposit >= 1 && rn ? ' Если не трогать депозит — ' + (rn.days <= 0 ? 'денег на счетах и в кассе нет.' : 'до ' + esc(rn.label) + '.') : '') + '</span></div>' : '') +
+      '</section>' +
+      (f ? '<section class="rs-card mn-fc"><div class="mn-fc-h"><b>Прогноз на ' + f.days + ' дней</b><span class="mn-legend"><span><i class="l"></i>с оплатами</span><span><i class="dsh"></i>без</span></span></div>' +
+        moneyChart(f, ra && ra.label) +
+        '<div class="mn-axis"><span>сегодня</span><span>' + esc(dShort(new Date(Date.now() + 30 * 864e5).toLocaleDateString('ru-RU'))) + '</span><span>' + esc(f.endLabel) + '</span></div>' +
+        '<span class="mn-cap">Ступеньки вниз — зарплата ' + esc(days) + ' числа, налоги ' + esc(tdays) + '-го.' + (ra ? ' <b style="color:var(--neg)">Без оплат деньги кончатся ' + esc(ra.label) + '.</b>' : '') + '</span></section>' : '') +
+      (m.breakdown.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Уходит ' + short(m.spend) + ' в месяц</b><span style="color:' + (bal >= 0 ? 'var(--pos)' : 'var(--neg)') + ';font-weight:700;font-size:12.5px;white-space:nowrap">приходит ' + mln(m.income) + '</span></div>' +
+        '<div class="mn-grid">' + m.breakdown.map(b => '<span class="mn-n">' + esc(b.name) + '</span><div class="mn-bar"><i style="width:' + (b.sum / maxB * 100).toFixed(0) + '%"></i></div><span class="mn-v">' + short(b.sum) + '</span>').join('') + '</div>' +
+        '<span class="mn-cap">В среднем за ' + esc(m.label) + '. Переводы между своими счетами и вернувшиеся разовые платежи не считаются.</span></section>' : '') +
+    '</div>';
+  }
 
-    screen.innerHTML = header('Деньги и долги', 'обновлено ' + esc(d.updated)) +
-      '<div class="card hero fade-in"><div class="label">На счетах и в кассе</div><div class="big num">' + fmt(d.cashTotal) + '</div>' +
-        '<div class="meta split"><span>Нам должны <b class="num">' + short(d.debtTotal) + '</b></span><span>Мы должны <b class="num">' + short(d.credTotal) + '</b></span></div>' +
-        '<div class="meta" style="margin-top:8px"><span>Итого с учётом долгов <b class="num">' + short(balance) + '</b></span></div></div>' +
-      runwayBlock(d.runway) +
-      '<div id="leaksBox"></div>' +
-      sec('Счета') +
-      '<div class="card fade-in">' + (d.cash.length ? d.cash.map(x =>
-        '<div class="row">' + iconBox('bank', 'violet') + '<div class="info"><div class="n">' + esc(x.name) + '</div></div><div class="right num">' + short(x.sum) + '</div></div>'
-      ).join('') : '<div class="empty">Нет остатков</div>') + '</div>' +
-      sec('Нам должны', short(d.debtTotal)) +
-      '<div class="card fade-in">' + (d.debtors.length ? d.debtors.map(x =>
-        '<div class="row">' + avatar(x.name) + '<div class="info click" data-client="' + x.key + '"><div class="n">' + esc(x.name) + '</div><div class="s red num">' + fmt(x.sum) + '</div></div>' +
-        '<button class="btn-small" data-actc="' + x.key + '" data-ap="ty">' + I('act', 15) + 'Акт</button></div>'
-      ).join('') : '<div class="empty">Никто не должен</div>') + '</div>' +
-      sec('Мы должны', short(d.credTotal)) +
-      '<div class="card fade-in">' + (d.creditors.length ? d.creditors.map(x =>
-        '<div class="row">' + avatar(x.name) + '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="s">поставщик</div></div><div class="right num">' + short(x.sum) + '</div></div>'
-      ).join('') : '<div class="empty">Долгов перед поставщиками нет</div>') + '</div>' +
-      '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-mxls>' + I('download', 18) + 'Excel в чат</button></div>';
-    loadLeaksBox(refresh);
+  // ================= КАЛЕНДАРЬ (RISE, из «Денег») =================
+  // Макет: NCalendar. Данные — todayData().calendar (бот): тот же план расходов и тот же список поступлений,
+  // что в прогнозе на «Деньгах». Точки: зелёная — придёт, синяя — уйдёт (зарплата, налоги).
+  let calM = null, calDay = null;
+  const WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  const calIc = e => e.kind === 'salary' ? 'ЗП' : e.kind === 'tax' ? 'НГ' : initials(e.title);
+  async function renderCalendar(refresh) {
+    const top = '<button class="pj-back" data-back>' + I('left', 18, 2.2) + 'Деньги</button>';
+    screen.innerHTML = '<div class="rs">' + top + skel(160, 300, 140) + '</div>';
+    let d;
+    try { d = await loadToday(refresh); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + top + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'money' || !S.cal) return;
+    const C = d.calendar || [];
+    if (!C.length) { screen.innerHTML = '<div class="rs">' + top + state('alert', 'Нет данных', 'Обновите бота до новой версии.') + '</div>'; return; }
+    if (calM === null) { const c0 = C[0]; calM = c0.daysIn - c0.todayDay < 7 && C.length > 1 ? 1 : 0; }
+    calM = Math.max(0, Math.min(C.length - 1, calM));
+    const c = C[calM];
+    const byDay = {}; c.days.forEach(x => { byDay[x.d] = x; });
+    const lead = (c.firstWd + 6) % 7; // понедельник — первый
+    let cells = WD.map(w => '<span class="cl-wd">' + w + '</span>').join('') + '<span></span>'.repeat(lead);
+    for (let dd = 1; dd <= c.daysIn; dd++) {
+      const x = byDay[dd], inc = x && x.events.some(e => e.amount > 0), outE = x && x.events.some(e => e.amount < 0);
+      const sel = calDay === dd, past = c.todayDay && dd < c.todayDay, isToday = c.todayDay === dd;
+      cells += '<button class="cl-day' + (sel ? ' on' : '') + (past ? ' past' : '') + (isToday ? ' today' : '') + (x ? ' has' : '') + '" data-cday="' + dd + '">' + dd +
+        '<span class="cl-dots">' + (inc ? '<i style="background:' + (sel ? '#fff' : 'var(--pos)') + '"></i>' : '') + (outE ? '<i style="background:' + (sel ? '#fff' : 'var(--rise-bar-1)') + '"></i>' : '') + '</span></button>';
+    }
+    const days = calDay ? c.days.filter(x => x.d === calDay) : c.days;
+    const evCards = days.map(x => '<section class="rs-card cl-ev"><b class="cl-date">' + x.d + ' ' + esc(c.gen) + ', ' + WDL[x.wd] + '</b>' +
+      x.events.map(e => '<div class="cl-row"' + (e.key ? ' data-proj="' + esc(e.key) + '"' : '') + '><div class="pj-av" style="' + (e.amount < 0 ? '' : 'background:var(--pos-soft);color:var(--pos)') + '">' + esc(calIc(e)) + '</div>' +
+        '<div class="pj-t"><b>' + esc(e.title) + '</b><span>' + esc(e.sub) + '</span></div>' +
+        '<span class="cl-amt" style="color:' + (e.amount > 0 ? 'var(--pos)' : 'var(--text)') + '">' + (e.amount > 0 ? '+ ' : '− ') + nb(mln(Math.abs(e.amount)) + ' млн ₸') + '</span></div>').join('') + '</section>').join('');
+    screen.innerHTML = '<div class="rs fade-in">' + top +
+      '<div class="pj-top"><span class="pj-title">Календарь</span><span class="cl-mon">' +
+        (calM > 0 ? '<button class="pj-link" data-cmon="-1" aria-label="Предыдущий месяц">' + I('left', 16, 2.2) + '</button>' : '') +
+        '<b>' + esc(c.name) + '</b>' + (calM < C.length - 1 ? '<button class="pj-link" data-cmon="1" aria-label="Следующий месяц">' + I('right', 16, 2.2) + '</button>' : '') + '</span></div>' +
+      '<section class="rs-card pj-main"><span class="rs-label">' + esc(c.name) + (c.todayDay ? ' · с завтрашнего дня' : '') + '</span>' +
+        '<div class="cl-sum"><div><span>Придёт</span><b style="color:var(--pos)">+' + nb(mln(c.incoming) + ' млн') + '</b></div><div><span>Уйдёт</span><b>−' + nb(mln(c.outgoing) + ' млн') + '</b></div></div>' +
+        '<div class="mn-note" style="justify-content:space-between"><span>К ' + esc(c.lastLabel) + ' останется</span><b class="rs-nb" style="' + (c.end < 0 ? 'color:var(--neg)' : '') + '">≈ ' + short(c.end) + '</b></div></section>' +
+      '<section class="rs-card cl-grid-c"><div class="cl-grid">' + cells + '</div>' +
+        '<span class="mn-cap">Каждый день по плану уходит ≈ ' + short(c.otherPerDay) + ' на прочие расходы. Даты оплат долгов без обещаний и этапов — условные.</span></section>' +
+      (days.length ? evCards : '<section class="rs-card cl-ev"><div class="pj-muted">' + (calDay ? 'В этот день платежей по плану нет.' : 'В этом месяце платежей по плану нет.') + '</div></section>') +
+    '</div>';
+  }
+  function onCalendar(t, ds) {
+    if (ds.cday) { haptic(); const v = Number(ds.cday); calDay = calDay === v ? null : v; renderCalendar(false); return true; }
+    if (ds.cmon) { haptic(); calM += Number(ds.cmon); calDay = null; renderCalendar(false); return true; }
+    return false;
+  }
+
+  // ================= АНАЛИТИКА (RISE) =================
+  // Макет: NAnalytics. Данные — analyticsData() (бот): пришло/ушло за 6 мес. (те же потоки, что в запасе прочности),
+  // прибыль за последний закрытый месяц по документам, лучшие клиенты за год.
+  function anChart(ms) {
+    const W = 320, x0 = 10, step = (262 - 10) / Math.max(1, ms.length - 1), top = 14, bottom = 100;
+    const hi = Math.max.apply(null, ms.map(m => Math.max(m.in, m.out)).concat([1]));
+    const Y = v => (bottom - (v / hi) * (bottom - top)).toFixed(1);
+    const X = i => (x0 + i * step).toFixed(1);
+    const line = (k, c) => '<path d="' + ms.map((m, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(m[k])).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      ms.map((m, i) => '<circle cx="' + X(i) + '" cy="' + Y(m[k]) + '" r="3.5" fill="' + c + '"/>').join('');
+    const last = ms[ms.length - 1];
+    // подписи у концов линий: выше — та, что больше
+    const outTop = last.out >= last.in;
+    const lbl = (txt, v, y, c) => '<text x="270" y="' + y + '" class="an-t" fill="' + c + '">' + txt + '</text><text x="270" y="' + (y + 13) + '" class="an-t" fill="' + c + '">' + mln(v) + '</text>';
+    const yOut = Math.min(Number(Y(last.out)), Number(Y(last.in))) - 2, yIn = Math.max(Number(Y(last.out)), Number(Y(last.in))) + 12;
+    return '<svg class="an-svg" viewBox="0 0 ' + W + ' 146" role="img" aria-label="Пришло и ушло по месяцам и итог каждого месяца">' +
+      '<line x1="0" y1="' + bottom + '" x2="262" y2="' + bottom + '" stroke="var(--line-strong)" stroke-width="1"/>' +
+      line('out', '#D9822B') + line('in', 'var(--rise-bar-1)') +
+      (outTop ? lbl('ушло', last.out, Math.max(10, yOut - 10), '#D9822B') + lbl('пришло', last.in, Math.min(92, yIn), 'var(--rise-bar-1)')
+              : lbl('пришло', last.in, Math.max(10, yOut - 10), 'var(--rise-bar-1)') + lbl('ушло', last.out, Math.min(92, yIn), '#D9822B')) +
+      ms.map((m, i) => '<text x="' + X(i) + '" y="118" text-anchor="middle" class="an-m' + (i === ms.length - 1 ? ' cur' : '') + '">' + m.label + '</text>').join('') +
+      '<line x1="0" y1="124" x2="262" y2="124" stroke="var(--line)" stroke-width="1"/>' +
+      ms.map((m, i) => '<text x="' + X(i) + '" y="137" text-anchor="middle" class="an-n" fill="' + (m.net >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (m.net >= 0 ? '+' : '−') + mln(Math.abs(m.net)) + '</text>').join('') +
+      '<text x="292" y="137" class="an-m">итог</text></svg>';
+  }
+  async function renderAnalytics(refresh) {
+    const top = name => '<div class="pj-top"><span class="pj-title">Аналитика</span><span class="an-chip">' + ANALYTICS_MONTHS + ' месяцев</span></div>';
+    screen.innerHTML = '<div class="rs">' + top() + skel(330, 140, 150) + '</div>';
+    let d;
+    try { d = await api({ api: 'analytics' }, { refresh }); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + top() + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'analytics') return;
+    const c = d.current, p = d.previous;
+    const chip = (diff, goodWhenUp) => {
+      if (!p || Math.abs(diff) < 5e4) return '';
+      const good = goodWhenUp ? diff > 0 : diff < 0;
+      return '<span class="an-cmp ' + (good ? 'ok' : 'bad') + '">' + I(diff > 0 ? 'up' : 'down', 13, 2.6) + mln(Math.abs(diff)) + ' к ' + ['январю', 'февралю', 'марту', 'апрелю', 'маю', 'июню', 'июлю', 'августу', 'сентябрю', 'октябрю', 'ноябрю', 'декабрю'][p.m] + '</span>';
+    };
+    const pr = d.profit, maxTop = Math.max.apply(null, d.top.map(x => x.revenue).concat([1]));
+    screen.innerHTML = '<div class="rs fade-in">' + top() +
+      '<section class="rs-card pj-main"><span class="rs-label">' + esc(c.name) + (c.open ? ' · по ' + d.dayOfMonth + '-е' : '') + '</span>' +
+        '<div class="an-two"><div><span class="an-k"><i style="background:var(--rise-bar-1)"></i>Пришло</span><b>' + nb(mln(c.in) + ' млн') + '</b>' + chip(c.in - (p ? p.in : 0), true) + '</div>' +
+          '<div><span class="an-k"><i style="background:#D9822B"></i>Ушло</span><b>' + nb(mln(c.out) + ' млн') + '</b>' + chip(c.out - (p ? p.out : 0), false) + '</div></div>' +
+        anChart(d.months) +
+        '<span class="mn-cap">Синяя линия — сколько пришло, оранжевая — сколько ушло. Внизу итог месяца: <b style="color:var(--pos)">плюс</b> или <b style="color:var(--neg)">минус</b>. Без переводов между своими счетами и вернувшихся разовых платежей.</span>' +
+        '<div class="mn-note"><i style="background:' + (d.avgGap >= 0 ? 'var(--pos)' : 'var(--warn)') + '"></i><span>За ' + d.months.length + ' месяцев ' +
+          (d.avgGap >= 0 ? 'приходит в среднем <b>на ' + nb(mln(d.avgGap) + ' млн') + ' больше</b>, чем уходит.' : 'уходит в среднем <b>на ' + nb(mln(-d.avgGap) + ' млн') + ' больше</b>, чем приходит.') + '</span></div>' +
+      '</section>' +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Прибыль за ' + esc(pr.label.toLowerCase()) + '</b><span class="an-profit" style="color:' + (pr.profit >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (pr.profit >= 0 ? '+' : '−') + nb(mln(Math.abs(pr.profit)) + ' млн ₸') + '</span></div>' +
+        '<span class="mn-cap">Выручка по актам ' + nb(mln(pr.revenue) + ' млн') + ' − расходы ' + nb(mln(pr.expenses) + ' млн') + '. Считается по документам в 1С, а не по деньгам на счёте.' +
+          (pr.revenue < 1 ? ' В ' + esc(pr.gen) + ' не было ни одного акта.' : '') + '</span>' +
+        '<div class="an-sep"></div>' +
+        '<div class="an-conn"><div class="rs-ic" style="background:var(--surface-2);width:36px;height:36px;border-radius:12px">' + I('folder', 18) + '</div>' +
+          '<div class="pj-t"><b>Прибыль по каждому проекту</b><span style="white-space:normal">Бухгалтер начнёт отмечать проект в расходах — настроим вместе</span></div>' +
+          '<button class="pj-link" data-anconn>Подключить</button></div></section>' +
+      (d.top.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Лучшие клиенты за ' + d.year + '</b></div>' +
+        '<div class="mn-grid an-top">' + d.top.map(x => '<span class="mn-n" style="color:var(--text);font-weight:700">' + esc(x.name) + '</span><div class="mn-bar"><i style="width:' + (x.revenue / maxTop * 100).toFixed(0) + '%"></i></div><span class="mn-v">' + nb(mln(x.revenue) + ' млн') + '</span>').join('') + '</div>' +
+        '<span class="mn-cap">По выручке (актам) с 1 января.</span></section>' : '') +
+    '</div>';
+  }
+  const ANALYTICS_MONTHS = 6;
+  function openConnect() {
+    openSheet(sheetHead('Прибыль по проектам', 'что нужно сделать в 1С') +
+      '<div class="card"><div style="line-height:1.55">Сейчас в 1С расходы (закупки, работы подрядчиков) не привязаны к договорам клиентов, поэтому прибыль по каждому проекту посчитать нельзя.<br><br>' +
+      'Что поможет: бухгалтер заводит номенклатурную группу на каждый проект и указывает её в закупках и актах подрядчиков. После этого RISE сможет показать выручку, расходы и прибыль по проекту.</div></div>' +
+      '<div class="actions one"><button class="btn secondary" data-close>Понятно</button></div>');
+  }
+
+  // ================= НАЛОГИ И ЗАРПЛАТА (RISE, из «Ещё») =================
+  // Макет: NTaxes. Данные — taxesData() (бот): ближайший платёж по тому же плану, что в календаре и прогнозе,
+  // налоги — по прошлому месяцу (счета 31xx/32xx), зарплата по сотрудникам (начисления прошлого месяца), подотчёт.
+  async function renderTaxes(refresh) {
+    const back = '<button class="pj-back" data-back>' + I('left', 18, 2.2) + 'Ещё</button>';
+    const top = '<div class="pj-top"><span class="pj-title">Налоги и зарплата</span></div>';
+    screen.innerHTML = '<div class="rs">' + back + top + skel(180, 200, 260) + '</div>';
+    let d;
+    try { d = await api({ api: 'taxes' }, { refresh }); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + back + top + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'taxes') return;
+    const n = d.next, t = d.taxes, pr = d.payroll;
+    const shown = (pr.people || []).slice(0, 5), more = (pr.people || []).length - shown.length;
+    screen.innerHTML = '<div class="rs fade-in">' + back + top +
+      (n ? '<section class="rs-card pj-main"><span class="rs-label">Ближайший платёж · ' + esc(n.label) + '</span>' +
+        '<span class="rs-big" style="font-size:40px;line-height:46px">' + fmt(n.amount) + '</span>' +
+        '<span class="mn-cap">' + [n.salary ? 'зарплата ' + nb(mln(n.salary) + ' млн') : '', n.taxes ? 'налоги и взносы ' + nb(mln(n.taxes) + ' млн') : ''].filter(Boolean).join(' + ') + ' · по плану</span>' +
+        '<div class="mn-note" style="justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px;font-weight:700"><i style="background:' + (n.enough ? 'var(--pos)' : 'var(--neg)') + ';margin-top:0"></i>' +
+          (n.enough ? 'Денег на платёж хватает' : 'Денег на платёж не хватит') + '</span><button class="pj-link" data-cal>В календаре</button></div>' +
+        '<span class="mn-cap">После платежа останется ≈ ' + short(n.balanceAfter) + ', если до этого ничего не придёт.</span></section>' : '') +
+      (t && t.items.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Налоги' + (d.taxDate ? ' ' + esc(d.taxDate) : '') + '</b><b class="rs-nb">≈ ' + nb(mln(t.total) + ' млн ₸') + '</b></div>' +
+        t.items.slice(0, 4).map(x => '<div class="tx-row"><span>' + esc(x.name) + '</span><b>' + fmt(x.sum) + '</b></div>').join('') +
+        (t.items.length > 4 ? '<span class="mn-cap">ещё ' + esc(t.items.slice(4).map(x => x.name.toLowerCase()).join(', ')) + ' · ' + fmt(t.items.slice(4).reduce((s, x) => s + x.sum, 0)) + '</span>' : '') +
+        '<span class="mn-cap">Оценка по ' + esc(t.label.toLowerCase().replace(/ь$/, 'ю').replace(/т$/, 'ту').replace(/й$/, 'ю')) + ': сколько заплатили в ' + esc(t.gen) + '.</span></section>' : '') +
+      (shown.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Зарплата</b><b class="rs-nb">' + nb(mln(d.plan.salary) + ' млн ₸') + ' / мес</b></div>' +
+        shown.map(x => '<div class="cl-row"><div class="pj-av">' + esc(initials(x.name)) + '</div><div class="pj-t"><b>' + esc(x.name) + '</b><span>начислено ' + short(x.accrued) + '</span></div>' +
+          '<span class="cl-amt">' + fmt(x.net) + '</span></div>').join('') +
+        '<div class="mn-fc-h" style="align-items:center">' + (more > 0 ? '<span class="mn-cap">ещё ' + more + ' ' + (more % 10 === 1 && more % 100 !== 11 ? 'сотрудник' : more % 10 >= 2 && more % 10 <= 4 && (more % 100 < 10 || more % 100 >= 20) ? 'сотрудника' : 'сотрудников') + '</span>' : '<span></span>') +
+          (d.imprest.overdue >= 1 ? '<span class="pj-chip bad" data-leaks style="cursor:pointer">подотчёт ' + mln(d.imprest.overdue) + ' млн без отчётов</span>' : '') + '</div>' +
+        '<span class="mn-cap">На руки за ' + esc(pr.label.toLowerCase()) + '. «' + nb(mln(d.plan.salary) + ' млн / мес') + '» — сколько в среднем уходит на зарплату, по нему считается календарь.</span></section>' : '') +
+    '</div>';
+  }
+
+  // ================= ЕЩЁ (RISE) =================
+  // Макет: NMore. Данные — moreData() (бот): польза за квартал (журнал напоминаний и находки), разбор месяца (дата из MORE),
+  // «порядок в учёте» (доля пройденных проверок), разделы и настройки.
+  function ring(pct) {
+    const r = 22, c = 2 * Math.PI * r, col = pct >= 75 ? 'var(--pos)' : pct >= 50 ? 'var(--warn)' : 'var(--neg)';
+    return '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="6"/>' +
+      '<circle cx="28" cy="28" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 28 28)"/>' +
+      '<text x="28" y="32.5" text-anchor="middle" class="mr-pct">' + pct + '%</text></svg>';
+  }
+  async function renderMore(refresh) {
+    if (S.payroll) { S.tab = 'excel'; return renderExcel(); }
+    const top = '<div class="pj-top"><span class="pj-title">Ещё</span></div>';
+    screen.innerHTML = '<div class="rs">' + top + skel(150, 80, 120, 300) + '</div>';
+    let d;
+    try { d = await api({ api: 'more' }, { refresh }); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + top + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'reports') return;
+    moreD = d;
+    const o = d.order;
+    const link = (attrs, title, sub) => '<div class="mr-link click" ' + attrs + '><span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + I('right', 18, 2) + '</div>';
+    screen.innerHTML = '<div class="rs fade-in">' + top +
+      (d.value.length ? '<section class="rs-card pj-main"><span class="rs-label">Польза ' + esc(d.product) + ' за ' + esc(d.quarter) + '</span>' +
+        '<div class="mr-val">' + d.value.map(v => '<span>' + esc(v.name) + '</span><b>' + (v.kind === 'money' ? short(v.value) : v.value) + '</b>').join('') + '</div></section>' : '') +
+      '<section class="rs-card mn-out"><div class="mn-fc-h" style="align-items:center"><span class="pj-t"><b>Разбор месяца</b><span>созвон ' + d.review.minutes + ' минут · ' + esc(d.review.label) + '</span></span></div></section>' +
+      '<section class="rs-card mn-out click" data-order><div class="mr-order">' + ring(o.percent) + '<span class="pj-t"><b>Порядок в учёте</b><span style="white-space:normal">' +
+        (o.total - o.passed ? (o.total - o.passed) + ' ' + ((o.total - o.passed) === 1 ? 'вопрос' : (o.total - o.passed) < 5 ? 'вопроса' : 'вопросов') + ' бухгалтеру · пройдено ' + o.passed + ' из ' + o.total : 'все ' + o.total + ' проверки пройдены') + '</span></span>' + I('right', 18, 2) + '</div></section>' +
+      '<section class="rs-card mr-list">' +
+        link('data-go="excel"', 'Отчёты и Excel', 'файлы в чат') +
+        link('data-go="home"', 'Прибыль и расходы', 'по месяцам, кварталам и годам') +
+        link('data-go="clients"', 'Клиенты', 'выручка, долги, акты сверки') +
+        link('data-go="taxes"', 'Налоги и зарплата', 'ближайший платёж, сотрудники') +
+        link('data-leaks', 'Где утекают деньги', 'необычные траты и подотчёт') +
+        link('data-mrnotif', 'Уведомления в Telegram', '«Разбор недели» по понедельникам в ' + d.weekly.hour + ':00') +
+        link('data-mr1c', 'Подключение 1С', esc(d.org)) +
+      '</section></div>';
+  }
+  let moreD = null;
+  function openOrder() {
+    const o = moreD.order;
+    openSheet(sheetHead('Порядок в учёте', 'пройдено ' + o.passed + ' из ' + o.total + ' · ' + o.percent + '%') +
+      '<div class="card">' + o.checks.map(c => '<div class="mr-check"><span class="rs-check ' + (c.ok ? '' : 'rs-find') + '" style="' + (c.ok ? 'background:var(--pos)' : '') + '">' + (c.ok ? I('check', 13, 3.2) : '!') + '</span>' +
+        '<span class="pj-t"><b style="white-space:normal">' + esc(c.name) + '</b>' + (c.detail ? '<span style="white-space:normal">' + esc(c.detail) + '</span>' : '<span>всё в порядке</span>') + '</span></div>').join('') + '</div>' +
+      '<div class="tip-text">Проверки по данным 1С. Когда бухгалтер исправит, процент вырастет сам.</div>');
+  }
+  function openNotif() {
+    const d = moreD;
+    openSheet(sheetHead('Уведомления в Telegram', 'что присылает бот') +
+      '<div class="card" style="line-height:1.55">«Разбор недели» — каждый понедельник в ' + d.weekly.hour + ':00 (' + esc(d.weekly.tz) + '): деньги, долги, что сделать.<br><br>' +
+      'Включается и выключается в проекте бота функциями <b>setupWeeklyTrigger</b> и <b>removeWeeklyTrigger</b>. Команды в чате: /today, /projects, /payments, /leaks.</div>' +
+      '<div class="actions one"><button class="btn secondary" data-close>Понятно</button></div>');
+  }
+  function open1c() {
+    const d = moreD;
+    openSheet(sheetHead('Подключение 1С', esc(d.org)) +
+      '<div class="card" style="line-height:1.55">' + esc(d.product) + ' читает данные 1С:Фреш через стандартный интерфейс OData. <b>Только чтение — ' + esc(d.product) + ' ничего не меняет в 1С.</b><br><br>' +
+      'Графики оплат, свои названия проектов, журнал напоминаний и отметки «сделано» хранятся в отдельной Google Таблице.</div>' +
+      (d.sheetUrl ? '<div class="actions one"><button class="btn secondary" data-glink="' + esc(d.sheetUrl) + '">Открыть таблицу</button></div>' : ''));
+  }
+
+  // ================= ПЕРВЫЙ ЗАПУСК (RISE) =================
+  // Макет: NOnboarding. Показывается один раз на устройстве (флаг в localStorage). Три самые сильные реальные находки.
+  const ONB_KEY = 'koz1:onboarded';
+  const onboarded = () => { try { return localStorage.getItem(ONB_KEY) === '1'; } catch (e) { return true; } };
+  async function renderOnboarding() {
+    document.body.classList.add('onb');
+    screen.innerHTML = '<div class="onb-w">' + riseLogo('') + '<div class="onb-h"><b>Проверяем вашу 1С…</b><span>Это займёт несколько секунд.</span></div>' + skel(76, 76, 76) + '</div>';
+    let d;
+    try { d = await loadToday(false); }
+    catch (e) { finishOnboarding(); return; }
+    const x = d.rise || {}, o = x.onboard;
+    if (!o || !o.finds.length) { finishOnboarding(); return; }
+    const IC = {
+      debt: ['var(--neg-soft)', 'var(--neg)', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'],
+      imprest: ['var(--warn-soft)', 'var(--warn)', '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4"/><path d="M12 17v.01"/>'],
+      date: ['var(--accent-soft)', 'var(--accent-ink)', '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/>']
+    };
+    screen.innerHTML = '<div class="onb-w fade-in">' + riseLogo(x.product).replace('rs-logo', 'rs-logo onb-logo') +
+      '<div class="onb-h"><b>' + esc(x.product) + ' проверил вашу 1С</b><span>Деньги, ' + o.contracts + ' ' + (o.contracts % 10 === 1 && o.contracts % 100 !== 11 ? 'договор' : o.contracts % 10 >= 2 && o.contracts % 10 <= 4 && (o.contracts % 100 < 10 || o.contracts % 100 >= 20) ? 'договора' : 'договоров') +
+        ' и ' + o.payments + ' ' + (o.payments % 10 === 1 && o.payments % 100 !== 11 ? 'платёж' : o.payments % 10 >= 2 && o.payments % 10 <= 4 && (o.payments % 100 < 10 || o.payments % 100 >= 20) ? 'платежа' : 'платежей') + ' за год. Вот что важно знать:</span></div>' +
+      o.finds.map(f => { const c = IC[f.kind]; return '<section class="rs-card onb-f"><div class="onb-ic" style="background:' + c[0] + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + c[1] + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c[2] + '</svg></div>' +
+        '<div class="pj-t"><b class="onb-v" style="color:' + c[1] + '">' + (f.kind === 'date' ? esc(f.date) : nb(short(f.value))) + '</b><span style="white-space:normal">' + esc(f.text) + '</span></div></section>'; }).join('') +
+      '<div class="onb-ro">' + I('lock', 16, 2) + 'Только чтение — ' + esc(x.product) + ' ничего не меняет в 1С</div>' +
+      '<button class="pj-cta onb-go" data-onbgo>Открыть ' + esc(x.product) + '</button></div>';
+  }
+  function finishOnboarding() {
+    try { localStorage.setItem(ONB_KEY, '1'); } catch (e) {}
+    document.body.classList.remove('onb');
+    S.tab = 'today';
+    render();
   }
 
   // ================= ПРОЕКТЫ (RISE) =================
@@ -1791,15 +2174,15 @@
 
   // ================= ЗАРПЛАТА =================
   async function renderPayroll(refresh) {
-    const shell = header('Зарплата', 'начислено и выплачено', { back: 'Ещё' }) + chips(S.payPeriod, 'data-pp');
+    const shell = header('Зарплата', 'начислено и выплачено', { back: 'Отчёты и Excel' }) + chips(S.payPeriod, 'data-pp');
     screen.innerHTML = shell + skel(90, 160, 160);
     let d;
     try { d = await api({ api: 'payroll', period: S.payPeriod }, { refresh }); }
     catch (e) { screen.innerHTML = shell + errorState(e); return; }
-    if (S.tab !== 'reports' || !S.payroll) return;
+    if (S.tab !== 'excel' || !S.payroll) return;
     const t = d.total;
 
-    screen.innerHTML = header('Зарплата', esc(d.label) + ' · сотрудников: ' + d.headcount, { back: 'Ещё' }) + chips(S.payPeriod, 'data-pp') +
+    screen.innerHTML = header('Зарплата', esc(d.label) + ' · сотрудников: ' + d.headcount, { back: 'Отчёты и Excel' }) + chips(S.payPeriod, 'data-pp') +
       '<div class="grid three fade-in">' +
         stat('Начислено', short(t.accrued)) +
         stat('На руки', short(t.net), 'удержано ' + short(t.withheld)) +
@@ -1830,16 +2213,20 @@
       screen.innerHTML = state('phone', 'Откройте панель из бота', 'Панель работает только внутри Telegram — нажмите кнопку «Панель» в чате с ботом.');
       return;
     }
+    if (S.tab === 'today' && !onboarded()) { renderOnboarding(); return; }
     if (S.tab === 'today') renderToday(refresh);
     else if (S.tab === 'home') renderHome(refresh);
+    else if (S.tab === 'analytics') renderAnalytics(refresh);
+    else if (S.tab === 'taxes') renderTaxes(refresh);
+    else if (S.tab === 'excel') renderExcel(refresh);
     else if (S.tab === 'clients') renderClients(refresh);
     else if (S.tab === 'money') renderMoney(refresh);
     else if (S.tab === 'projects') renderProjects(refresh);
-    else renderReports(refresh);
+    else renderMore(refresh);
   }
 
-  const REPORT_SUBS = ['clients']; // открываются из «Ещё»
-  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; S.proj = null; render(); }
+  const REPORT_SUBS = ['clients', 'home', 'taxes', 'excel']; // открываются из «Ещё»
+  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; S.proj = null; S.cal = false; render(); }
   function openClient(key) { closeSheet(); haptic(); S.tab = 'clients'; S.client = key; render(); }
   function goBack() {
     if (S.sheet) return closeSheet();
@@ -1847,18 +2234,19 @@
     if (S.client) { S.client = null; render(); return; }
     if (S.payroll) { S.payroll = false; render(); return; }
     if (S.leaks) { S.leaks = false; render(); return; }
+    if (S.cal) { S.cal = false; render(); return; }
     if (REPORT_SUBS.indexOf(S.tab) !== -1) goTab('reports');
   }
   function updateBack() {
     if (!tg || !tg.BackButton) return;
-    if (S.sheet || S.client || S.payroll || S.leaks || S.proj || REPORT_SUBS.indexOf(S.tab) !== -1) tg.BackButton.show(); else tg.BackButton.hide();
+    if (S.sheet || S.client || S.payroll || S.leaks || S.proj || S.cal || REPORT_SUBS.indexOf(S.tab) !== -1) tg.BackButton.show(); else tg.BackButton.hide();
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
 
   document.querySelector('.tabbar').addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     haptic();
-    if (b.dataset.tab === S.tab && (S.client || S.payroll || S.leaks || S.proj)) { S.client = null; S.payroll = false; S.leaks = false; S.proj = null; render(); return; }
+    if (b.dataset.tab === S.tab && (S.client || S.payroll || S.leaks || S.proj || S.cal)) { S.client = null; S.payroll = false; S.leaks = false; S.proj = null; S.cal = false; render(); return; }
     goTab(b.dataset.tab);
   });
   document.getElementById('backdrop').addEventListener('click', closeSheet);
@@ -1867,9 +2255,16 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy],[data-rmtone],[data-rmyes],[data-rmno],[data-ptitle],[data-ptsave]');
+    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy],[data-rmtone],[data-rmyes],[data-rmno],[data-ptitle],[data-ptsave],[data-cal],[data-cday],[data-cmon],[data-anconn],[data-order],[data-mrnotif],[data-mr1c],[data-onbgo]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
+    if ('cal' in ds) { haptic(); closeSheet(); S.tab = 'money'; S.leaks = false; S.cal = true; calM = null; calDay = null; return render(); }
+    if (onCalendar(t, ds)) return;
+    if ('anconn' in ds) { haptic(); return openConnect(); }
+    if ('order' in ds) { haptic(); return openOrder(); }
+    if ('onbgo' in ds) { haptic('medium'); return finishOnboarding(); }
+    if ('mrnotif' in ds) { haptic(); return openNotif(); }
+    if ('mr1c' in ds) { haptic(); return open1c(); }
     if (onProjects(t, ds)) return;
     if (onStages(t, ds)) return;
     if (ds.mode) { if (ds.mode !== S.mode) { haptic(); S.mode = ds.mode; render(); } return; }
