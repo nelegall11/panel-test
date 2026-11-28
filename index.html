@@ -1333,8 +1333,8 @@
       (ro.withDebts && x.owed.total >= 1 ? ' Если клиенты заплатят долги — до ' + esc(ro.withDebts.label) + '.' : '') : '';
     const rows = [];
     if (x.owed.total >= 1) rows.push(rsRow('owed', 'Вам должны', x.owed.overdue >= 1 ? 'из них ' + nb(short(x.owed.overdue).replace(' ₸', '')) + ' просрочено' : 'всё в срок', nb(short(x.owed.total)), 'data-go="projects"'));
-    if (x.incoming.show) rows.push(rsRow('inc', 'Придёт в ' + esc(x.month.name), 'оплаты клиентов по этапам', nb(short(x.incoming.amount)), 'data-go="projects"'));
-    if (x.outgoing.amount >= 1) rows.push(rsRow('out', 'Уйдёт в ' + esc(x.month.name), 'в среднем за 6 мес.', nb('≈ ' + short(x.outgoing.amount)), 'data-go="money"'));
+    if (x.incoming.show) rows.push(rsRow('inc', 'Придёт в ' + esc(x.month.name), x.incoming.conditional ? 'этапы, обещания и долги · даты долгов условные' : 'этапы и обещания клиентов', nb((x.incoming.conditional ? '≈ ' : '') + short(x.incoming.amount)), 'data-cal'));
+    if (x.outgoing.amount >= 1) rows.push(rsRow('out', 'Уйдёт в ' + esc(x.month.name), 'зарплата, налоги, остальное — по плану', nb('≈ ' + short(x.outgoing.amount)), 'data-cal'));
     screen.innerHTML = '<div class="rs fade-in">' +
       '<div class="rs-top">' + riseLogo(x.product) + '<span class="rs-date">' + esc(x.dateLabel) + '</span></div>' +
       '<section class="rs-hero"><span class="rs-label">Сейчас на счетах</span>' +
