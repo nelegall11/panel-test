@@ -15,7 +15,6 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* =====================================================================
      СТИЛЬ 4 · «ТИХИЙ»
@@ -617,6 +616,72 @@
   .an-pm b { font-weight: 800; }
   .an-pm small { font-size: 11.5px; }
   .an-pl { font-size: 14px; font-weight: 700; color: var(--text-2); }
+  .an-per { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .an-per > div { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+  .an-per b { font-size: 18px; font-weight: 800; }
+  .an-per span { font-size: 13px; color: var(--text-2); font-weight: 600; }
+  .an-arr { flex: none; width: 40px; height: 40px; border: none; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); cursor: pointer; }
+  .an-arr:disabled { opacity: .35; cursor: default; }
+  .an-why { display: inline-flex; align-items: center; gap: 2px; }
+  .an-hero-v { font-size: 36px; line-height: 44px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .an-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--text-2); margin-top: 6px; }
+  .an-meta b { color: var(--text); font-weight: 800; }
+  .an-hint { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+  .an-tile { gap: 3px; cursor: pointer; }
+  .an-tile .pj-chip { align-self: flex-start; margin-bottom: 2px; }
+  .rs-lines { display: flex; flex-direction: column; gap: 10px; }
+  .tx-row.bold span, .tx-row.bold b { font-weight: 800; }
+  .rs-sub { font-size: 16px; font-weight: 800; margin-top: 4px; }
+  .rs-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rs-acts.one { grid-template-columns: 1fr; }
+  .rs-acts .pj-btn { justify-content: center; height: 46px; border-radius: 23px; }
+  .pj-btn.sec { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .mn-n.click { cursor: pointer; color: var(--text); font-weight: 700; }
+  .rs-bars { display: flex; flex-direction: column; gap: 10px; }
+  .rs-bar { display: flex; flex-direction: column; gap: 5px; }
+  .rs-bar .tx-row { font-size: 14px; } .rs-bar .tx-row span { font-weight: 600; overflow-wrap: anywhere; }
+  .rs-bar.click { cursor: pointer; } .rs-bar.click .tx-row span { font-weight: 700; }
+  .rs-num { flex: none; width: 24px; height: 24px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .rs-item.click { cursor: pointer; } .rs-item-v { flex: none; margin-left: auto; font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .rs-small { height: 34px !important; padding: 0 12px !important; font-size: 13px !important; border-radius: 17px !important; gap: 5px !important; }
+  .pj-view { margin-bottom: 2px; }
+  .pj-seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-title-s { font-size: 24px; line-height: 30px; }
+  .cl-head { display: flex; flex-direction: column; gap: 4px; }
+  .rs-search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--text-2); }
+  .rs-search input { flex: 1; min-width: 0; border: none; background: transparent; font: 600 15px var(--font); color: var(--text); outline: none; }
+  .cl-list { padding: 6px 16px; }
+  .cl-list .cl-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .cl-list .cl-row:last-child { border-bottom: none; }
+  .cl-row .pj-t { flex: 1; min-width: 0; }
+  .cl-row .pj-t b, .cl-row .pj-t span { white-space: normal; overflow-wrap: anywhere; }
+  .cl-r { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+  .cl-r b { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .cl-r small { font-size: 12px; color: var(--text-2); font-weight: 600; }
+  .cl-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; height: 110px; align-items: end; }
+  .cl-bar { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+  .cl-bar i { display: block; width: 100%; max-width: 16px; border-radius: 4px; background: var(--rise-bar-1); }
+  .cl-bar span { font-size: 9.5px; color: var(--text-2); font-weight: 600; }
+  .cl-ct { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cl-ct:last-child { border-bottom: none; }
+  .cl-ct > b { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .cl-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+  .cl-facts b { color: var(--text); font-weight: 800; white-space: nowrap; }
+  .rs-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 2px; }
+  .rs-chips::-webkit-scrollbar { display: none; }
+  .rs-chips button { flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: none; background: var(--surface); box-shadow: var(--shadow-card); color: var(--text-2); font: 700 13.5px var(--font); cursor: pointer; }
+  .rs-chips button.on { background: #16245C; color: #FFFFFF; }
+  .pr-m .pr-people { display: none; } .pr-m.open .pr-people { display: block; }
+  .pr-m .mn-fc-h { align-items: center; cursor: pointer; } .pr-m.open .mn-fc-h .i { transform: rotate(90deg); }
+  .mn-acc small { font-size: 12px; font-weight: 700; }
+  .mn-acc { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 0; }
+  .mn-acc .pj-t { min-width: 0; }
+  .mn-acc .pj-t b { white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 19px; }
+  .mn-acc > b { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .mn-mv { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 16px; row-gap: 8px; align-items: baseline; font-size: 14.5px; font-weight: 800; }
+  .mn-mv > span:nth-child(-n+3) { font-size: 12.5px; color: var(--text-2); font-weight: 700; text-align: right; }
+  .mn-mv > span { text-align: right; white-space: nowrap; }
+  .mn-mv b { font-weight: 700; } .mn-mv small { font-size: 12px; color: var(--text-2); font-weight: 600; }
   .mn-note span span { font-size: inherit; }
   .an-top { grid-template-columns: 112px minmax(0, 1fr) 70px; }
   /* ===== «Налоги и зарплата» ===== */
@@ -693,7 +758,7 @@
   }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
-  const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false, anPer: 'month' };
+  const S = { tab: 'today', mode: 'month', offset: { month: 1, quarter: 1, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false };
   const memo = {};
   const charts = {};
   const screen = document.getElementById('screen');
@@ -896,106 +961,10 @@
   }
 
   // ================= общие блоки =================
-  function header(title, sub, opts) {
-    opts = opts || {};
-    return (opts.back ? '<button class="back" data-back>' + I('left', 18, 2.2) + esc(opts.back) + '</button>' : '') +
-      '<div class="top"><div style="min-width:0"><h1>' + esc(title) + '</h1>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
-      (opts.refresh === false ? '' : '<button class="icon-btn' + (busy() ? ' spin' : '') + '" data-refresh aria-label="Обновить"><span>' + I('refresh', 19) + '</span></button>') + '</div>';
-  }
-  function chips(active, attr) {
-    return '<div class="chips">' + PERIODS.map(p => '<button class="chip' + (p[0] === active ? ' active' : '') + '" ' + attr + '="' + p[0] + '">' + p[1] + '</button>').join('') + '</div>';
-  }
-  function kpi(label, value, sub, color, attrs) {
-    return '<div class="kpi' + (attrs ? ' click' : '') + '" ' + (attrs || '') + '><div class="label">' + label + '</div>' +
-      '<div class="value num">' + value + '</div>' + (sub || '') + '</div>';
-  }
-  function bars(list, total, colorFn, rowAttr) {
-    if (!list.length) return '<div class="empty">Нет данных за период</div>';
-    const max = Math.max.apply(null, list.map(x => x.sum).concat([1]));
-    return list.map((x, i) =>
-      '<div class="bar-row' + (rowAttr && rowAttr(x) ? ' click" ' + rowAttr(x) : '"') + '><div class="bar-top"><span class="name">' + esc(x.name) + '</span>' +
-      '<span class="val num">' + short(x.sum) + (total ? ' · ' + Math.round(x.sum / total * 100) + '%' : '') + '</span></div>' +
-      '<div class="bar"><i style="width:' + Math.max(2, x.sum / max * 100) + '%;background:' + colorFn(i) + '"></i></div></div>').join('');
-  }
-  const clientAttr = x => x.key ? 'data-client="' + x.key + '"' : '';
-
   function destroyCharts() { Object.keys(charts).forEach(k => { charts[k].destroy(); delete charts[k]; }); }
 
   // ================= ГЛАВНАЯ =================
-  const MODES = [['month', 'Месяц'], ['quarter', 'Квартал'], ['year', 'Год']];
-  const STATUS = {
-    ok: { text: 'Норма', cls: 'b-ok' },
-    warn: { text: 'Внимание', cls: 'b-warn' },
-    risk: { text: 'Риск', cls: 'b-risk' }
-  };
-  const NEWS_ICON = { bad: ['i-risk', 'alert'], good: ['i-ok', 'up'], warn: ['i-warn', 'warn'], info: ['i-info', 'coins'] };
   let home = null;
-
-  function homeShell(d) {
-    const p = d ? d.period : { label: '…', sub: 'загрузка из 1С', canPrev: false, canNext: false };
-    return header('Прибыль и расходы', d ? 'обновлено ' + esc(d.updated) : 'загрузка из 1С…', { back: 'Ещё' }) +
-      '<div class="seg">' + MODES.map(m => '<button class="' + (m[0] === S.mode ? 'on' : '') + '" data-mode="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
-      '<div class="period">' +
-        '<button class="arrow" data-step="-1" aria-label="Предыдущий период"' + (p.canPrev ? '' : ' disabled') + '>' + I('left', 22, 2.2) + '</button>' +
-        '<div class="pl"><div class="t">' + esc(p.label) + '</div><div class="s' + (p.prelim ? ' prelim' : '') + '">' + esc(p.sub) + '</div></div>' +
-        '<button class="arrow" data-step="1" aria-label="Следующий период"' + (p.canNext ? '' : ' disabled') + '>' + I('right', 22, 2.2) + '</button>' +
-      '</div>';
-  }
-
-  async function renderHome(refresh) {
-    screen.innerHTML = homeShell(null) + skel(150, 190, 140, 140, 220);
-    let d;
-    try { d = await api({ api: 'home', mode: S.mode, offset: S.offset[S.mode] }, { refresh }); }
-    catch (e) { screen.innerHTML = homeShell(null) + errorState(e); return; }
-    if (S.tab !== 'home') return;
-    home = d;
-    const k = d.kpi, p = d.period;
-
-    let deltaPill;
-    if (k.netPct === null) deltaPill = '<span class="pill flat">' + (p.prelim ? 'период ещё идёт' : 'нет сравнения') + '</span>';
-    else deltaPill = '<span class="pill ' + (k.netPct >= 0 ? 'up' : 'down') + '">' + (k.netPct >= 0 ? '▲ ' : '▼ ') + Math.abs(k.netPct) + '%</span><span>' + esc(p.prevText) + '</span>';
-
-    const chartHtml = profitChart(d.bars);
-
-    screen.innerHTML = homeShell(d) +
-      (p.prelim ? '<div class="banner fade-in">' + I('clock', 18) + '<span>' + (p.mode === 'year'
-        ? 'Год ещё не закончился: показаны данные с января по сегодня. Цифры текущего месяца предварительные.'
-        : 'Период ещё не закрыт: часть расходов (зарплату, амортизацию) бухгалтер вносит в конце месяца. Цифры предварительные.') + '</span></div>' : '') +
-
-      '<button class="card hero tap fade-in" data-sheet="profit">' +
-        '<div class="label row-between"><span>Чистая прибыль</span><span class="link">Из чего' + I('right', 16, 2.2) + '</span></div>' +
-        '<div class="big num" style="color:' + (k.net < 0 ? 'var(--red)' : 'var(--text)') + '">' + fmt(k.net) + '</div>' +
-        '<div class="meta">' + deltaPill + '</div>' +
-        '<div class="meta split"><span>Выручка <b class="num">' + short(k.revenue) + '</b></span><span>Рентабельность <b>' + k.margin + '%</b></span></div>' +
-      '</button>' +
-
-      '<div class="card fade-in"><h2>Прибыль по месяцам <small>нажмите на месяц</small></h2>' +
-        chartHtml + '</div>' +
-
-      '<div class="grid fade-in">' + d.tiles.map(t =>
-        '<button class="kpi tile" data-sheet="' + t.kind + '">' +
-          '<span class="row-between"><span class="badge ' + STATUS[t.status].cls + '"><i></i>' + STATUS[t.status].text + '</span><span class="chev">' + I('right', 16, 2.2) + '</span></span>' +
-          '<span class="tt">' + esc(t.title) + '</span><span class="value num">' + esc(t.value) + '</span><span class="small">' + esc(t.note) + '</span>' +
-        '</button>').join('') + '</div>' +
-
-      '<div class="section-title fade-in"><span>Что важно</span><small>' + esc(p.label) + '</small></div>' +
-      (d.news.length ? d.news.map(n =>
-        '<div class="card news fade-in"><span class="ic ' + NEWS_ICON[n.kind][0] + '">' + I(NEWS_ICON[n.kind][1], 18) + '</span>' +
-        '<div><div class="nt">' + esc(n.title) + '</div><div class="nx">' + esc(n.text) + '</div></div></div>').join('')
-        : '<div class="card news fade-in"><span class="ic i-ok">' + I('check', 18, 2.4) + '</span><div><div class="nt">Всё спокойно</div><div class="nx">За период не было ничего необычного</div></div></div>') +
-
-      (d.tips.length ? '<div class="section-title fade-in"><span>Советы</span></div>' +
-        '<div class="card tips fade-in">' + d.tips.map((t, i) =>
-          '<div class="tipr"><span class="num-badge">' + (i + 1) + '</span><div class="tb"><div>' + esc(t.text) + '</div>' +
-          (t.action ? '<button class="btn-small" ' + (t.act.type === 'act' ? 'data-actc="' + t.act.client + '" data-ap="ty"' : 'data-sheet="' + t.act.kind + '"') + '>' + I(t.act.type === 'act' ? 'act' : 'chart', 16) + esc(t.action) + '</button>' : '') +
-          '</div></div>').join('') + '</div>' : '') +
-
-      '<div class="actions fade-in">' +
-        '<button class="btn" data-send="report">' + I('send', 18) + 'Отчёт в чат</button>' +
-        '<button class="btn secondary" data-send="excel">' + I('download', 18) + 'Excel в чат</button>' +
-      '</div>';
-    prefetchTabs();
-  }
 
   // ================= ГРАФИК ПРИБЫЛИ ПО МЕСЯЦАМ =================
   // Плавная линия с мягкой заливкой до нуля. Ниже нуля (убыток) линия и заливка красные.
@@ -1083,48 +1052,26 @@
     return '<div class="top"><div style="min-width:0"><h1>' + esc(title) + '</h1>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
       '<button class="icon-btn" data-close aria-label="Закрыть">' + I('close', 18, 2.2) + '</button></div>';
   }
-  function lines(rows) {
-    return '<div class="card">' + rows.map(r =>
-      '<div class="line' + (r.bold ? ' bold' : '') + '"><span>' + esc(r.name) + (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</span>' +
-      '<span class="num" style="' + (r.color ? 'color:' + r.color : '') + '">' + r.value + '</span></div>').join('') + '</div>';
-  }
-
   function showSheet(kind) {
     if (!home) return;
     haptic();
     const d = home, k = d.kpi;
+    const total = d.structure.reduce((s, x) => s + x.sum, 0);
     if (kind === 'profit') {
-      const rows = [{ name: 'Выручка', value: fmt(k.revenue) },
-        { name: 'Себестоимость', note: 'зарплата и налоги сотрудников и др.', value: '−' + fmt(k.cost) },
-        { name: 'Расходы периода', note: 'аренда, услуги, банк и др.', value: '−' + fmt(k.opex) }];
+      const rows = [{ name: 'Выручка', value: fmt(k.revenue) }, { name: 'Себестоимость', value: (k.cost ? '−' : '') + fmt(k.cost) }, { name: 'Расходы периода', value: (k.opex ? '−' : '') + fmt(k.opex) }];
       if (k.otherIncome) rows.push({ name: 'Прочие доходы', value: '+' + fmt(k.otherIncome) });
       if (k.tax) rows.push({ name: 'КПН', value: '−' + fmt(k.tax) });
-      rows.push({ name: 'Чистая прибыль', value: fmt(k.net), bold: true, color: k.net < 0 ? 'var(--red)' : 'var(--green)' });
-      openSheet(sheetHead('Из чего прибыль', esc(d.period.label)) + lines(rows) +
-        '<div class="card"><h2>Куда уходят деньги</h2>' + bars(d.structure, d.structure.reduce((s, x) => s + x.sum, 0), i => COLORS[i % COLORS.length]) + '</div>');
-    } else if (kind === 'cash') {
-      const c = d.cash;
-      openSheet(sheetHead('Деньги на счетах', 'остаток на сегодня') +
-        lines(c.accounts.map(a => ({ name: a.name, value: short(a.sum) })).concat([{ name: 'Всего', value: fmt(c.total), bold: true }])) +
-        (c.cover !== null ? lines([{ name: 'Расходы в среднем за месяц', note: 'по последним 3 закрытым месяцам', value: short(c.avgExp) },
-          { name: 'Хватит на', value: String(c.cover).replace('.', ',') + ' мес.', bold: true, color: c.cover >= 2 ? 'var(--green)' : c.cover >= 1 ? 'var(--yellow)' : 'var(--red)' }]) : '') +
-        '<div class="actions one"><button class="btn secondary" data-go="money">Все счета и долги' + I('right', 18, 2.2) + '</button></div>');
-    } else if (kind === 'debts') {
-      const list = d.debts.list;
-      openSheet(sheetHead('Долги клиентов', 'на сегодня · ' + list.length + ' клиент(ов) · ' + short(d.debts.total)) +
-        '<div class="card">' + (list.length ? list.map(x =>
-          '<div class="row">' + avatar(x.name) + '<div class="info click" data-client="' + x.key + '"><div class="n">' + esc(x.name) + '</div>' +
-          '<div class="s red num">' + fmt(x.sum) + '</div></div><button class="btn-small" data-actc="' + x.key + '" data-ap="ty">' + I('act', 16) + 'Акт</button></div>').join('')
-          : '<div class="empty">Никто не должен</div>') + '</div>');
-    } else if (kind === 'expenses') {
-      const total = d.structure.reduce((s, x) => s + x.sum, 0);
-      openSheet(sheetHead('Куда уходят деньги', esc(d.period.label) + ' · ' + short(total)) +
-        '<div class="card">' + bars(d.structure, total, i => COLORS[i % COLORS.length]) + '</div>' +
-        '<div class="actions one"><button class="btn secondary" data-send="excel">' + I('download', 18) + 'Расшифровка в Excel</button></div>');
+      rows.push({ name: 'Чистая прибыль', value: fmt(k.net), bold: true, color: d.noExpenses ? 'var(--text-2)' : k.net < 0 ? 'var(--neg)' : 'var(--pos)' });
+      openSheet(rsSheet('Из чего прибыль', esc(d.period.label), rsLines(rows) +
+        (d.structure.length ? '<b class="rs-sub">Куда уходят деньги · ' + short(total) + '</b>' + rsBars(d.structure) : '')));
+    } else {
+      openSheet(rsSheet('Куда уходят деньги', esc(d.period.label) + ' · ' + short(total),
+        (d.structure.length ? rsBars(d.structure) : '<div class="pj-muted">Расходов за период нет</div>') +
+        rsBtns([rsBtn('data-send="excel"', 'download', 'Расшифровка в Excel', true)])));
     }
   }
 
-  // детали месяца (тап по столбику графика)
+  // детали месяца (нажатие на месяц графика прибыли)
   async function openMonth(y, m) {
     haptic();
     openSheet(skel(120, 90, 180));
@@ -1133,13 +1080,13 @@
     catch (e) { openSheet(errorState(e)); return; }
     const k = d.kpi;
     const total = d.structure.reduce((s, x) => s + x.sum, 0);
-    openSheet(sheetHead(d.label, d.open ? 'месяц не закрыт · предварительно' : 'сравнение с ' + esc(d.prevLabel)) +
-      '<div class="card hero"><div class="label">Чистая прибыль</div><div class="big num" style="color:' + (k.net >= 0 ? 'var(--text)' : 'var(--red)') + '">' + fmt(k.net) + '</div>' +
-        '<div class="meta">' + (d.open ? '' : delta(k.net, k.netPrev)) + '<span>Рентабельность <b>' + (k.revenue ? Math.round(k.net / k.revenue * 100) : 0) + '%</b></span></div></div>' +
-      '<div class="grid">' + kpi('Выручка', short(k.revenue), d.open ? '' : delta(k.revenue, k.revenuePrev), 'var(--blue)') +
-        kpi('Расходы', short(k.expenses), d.open ? '' : delta(k.expenses, k.expensesPrev, true), 'var(--orange)') + '</div>' +
-      '<div class="card"><h2>Откуда пришли деньги</h2>' + bars(d.clients, k.revenue, () => 'var(--blue)', clientAttr) + '</div>' +
-      '<div class="card"><h2>Куда ушли деньги <small>' + short(total) + '</small></h2>' + bars(d.structure, total, i => COLORS[i % COLORS.length]) + '</div>');
+    openSheet(rsSheet(d.label, d.open ? 'месяц ещё идёт' : '',
+      rsLines([{ name: 'Чистая прибыль', value: fmt(k.net), bold: true, color: k.net < 0 ? 'var(--neg)' : '' },
+        { name: 'Выручка', value: fmt(k.revenue) }, { name: 'Расходы', value: fmt(k.expenses) },
+        { name: 'Рентабельность', value: (k.revenue ? Math.round(k.net / k.revenue * 100) : 0) + '%' }]) +
+      (d.open && k.expenses < 1 ? '<span class="mn-cap">Бухгалтер ещё не внёс расходы</span>' : '') +
+      (d.clients.length ? '<b class="rs-sub">Откуда пришли деньги</b>' + rsBars(d.clients, x => x.key ? 'data-client="' + esc(x.key) + '"' : '') : '') +
+      (d.structure.length ? '<b class="rs-sub">Куда ушли деньги · ' + short(total) + '</b>' + rsBars(d.structure) : '')));
   }
   function closeSheet() {
     S.sheet = false; updateBack();
@@ -1148,122 +1095,127 @@
   }
 
   // ================= ОБЩИЕ ЭЛЕМЕНТЫ ЭКРАНОВ =================
-  const sec = (title, small) => '<div class="section-title fade-in"><span>' + title + '</span>' + (small ? '<small>' + small + '</small>' : '') + '</div>';
-  const iconBox = (name, tone) => '<div class="avatar ib ' + (tone || 'blue') + '">' + I(name, 18) + '</div>';
-  const stat = (label, value, sub) => '<div class="kpi stat"><div class="label">' + label + '</div><div class="value num">' + value + '</div>' + (sub ? '<div class="small">' + sub + '</div>' : '') + '</div>';
-  const sendBtn = (attrs, text) => '<button class="btn-small" ' + attrs + '>' + I('send', 15) + (text || 'В чат') + '</button>';
-
-  // ================= ОТЧЁТЫ =================
+  // ================= ОТЧЁТЫ И EXCEL (RISE, из «Ещё») =================
+  // Файлы приходят в чат с ботом. Период «за период» — тот, что выбран в «Аналитике».
   function renderExcel() {
-    if (S.payroll) return renderPayroll();
-    const label = home ? home.period.label : 'выбранный период';
-    const item = (icon, tone, title, sub, right) =>
-      '<div class="row">' + iconBox(icon, tone) + '<div class="info"><div class="n">' + title + '</div><div class="s">' + sub + '</div></div>' + right + '</div>';
-    screen.innerHTML = header('Отчёты и Excel', 'файлы приходят в чат с ботом', { refresh: false, back: 'Ещё' }) +
-      sec('Зарплата') +
-      '<div class="card fade-in"><div class="row click" data-payroll>' + iconBox('users', 'violet') +
-        '<div class="info"><div class="n">Начислено и выплачено</div><div class="s">по сотрудникам и месяцам</div></div>' +
-        '<span class="chev">' + I('right', 18, 2.2) + '</span></div></div>' +
-      sec('Excel за период', esc(label)) +
-      '<div class="card fade-in">' +
-        item('chart', 'blue', 'Прибыль и расходы', 'с расшифровкой по статьям', sendBtn('data-rx="profit"')) +
-        item('coins', 'green', 'Доходы по клиентам', 'выручка по клиентам и договорам', sendBtn('data-rx="income"')) +
-        item('users', 'violet', 'Зарплата', 'по сотрудникам и месяцам', sendBtn('data-rx="payroll"')) +
-      '</div>' +
-      sec('На сегодня') +
-      '<div class="card fade-in">' +
-        item('wallet', 'orange', 'Деньги и долги', 'остатки, должники, поставщики', sendBtn('data-rx="money"')) +
-        item('folder', 'blue', 'Проекты', 'долги, авансы, оплаты без договора', sendBtn('data-rx="projects"')) +
-        item('alert', 'orange', 'Где утекают деньги', 'необычные траты и подотчёт', sendBtn('data-rx="leaks"')) +
-      '</div>' +
-      '<div class="tip-text fade-in">Период для отчётов — тот, что выбран в «Прибыль и расходы». Акт сверки — в карточке клиента или в списке должников.</div>';
+    const label = home ? home.period.label : 'период из «Аналитики»';
+    const item = (title, sub, attrs) => '<div class="mn-acc"><span class="pj-t"><b>' + title + '</b><span>' + sub + '</span></span>' +
+      '<button class="pj-btn sec rs-small" ' + attrs + '>' + I('send', 15) + 'В чат</button></div>';
+    screen.innerHTML = '<div class="rs fade-in">' + rsBack('Ещё') + rsTop('Отчёты и Excel') +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>За период</b><span class="an-hint">' + esc(label) + '</span></div>' +
+        item('Отчёт о прибыли', 'текстом в чат', 'data-send="report"') +
+        item('Прибыль и расходы', 'Excel с расшифровкой по статьям', 'data-rx="profit"') +
+        item('Доходы по клиентам', 'Excel по клиентам и договорам', 'data-rx="income"') +
+        item('Зарплата', 'Excel по сотрудникам и месяцам', 'data-rx="payroll"') +
+      '</section>' +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>На сегодня</b></div>' +
+        item('Деньги и долги', 'остатки, должники, поставщики', 'data-rx="money"') +
+        item('Проекты', 'долги, авансы, оплаты без договора', 'data-rx="projects"') +
+        item('Где утекают деньги', 'необычные траты и подотчёт', 'data-rx="leaks"') +
+      '</section>' +
+      '<span class="mn-cap" style="padding:0 6px">Акт сверки — в карточке клиента</span>' +
+    '</div>';
   }
 
-  // ================= КЛИЕНТЫ =================
+  // ================= КЛИЕНТЫ (RISE, вкладка в «Проектах») =================
+  // clientsList(): выручка с 1 января и долг / аванс по каждому договору (как на «Сегодня» и в «Проектах»).
+  const pjViewSeg = () => '<div class="pj-seg two pj-view">' + [['projects', 'Проекты'], ['clients', 'Клиенты']].map(v =>
+    '<button class="' + ((S.pjView || 'projects') === v[0] ? 'on' : '') + '" data-pjview="' + v[0] + '">' + v[1] + '</button>').join('') + '</div>';
   async function renderClients(refresh) {
     if (S.client) return renderClient(S.client, refresh);
-    const shell = header('Клиенты', 'выручка за ' + new Date().getFullYear() + ' и долги на сегодня', { back: 'Ещё' });
-    screen.innerHTML = shell + skel(46, 46, 90, 300);
+    const top = pjTop('Проекты', productNow()) + pjViewSeg();
+    screen.innerHTML = '<div class="rs">' + top + skel(120, 46, 300) + '</div>';
     let list;
     try { list = await api({ api: 'clients' }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
-    if (S.tab !== 'clients' || S.client) return;
+    catch (e) { screen.innerHTML = '<div class="rs">' + top + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'projects' || S.pjView !== 'clients' || S.client) return;
     const totalRev = list.reduce((s, c) => s + Math.max(0, c.revenue), 0);
     const totalDebt = list.reduce((s, c) => s + Math.max(0, c.debt), 0);
+    const totalAdv = list.reduce((s, c) => s + Math.max(0, c.advance || 0), 0);
     const debtors = list.filter(c => c.debt >= 1).length;
-
-    screen.innerHTML = shell +
-      '<label class="search-wrap">' + I('search', 18) +
-        '<input class="search" id="search" type="search" placeholder="Поиск клиента" aria-label="Поиск клиента" value="' + esc(S.search) + '"></label>' +
-      '<div class="seg two">' +
+    screen.innerHTML = '<div class="rs fade-in">' + top +
+      '<section class="rs-card pj-main"><div class="mn-tiles">' +
+        '<div class="mn-tile"><span>Выручка ' + new Date().getFullYear() + '</span><b class="rs-nb">' + mln(totalRev) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>Должны нам</span><b class="rs-nb" style="color:' + (totalDebt >= 1 ? 'var(--neg)' : 'var(--text)') + '">' + mln(totalDebt) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>Авансы</span><b class="rs-nb">' + mln(totalAdv) + ' млн</b></div></div></section>' +
+      '<label class="rs-search">' + I('search', 18) + '<input id="search" type="search" placeholder="Поиск клиента" aria-label="Поиск клиента" value="' + esc(S.search) + '"></label>' +
+      '<div class="pj-seg two">' +
         '<button class="' + (S.clientFilter === 'all' ? 'on' : '') + '" data-cf="all">Все · ' + list.length + '</button>' +
         '<button class="' + (S.clientFilter === 'debt' ? 'on' : '') + '" data-cf="debt">Должники · ' + debtors + '</button></div>' +
-      '<div class="grid fade-in" style="margin-top:12px">' + stat('Выручка за год', short(totalRev)) + stat('Должны нам', '<span class="' + (totalDebt >= 1 ? 'red' : '') + '">' + short(totalDebt) + '</span>') + '</div>' +
-      '<div class="card fade-in" id="clientList"></div>';
-
+      '<section class="rs-card cl-list" id="clientList"></section>' +
+    '</div>';
     const draw = () => {
       const q = S.search.toLowerCase().trim();
-      const rows = list.filter(c => (!q || c.name.toLowerCase().includes(q)) && (S.clientFilter === 'all' || c.debt >= 1));
+      const rows = list.filter(c => (!q || c.name.toLowerCase().includes(q)) && (S.clientFilter === 'all' || c.debt >= 1))
+        .sort((a, b) => S.clientFilter === 'debt' ? b.debt - a.debt : 0);
       document.getElementById('clientList').innerHTML = rows.length ? rows.map(c =>
-        '<div class="row click" data-client="' + c.key + '">' + avatar(c.name) +
-        '<div class="info"><div class="n">' + esc(c.name) + '</div><div class="s num">выручка ' + short(c.revenue) + '</div></div>' +
-        '<div class="right num">' + (c.debt >= 1 ? '<span class="red">' + short(c.debt) + '</span><div class="s">долг</div>'
-          : c.debt <= -1 ? '<span class="green">' + short(-c.debt) + '</span><div class="s">аванс</div>'
-          : '<span class="muted">' + I('check', 16, 2.4) + '</span>') + '</div></div>'
-      ).join('') : '<div class="empty">Никого не нашли</div>';
+        '<div class="cl-row click" data-client="' + esc(c.key) + '"><div class="pj-av">' + esc(initials(c.name)) + '</div>' +
+        '<div class="pj-t"><b>' + esc(c.name) + '</b><span>выручка ' + short(c.revenue) + '</span></div>' +
+        '<span class="cl-r">' + (c.debt >= 1 ? '<b style="color:var(--neg)">' + short(c.debt) + '</b><small>долг</small>'
+          : (c.advance || 0) >= 1 ? '<b>' + short(c.advance) + '</b><small>аванс</small>' : '<small>' + I('check', 15, 2.4) + '</small>') + '</span></div>').join('')
+        : '<div class="pj-muted" style="padding:14px 0">Никого не нашли</div>';
     };
     draw();
     document.getElementById('search').addEventListener('input', e => { S.search = e.target.value; draw(); });
   }
 
+  // выручка по месяцам за 12 мес. — столбики
+  function revBars(series) {
+    const v = series.revenue, n = v.length, max = Math.max.apply(null, v.concat([1]));
+    if (!n) return '';
+    return '<div class="cl-bars">' + v.map((x, i) => '<div class="cl-bar" title="' + esc(series.labels[i]) + ': ' + esc(short(x)) + '"><i style="height:' + Math.max(x > 0 ? 3 : 0, x / max * 100).toFixed(0) + '%"></i><span>' + esc(series.labels[i]) + '</span></div>').join('') + '</div>';
+  }
   async function renderClient(key, refresh) {
-    const shell = header('Клиент', '', { back: 'Клиенты' });
-    screen.innerHTML = shell + skel(90, 180, 200);
+    const back = rsBack('Клиенты');
+    screen.innerHTML = '<div class="rs">' + back + skel(140, 160, 200) + '</div>';
     updateBack();
     let c;
     try { c = await api({ api: 'client', key: key }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
+    catch (e) { screen.innerHTML = '<div class="rs">' + back + errorState(e) + '</div>'; return; }
     if (S.client !== key) return;
-    const debtVal = c.debt >= 1 ? '<span class="red">' + short(c.debt) + '</span>' : c.debt <= -1 ? '<span class="green">' + short(-c.debt) + '</span>' : '<span class="green">нет</span>';
-
-    screen.innerHTML = header(c.name, c.lastPayment ? 'последняя оплата ' + c.lastPayment.date + ' · ' + short(c.lastPayment.sum) : 'оплат в этом и прошлом году не было', { back: 'Клиенты' }) +
-      '<div class="grid three fade-in">' +
-        stat('Выручка', short(c.revenueYear), 'за ' + c.year + ' год') +
-        stat(c.debt <= -1 ? 'Аванс' : 'Долг', debtVal, c.debt <= -1 ? 'оплачено вперёд' : 'на сегодня') +
-        stat('Договоров', String(c.contracts.length), '') +
-      '</div>' +
-      (c.payable >= 1 ? '<div class="banner fade-in">' + I('out', 18) + '<span>Мы должны этому контрагенту как поставщику: <b>' + fmt(c.payable) + '</b></span></div>' : '') +
-      sec('Выручка по месяцам', '12 мес., млн ₸') +
-      '<div class="card fade-in"><div class="chart-wrap small"><canvas id="clientChart"></canvas></div></div>' +
-      sec('Договоры') +
-      '<div class="card fade-in">' + (c.contracts.length ? c.contracts.map(x =>
-        '<div class="contract"><div class="t">' + I('file', 16) + '<span>' + esc(x.name) + '</span></div>' +
-        (x.percent != null ? '<div class="bar"><i style="width:' + Math.min(100, Math.max(2, x.percent)) + '%;background:var(--green)"></i></div>' : '') +
-        '<div class="facts">' + (x.sum ? '<span>Сумма <b class="num">' + short(x.sum) + '</b></span>' : '') +
-        '<span>Отгружено <b class="num">' + short(x.shipped) + '</b></span><span>Оплачено <b class="num">' + short(x.paid) + '</b></span>' +
-        (x.debt >= 1 ? '<span>Долг <b class="red num">' + short(x.debt) + '</b></span>' : '') +
-        (x.percent != null ? '<span>Закрыт <b>' + x.percent + '%</b></span>' : '') + '</div></div>'
-      ).join('') : '<div class="empty">Договоров с покупателем нет</div>') + '</div>' +
-      '<div class="actions fade-in" style="margin-top:12px">' +
-        '<button class="btn" data-actc="' + key + '" data-ap="ty">' + I('act', 18) + 'Акт за год</button>' +
-        '<button class="btn secondary" data-actc="' + key + '" data-ap="ly">' + I('act', 18) + 'За прошлый год</button>' +
-      '</div>' +
-      '<div class="actions one fade-in"><button class="btn secondary" data-cxls="' + key + '">' + I('download', 18) + 'Договоры в Excel</button></div>';
-
-    const el = document.getElementById('clientChart');
-    if (el && window.Chart) {
-      charts.client = new Chart(el, {
-        type: 'bar',
-        data: { labels: c.series.labels, datasets: [{ data: c.series.revenue.map(v => Math.round(v / 1e5) / 10), backgroundColor: cssVar('--chart-bar'), borderRadius: 5, maxBarThickness: 14 }] },
-        options: { responsive: true, maintainAspectRatio: false, animation: document.body.classList.contains('quiet') ? false : {}, plugins: { legend: { display: false },
-          tooltip: { callbacks: { label: x => ' ' + x.parsed.y.toFixed(1).replace('.', ',') + ' млн ₸' } } },
-          scales: { x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10, family: cssVar('--font-num') }, autoSkip: false, maxRotation: 0 } },
-                    y: { grid: { color: gridColor }, border: { display: false }, ticks: { color: tickColor, font: { size: 10, family: cssVar('--font-num') } } } } }
-      });
-    }
+    const yr = c.series.revenue.reduce((s, x) => s + x, 0);
+    screen.innerHTML = '<div class="rs fade-in">' + back +
+      '<div class="cl-head"><span class="pj-title pj-title-s">' + esc(c.name) + '</span>' +
+        '<span class="an-hint">' + (c.lastPayment ? 'последняя оплата ' + esc(c.lastPayment.date) + ' · ' + short(c.lastPayment.sum) : 'оплат в этом и прошлом году не было') + '</span></div>' +
+      '<section class="rs-card pj-main"><div class="mn-tiles">' +
+        '<div class="mn-tile"><span>Выручка ' + c.year + '</span><b class="rs-nb">' + mln(c.revenueYear) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>Долг</span><b class="rs-nb" style="color:' + (c.debt >= 1 ? 'var(--neg)' : 'var(--text)') + '">' + mln(c.debt) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>Аванс</span><b class="rs-nb">' + mln(c.advance || 0) + ' млн</b></div></div>' +
+        (c.payable >= 1 ? '<div class="mn-note" style="justify-content:space-between"><span>Мы должны ему как поставщику</span><b class="rs-nb">' + short(c.payable) + '</b></div>' : '') +
+      '</section>' +
+      (yr >= 1 ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Выручка по месяцам</b><span class="an-hint">12 мес.</span></div>' + revBars(c.series) + '</section>' : '') +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Договоры</b><span class="an-hint">' + c.contracts.length + '</span></div>' +
+        (c.contracts.length ? c.contracts.map(x =>
+          '<div class="cl-ct"><b>' + esc(x.name) + '</b>' +
+          (x.percent != null ? '<div class="mn-bar"><i style="width:' + Math.min(100, Math.max(2, x.percent)) + '%;background:var(--pos)"></i></div>' : '') +
+          '<div class="cl-facts">' + (x.sum ? '<span>сумма <b>' + short(x.sum) + '</b></span>' : '') +
+            '<span>отгружено <b>' + short(x.shipped) + '</b></span><span>оплачено <b>' + short(x.paid) + '</b></span>' +
+            (x.debt >= 1 ? '<span>долг <b style="color:var(--neg)">' + short(x.debt) + '</b></span>' : x.debt <= -1 ? '<span>аванс <b>' + short(-x.debt) + '</b></span>' : '') +
+            (x.percent != null ? '<span>закрыт <b>' + x.percent + '%</b></span>' : '') + '</div></div>').join('')
+          : '<div class="pj-muted">Договоров с покупателем нет</div>') + '</section>' +
+      rsBtns([rsBtn('data-actc="' + esc(key) + '" data-ap="ty"', 'act', 'Акт сверки ' + c.year), rsBtn('data-actc="' + esc(key) + '" data-ap="ly"', 'act', 'Акт ' + (c.year - 1), true)]) +
+      rsBtns([rsBtn('data-cxls="' + esc(key) + '"', 'download', 'Договоры в Excel', true)]) +
+    '</div>';
   }
 
   // ================= ДЕНЬГИ =================
+  // ================= общие блоки RISE =================
+  const rsSheet = (title, sub, body) => '<div class="rm"><div class="rm-h"><b>' + esc(title) + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + body + '</div>';
+  const rsLines = rows => '<div class="rs-lines">' + rows.map(r => '<div class="tx-row' + (r.bold ? ' bold' : '') + '"' + (r.attrs ? ' ' + r.attrs : '') + '><span>' + esc(r.name) + '</span>' +
+    '<b' + (r.color ? ' style="color:' + r.color + '"' : '') + '>' + r.value + '</b></div>').join('') + '</div>';
+  // список со столбиками: название целиком, сумма справа, полоса под ними
+  function rsBars(list, attrFn) {
+    const max = Math.max.apply(null, list.map(x => Math.abs(x.sum)).concat([1]));
+    return '<div class="rs-bars">' + list.map(x => { const a = attrFn ? attrFn(x) : '';
+      return '<div class="rs-bar' + (a ? ' click" ' + a : '"') + '><div class="tx-row"><span>' + esc(x.name) + '</span><b' + (x.sum < 0 ? ' style="color:var(--neg)"' : '') + '>' + short(x.sum) + '</b></div>' +
+        '<div class="mn-bar"><i style="width:' + Math.max(2, Math.abs(x.sum) / max * 100).toFixed(0) + '%"></i></div></div>'; }).join('') + '</div>';
+  }
+  const rsBtn = (attrs, icon, text, sec) => '<button class="pj-btn' + (sec ? ' sec' : '') + '" ' + attrs + '>' + I(icon, 17) + text + '</button>';
+  const rsBtns = btns => '<div class="rs-acts' + (btns.length === 1 ? ' one' : '') + '">' + btns.join('') + '</div>';
+  const rsTop = (title, right) => '<div class="pj-top"><span class="pj-title">' + esc(title) + '</span>' + (right || '') + '</div>';
+  const rsBack = label => '<button class="pj-back" data-back>' + I('left', 18, 2.2) + esc(label) + '</button>';
+  const STATUS_CHIP = { ok: ['ok', 'Норма'], warn: ['warn', 'Внимание'], risk: ['bad', 'Риск'] };
+
   // ================= СЕГОДНЯ (RISE, первый экран) =================
   // Макет: design/rise-design/screens/NToday.dc.html. Цифры — из бота (todayData().rise), здесь только подача.
   // Стили — <style id="rise-css">. Чего нет в данных — не рисуем.
@@ -1361,11 +1313,34 @@
         runwayNote(rw) +
       '</section>' +
       '<section class="rs-card rs-rows">' + rows.join('') + '</section>' +
+      ((todayD.actions || []).length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>Что сделать</b></div>' +
+        todayD.actions.map((a, i) => '<div class="rs-item click" data-todo="' + i + '"><span class="rs-num">' + (i + 1) + '</span><div class="rs-item-t"><b>' + esc(a.title) + ' — ' + esc(a.what) + '</b><span>' + esc(a.meta) + '</span></div>' +
+          '<b class="rs-nb rs-item-v">' + short(a.amount) + '</b></div>').join('') + '</section>' : '') +
       // «в этом месяце» — только если в журнале напоминаний за месяц есть события; иначе «заметил»
       (x.finds.length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>' + esc(x.product) + (x.journalEvents ? ' в этом месяце' : ' заметил') + '</b><a data-leaks>Подробнее</a></div>' +
         x.finds.map(f => '<div class="rs-item">' + feedIcon(f.type) + '<div class="rs-item-t"><b>' + esc(f.title) + '</b>' + (f.sub ? '<span>' + esc(f.sub) + '</span>' : '') + '</div></div>').join('') +
       '</section>' : '') +
     '</div>';
+  }
+
+  // шторка действия: что сделать, готовый текст (клиенту или бухгалтеру) и переход к месту в панели
+  function openTodo(i) {
+    const a = (todayD.actions || [])[i];
+    if (!a) return;
+    haptic();
+    openSheet(rsSheet(a.title, esc(a.what) + ' · ' + esc(a.meta), rsLines([{ name: 'Сумма', value: fmt(a.amount) }]) +
+      (a.message ? '<b class="rs-sub">' + (a.button === 'write' ? 'Текст клиенту' : 'Вопрос бухгалтеру') + '</b><div class="rm-text" style="white-space:pre-wrap">' + esc(a.message) + '</div>' : '') +
+      rsBtns([a.message ? rsBtn('data-todocopy="' + i + '"', 'file', 'Скопировать текст', true) : '', rsBtn('data-todogo="' + i + '"', 'right', 'Открыть')].filter(Boolean))));
+  }
+  function goTodo(i) {
+    const a = (todayD.actions || [])[i], g = a && a.go;
+    if (!g) return;
+    closeSheet(); S.client = null; S.payroll = false; S.leaks = false; S.proj = null;
+    if (g.leaks) { S.leaks = true; return render(); }
+    S.tab = g.tab; if (g.tab === 'projects') S.pjView = 'projects';
+    if (g.proj) S.proj = g.proj;
+    if (g.anchor) pendingAnchor = g.anchor;
+    render();
   }
 
   // после загрузки «Проектов»: открыть нужный проект или прокрутить к блоку
@@ -1374,61 +1349,44 @@
     if (pendingAnchor) { const el = document.getElementById(pendingAnchor); pendingAnchor = null; if (el) el.scrollIntoView({ behavior: 'smooth' }); }
   }
 
-  // ================= ГДЕ УТЕКАЮТ ДЕНЬГИ (из «Денег») =================
+  // ================= ГДЕ УТЕКАЮТ ДЕНЬГИ (RISE, из «Денег», «Сегодня» и «Ещё») =================
   // Цифры считает бот (leaksData): расходы против среднего за 6 мес., крупные платежи новым получателям, подотчёт.
-  const signalRow = s => '<div class="row">' + iconBox(s.kind === 'advance' ? 'users' : s.kind === 'oneoff' ? 'out' : 'up', 'orange') +
-    '<div class="info"><div class="n" style="white-space:normal">' + esc(s.text) + '</div></div></div>';
-  function leaksTeaser(d) {
-    return sec('Где утекают деньги', d.signals.length ? 'сигналов: ' + d.signalsAll : '') +
-      '<div class="card fade-in click" data-leaks>' + (d.signals.length ? d.signals.map(signalRow).join('') : '<div class="empty">Необычных трат не нашлось</div>') +
-      '<div class="meta" style="margin-top:8px"><span>Подотчёт: не отчитано <b class="num">' + short(d.advance.unreported) + '</b></span><span class="chev">' + I('right', 16, 2.2) + '</span></div></div>';
-  }
-  async function loadLeaksBox(refresh) {
-    const box = document.getElementById('leaksBox');
-    if (!box) return;
-    try {
-      const d = await api({ api: 'leaks' }, { prefetch: !refresh, refresh });
-      const el = document.getElementById('leaksBox');
-      if (el && S.tab === 'money' && !S.leaks) el.innerHTML = leaksTeaser(d);
-    } catch (e) { /* блок необязательный */ }
-  }
   async function renderLeaks(refresh) {
-    const shell = header('Где утекают деньги', 'загрузка из 1С…', { back: 'Деньги' });
-    screen.innerHTML = shell + skel(120, 160, 200);
+    const back = rsBack('Назад');
+    screen.innerHTML = '<div class="rs">' + back + rsTop('Где утекают деньги') + skel(120, 160, 200) + '</div>';
     updateBack();
     let d;
     try { d = await api({ api: 'leaks' }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
-    if (S.tab !== 'money' || !S.leaks) return;
+    catch (e) { screen.innerHTML = '<div class="rs">' + back + rsTop('Где утекают деньги') + errorState(e) + '</div>'; return; }
+    if (!S.leaks) return;
     const a = d.advance, R = d.rules;
+    const catRow = c => '<div class="mn-acc"><span class="pj-t"><b>' + esc(c.name) + '</b><span>обычно ' + short(c.avg) + '</span></span>' +
+      '<b class="rs-nb"' + (c.flag ? ' style="color:var(--neg)"' : '') + '>' + short(c.cur) + (c.flag ? ' <small>+' + short(c.over) + '</small>' : '') + '</b></div>';
     const monthCard = m => {
-      const rows = m.categories.filter(c => c.cur || c.avg);
-      const items = m.items.filter(c => c.cur || c.avg);
-      const row = c => '<div class="line"><span>' + esc(c.name) + '<small>обычно ' + short(c.avg) + '</small></span>' +
-        '<span class="num" style="' + (c.flag ? 'color:var(--red)' : '') + '">' + short(c.cur) + (c.flag ? ' · +' + short(c.over) : '') + '</span></div>';
-      return sec('Расходы в ' + esc(m.inLabel), 'против среднего за ' + R.base + ' мес.') +
-        '<div class="card fade-in">' + (rows.length ? rows.map(row).join('') : '<div class="empty">Расходов нет</div>') + '</div>' +
-        (items.length ? '<div class="card fade-in"><h2>По статьям ДДС</h2>' + items.map(row).join('') + '</div>' : '');
+      const rows = m.categories.filter(c => c.cur || c.avg), items = m.items.filter(c => c.cur || c.avg);
+      return '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Расходы в ' + esc(m.inLabel) + '</b></div>' +
+        (rows.length ? rows.map(catRow).join('') : '<div class="pj-muted">Расходов нет</div>') +
+        (items.length ? '<b class="rs-sub">По статьям ДДС</b>' + items.map(catRow).join('') : '') + '</section>';
     };
-    screen.innerHTML = header('Где утекают деньги', 'обновлено ' + esc(d.updated), { back: 'Деньги' }) +
-      sec('Главное') +
-      '<div class="card fade-in">' + (d.signals.length ? d.signals.map(signalRow).join('') : '<div class="empty">Необычных трат не нашлось</div>') + '</div>' +
-      sec('Подотчёт', 'за ' + R.advMonths + ' мес. · сотрудников: ' + a.count) +
-      '<div class="grid three fade-in">' + stat('Выдано', short(a.issued)) + stat('Отчитались', short(a.reported), a.returned ? 'вернули ' + short(a.returned) : '') +
-        stat('Не отчитано', '<span class="' + (a.unreported >= 1 ? 'red' : '') + '">' + short(a.unreported) + '</span>', 'остаток 1251') + '</div>' +
-      (a.issued && !a.reported && !a.returned ? '<div class="banner fade-in">' + I('warn', 18) + '<span>За ' + R.advMonths + ' мес. в 1С нет ни одного авансового отчёта и возврата. Спросите бухгалтера, вносятся ли отчёты.</span></div>' : '') +
-      (a.diff ? '<div class="banner fade-in">' + I('warn', 18) + '<span>Расхождение с остатком 1251 в 1С: <b class="num">' + fmt(a.diff) + '</b></span></div>' : '') +
-      '<div class="card fade-in">' + (a.employees.length ? a.employees.map(e =>
-        '<div class="row">' + avatar(e.name) + '<div class="info"><div class="n">' + esc(e.name) + '</div>' +
-        '<div class="s num">выдано ' + short(e.issued) + ' · отчитано ' + short(e.reported + e.returned) + '</div>' +
-        (e.oldest ? '<div class="s"' + (e.flag ? ' style="color:var(--red)"' : '') + '>самая старая выдача ' + esc(e.oldest) + ' · ' + e.oldestDays + ' дн.</div>' : '') + '</div>' +
-        '<div class="right num"><span class="' + (e.unreported >= 1 ? 'red' : '') + '">' + short(e.unreported) + '</span><div class="s">не отчитано</div></div></div>').join('')
-        : '<div class="empty">Выдач под отчёт не было</div>') + '</div>' +
-      (d.oneOffs.length ? sec('Крупные платежи новым получателям', 'больше ' + short(R.oneOff)) + '<div class="card fade-in">' + d.oneOffs.map(p =>
-        '<div class="row">' + avatar(p.name) + '<div class="info"><div class="n">' + esc(p.name) + '</div><div class="s">' + esc(p.date) + '</div></div><div class="right num">' + short(p.sum) + '</div></div>').join('') + '</div>' : '') +
+    screen.innerHTML = '<div class="rs fade-in">' + back + rsTop('Где утекают деньги') +
+      '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>Главное</b></div>' + (d.signals.length ? d.signals.map(x =>
+        '<div class="rs-item">' + feedIcon('find') + '<div class="rs-item-t"><b>' + esc(x.text) + '</b></div></div>').join('') : '<div class="pj-muted">Необычных трат не нашлось</div>') + '</section>' +
+      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Подотчёт</b><span class="an-hint">' + R.advMonths + ' мес. · сотрудников ' + a.count + '</span></div>' +
+        '<div class="mn-tiles" style="margin-top:0"><div class="mn-tile"><span>Выдано</span><b class="rs-nb">' + mln(a.issued) + ' млн</b></div>' +
+          '<div class="mn-tile"><span>Отчитались</span><b class="rs-nb">' + mln(a.reported + (a.returned || 0)) + ' млн</b></div>' +
+          '<div class="mn-tile"><span>Не отчитано</span><b class="rs-nb" style="color:' + (a.unreported >= 1 ? 'var(--neg)' : 'var(--text)') + '">' + mln(a.unreported) + ' млн</b></div></div>' +
+        (a.issued && !a.reported && !a.returned ? '<span class="mn-cap" style="color:var(--warn)">Авансовых отчётов в 1С нет</span>' : '') +
+        (a.diff ? '<span class="mn-cap" style="color:var(--warn)">Расхождение с остатком 1251: ' + fmt(a.diff) + '</span>' : '') +
+        a.employees.map(e => '<div class="cl-row"><div class="pj-av">' + esc(initials(e.name)) + '</div><div class="pj-t"><b>' + esc(e.name) + '</b>' +
+          '<span' + (e.flag ? ' style="color:var(--neg)"' : '') + '>' + (e.oldest ? 'с ' + esc(e.oldest) + ' · ' + e.oldestDays + ' дн.' : 'выдано ' + short(e.issued)) + '</span></div>' +
+          '<span class="cl-r"><b' + (e.unreported >= 1 ? ' style="color:var(--neg)"' : '') + '>' + short(e.unreported) + '</b><small>не отчитано</small></span></div>').join('') +
+      '</section>' +
+      (d.oneOffs.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Крупные платежи новым получателям</b></div>' +
+        d.oneOffs.map(o => '<div class="mn-acc"><span class="pj-t"><b>' + esc(o.name) + '</b><span>' + esc(o.date) + '</span></span><b class="rs-nb">' + short(o.sum) + '</b></div>').join('') + '</section>' : '') +
       d.months.slice().reverse().map(monthCard).join('') +
-      '<div class="tip-text fade-in">Красным — больше среднего на ' + R.pct + '% и на ' + short(R.min) + '</div>' +
-      '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-rx="leaks">' + I('download', 18) + 'Excel в чат</button></div>';
+      '<span class="mn-cap" style="padding:0 6px">Красным — больше среднего на ' + R.pct + '% и на ' + short(R.min) + '</span>' +
+      rsBtns([rsBtn('data-rx="leaks"', 'download', 'Excel в чат', true)]) +
+    '</div>';
   }
 
   // ================= ДЕНЬГИ (RISE) =================
@@ -1442,7 +1400,7 @@
 
   async function renderMoney(refresh) {
     if (S.leaks) return renderLeaks(refresh);
-    const top = '<div class="pj-top"><span class="pj-title">Деньги</span></div>';
+    const top = rsTop('Деньги');
     screen.innerHTML = '<div class="rs">' + top + skel(230, 200, 160) + '</div>';
     let d;
     try { d = await loadToday(refresh); }
@@ -1454,21 +1412,56 @@
     const tile = (label, v) => '<div class="mn-tile"><span>' + label + '</span><b class="rs-nb"' + (v < 0 ? ' style="color:var(--neg)"' : '') + '>' + mln(v) + ' млн</b></div>';
     const maxB = Math.max.apply(null, m.breakdown.map(b => b.sum).concat([1]));
     const bal = m.income - m.spend;
+    const acc = (m.accounts || []).slice().sort((a, b) => b.sum - a.sum);
     screen.innerHTML = '<div class="rs fade-in">' + top +
       '<section class="rs-card pj-main"><span class="rs-label">Деньги сейчас</span><span class="rs-big">' + short(m.total) + '</span>' +
         '<div class="mn-tiles">' + tile('Счета', sp.accounts) + tile('Касса', sp.cash) + tile('Депозит', sp.deposit) + '</div>' +
         runwayNote(rw) +
       '</section>' +
+      (acc.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Счета и касса</b><b class="rs-nb">' + short(m.total) + '</b></div>' +
+        acc.map(a => '<div class="mn-acc"><span class="pj-t"><b>' + esc(a.name) + '</b><span>' + esc(a.kindName) + '</span></span>' +
+          '<b class="rs-nb"' + (a.sum < 0 ? ' style="color:var(--neg)"' : '') + '>' + fmt(a.sum) + '</b></div>').join('') + '</section>' : '') +
+      ((m.months || []).length ? '<section class="rs-card mn-out click" data-go="analytics"><div class="mn-fc-h"><b>Движение денег</b><span class="an-hint">по факту</span></div>' +
+        '<div class="mn-mv"><span></span><span>пришло</span><span>ушло</span>' +
+        m.months.map(x => '<b>' + esc(x.name) + (x.open ? ' <small>по ' + d.rise.month.day + '-е</small>' : '') + '</b><span style="color:var(--pos)">+' + nb(mln(x.in)) + '</span><span>−' + nb(mln(x.out)) + '</span>').join('') +
+        '</div></section>' : '') +
       (m.breakdown.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Уходит ' + short(m.spend) + ' в месяц</b><span style="color:' + (bal >= 0 ? 'var(--pos)' : 'var(--neg)') + ';font-weight:700;font-size:12.5px;white-space:nowrap">приходит ' + mln(m.income) + '</span></div>' +
         '<div class="mn-grid">' + m.breakdown.map(b => '<span class="mn-n">' + esc(b.name) + '</span><div class="mn-bar"><i style="width:' + (b.sum / maxB * 100).toFixed(0) + '%"></i></div><span class="mn-v">' + short(b.sum) + '</span>').join('') + '</div>' +
-        '<span class="mn-cap">в среднем за ' + esc(m.label) + '</span></section>' : '') +
+        '<span class="mn-cap">в среднем за ' + esc(m.label) + (m.spendLong ? ' · за ' + m.longMonths + ' мес. — ' + short(m.spendLong) : '') + '</span></section>' : '') +
+      '<div id="credBox"></div>' +
+      ((m.excluded || []).length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Не считаются в расходах</b></div>' +
+        m.excluded.map(x => '<div class="mn-acc"><span class="pj-t"><b>' + esc(x.name) + '</b><span>' + esc(x.date) + ', вернулось ' + esc(x.returned) + '</span></span><b class="rs-nb">' + fmt(x.sum) + '</b></div>').join('') + '</section>' : '') +
+      '<section class="rs-card mr-list">' +
+        '<div class="mr-link click" data-leaks><span><b>Где утекают деньги</b><small>необычные траты и подотчёт</small></span>' + I('right', 18, 2) + '</div>' +
+        '<div class="mr-link click" data-go="taxes"><span><b>Налоги и зарплата</b><small>ближайший платёж, сотрудники</small></span>' + I('right', 18, 2) + '</div>' +
+      '</section>' +
+      rsBtns([rsBtn('data-mxls', 'download', 'Деньги и долги в Excel', true)]) +
     '</div>';
+    loadCreditors(refresh);
+  }
+  // «Мы должны поставщикам» — из остатков 3310/1710 (тот же отчёт «Деньги и долги», что в Excel)
+  async function loadCreditors(refresh) {
+    let d;
+    try { d = await api({ api: 'money' }, { prefetch: !refresh, refresh }); } catch (e) { return; }
+    const box = document.getElementById('credBox');
+    if (!box || S.tab !== 'money' || S.leaks || !d.creditors) return;
+    box.outerHTML = d.creditors.length ? '<section class="rs-card mn-out fade-in"><div class="mn-fc-h"><b>Мы должны поставщикам</b><b class="rs-nb">' + short(d.credTotal) + '</b></div>' +
+      d.creditors.slice(0, 8).map(x => '<div class="mn-acc"><span class="pj-t"><b>' + esc(x.name) + '</b></span><b class="rs-nb">' + short(x.sum) + '</b></div>').join('') + (d.creditors.length > 8 ? '<span class="mn-cap">ещё ' + (d.creditors.length - 8) + '</span>' : '') + '</section>' : '';
   }
 
   // ================= АНАЛИТИКА (RISE) =================
-  // Макет: NAnalytics. Данные — analyticsData(period) (бот), только факт за выбранный период:
-  // пришло/ушло (Месяц — по неделям, остальные — по месяцам), прибыль по документам, лучшие клиенты.
-  const AN_PERIODS = [['month', 'Месяц'], ['half', 'Полгода'], ['year', 'Год'], ['lastyear', 'Прошлый год']];
+  // Объединяет прежние «Прибыль и расходы» и «Аналитику». Период — Месяц / Квартал / Год / Прошлый год и стрелки.
+  // Данные: homeData(mode, offset) — прибыль, «Из чего», график по месяцам, «Риск / Внимание», «Что важно», клиенты;
+  // analyticsData(mode, offset) — пришло / ушло за тот же период (месяц — по неделям).
+  const AN_MODES = [['month', 'Месяц'], ['quarter', 'Квартал'], ['year', 'Год'], ['lastyear', 'Прошлый год']];
+  const anModeOn = () => S.mode === 'year' && S.offset.year === -1 ? 'lastyear' : S.mode;
+  function anTop(p) {
+    return rsTop('Аналитика') +
+      '<div class="pj-seg an-seg">' + AN_MODES.map(m => '<button class="' + (m[0] === anModeOn() ? 'on' : '') + '" data-anmode="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
+      '<div class="an-per"><button class="an-arr" data-step="-1" aria-label="Предыдущий период"' + (p && p.canPrev ? '' : ' disabled') + '>' + I('left', 20, 2.2) + '</button>' +
+        '<div><b>' + esc(p ? p.label : '…') + '</b>' + (p && p.prelim ? '<span>идёт сейчас</span>' : '') + '</div>' +
+        '<button class="an-arr" data-step="1" aria-label="Следующий период"' + (p && p.canNext ? '' : ' disabled') + '>' + I('right', 20, 2.2) + '</button></div>';
+  }
   function anChart(ms) {
     const W = 320, x0 = 10, step = (262 - 10) / Math.max(1, ms.length - 1), top = 14, bottom = 100, many = ms.length > 7;
     const hi = Math.max.apply(null, ms.map(m => Math.max(m.in, m.out)).concat([1]));
@@ -1494,30 +1487,40 @@
       '<text x="292" y="137" class="an-m">итог</text></svg>';
   }
   async function renderAnalytics(refresh) {
-    const per = S.anPer || 'month';
-    const top = '<div class="pj-top"><span class="pj-title">Аналитика</span></div>' +
-      '<div class="pj-seg an-seg">' + AN_PERIODS.map(p => '<button class="' + (p[0] === per ? 'on' : '') + '" data-anper="' + p[0] + '">' + p[1] + '</button>').join('') + '</div>';
-    screen.innerHTML = '<div class="rs">' + top + skel(330, 140, 150) + '</div>';
-    let d;
-    try { d = await api({ api: 'analytics', period: per }, { refresh }); }
-    catch (e) { screen.innerHTML = '<div class="rs">' + top + errorState(e) + '</div>'; return; }
-    if (S.tab !== 'analytics' || (S.anPer || 'month') !== per) return;
-    if (!d.buckets) { screen.innerHTML = '<div class="rs">' + top + state('alert', 'Нет данных', 'Обновите бота до новой версии.') + '</div>'; return; }
-    const t = d.totals, pr = d.profit, maxTop = Math.max.apply(null, d.top.map(x => x.revenue).concat([1]));
+    const req = { mode: S.mode, offset: S.offset[S.mode] };
+    screen.innerHTML = '<div class="rs">' + anTop(null) + skel(200, 190, 160, 200) + '</div>';
+    let h, d;
+    try { [h, d] = await Promise.all([api(Object.assign({ api: 'home' }, req), { refresh }), api(Object.assign({ api: 'analytics' }, req), { refresh })]); }
+    catch (e) { screen.innerHTML = '<div class="rs">' + anTop(null) + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'analytics' || S.mode !== req.mode || S.offset[S.mode] !== req.offset) return;
+    if (!d.buckets || !h.kpi) { screen.innerHTML = '<div class="rs">' + anTop(null) + state('alert', 'Нет данных', 'Обновите бота до новой версии.') + '</div>'; return; }
+    home = h;
+    const k = h.kpi, p = h.period, gray = !!h.noExpenses, t = d.totals;
+    const netColor = gray ? 'var(--text-2)' : k.net < 0 ? 'var(--neg)' : 'var(--text)';
+    const delta = k.netPct === null || k.netPct === undefined || gray ? '' :
+      '<span class="pj-chip ' + (k.netPct >= 0 ? 'ok' : 'bad') + '">' + (k.netPct >= 0 ? '▲ ' : '▼ ') + Math.abs(k.netPct) + '% ' + esc(p.prevText) + '</span>';
     const sign = v => (v >= 0 ? '+' : '−') + nb(mln(Math.abs(v)) + ' млн');
-    screen.innerHTML = '<div class="rs fade-in">' + top +
-      '<section class="rs-card pj-main"><span class="rs-label">' + esc(d.label) + '</span>' +
+    // «Риск / Внимание» — только когда расходы периода внесены (иначе «Норма» и «0 ₸» вводят в заблуждение)
+    const tiles = gray ? [] : h.tiles.filter(x => x.kind === 'profit' || x.kind === 'expenses');
+    screen.innerHTML = '<div class="rs fade-in">' + anTop(p) +
+      '<section class="rs-card pj-main"><div class="mn-fc-h"><span class="rs-label">Чистая прибыль</span><button class="pj-link an-why" data-sheet="profit">Из чего' + I('right', 15, 2.4) + '</button></div>' +
+        '<span class="an-hero-v" style="color:' + netColor + '">' + fmt(k.net) + '</span>' + (delta ? '<div>' + delta + '</div>' : '') +
+        '<div class="an-meta"><span>Выручка <b>' + short(k.revenue) + '</b></span><span>Рентабельность <b>' + k.margin + '%</b></span></div>' +
+        (gray ? '<span class="mn-cap">Бухгалтер ещё не внёс расходы</span>' : '') +
+      '</section>' +
+      (h.bars.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Прибыль по месяцам</b><span class="an-hint">нажмите на месяц</span></div>' + profitChart(h.bars) + '</section>' : '') +
+      (tiles.length ? '<section class="rs-card mn-out"><div class="pj-tiles" style="margin-top:0">' + tiles.map(x => { const c = STATUS_CHIP[x.status] || STATUS_CHIP.ok;
+        return '<div class="pj-tile an-tile click" data-sheet="' + x.kind + '"><span class="pj-chip ' + c[0] + '">' + c[1] + '</span><span>' + esc(x.title) + '</span><b>' + esc(x.value) + '</b><small>' + esc(x.note) + '</small></div>'; }).join('') + '</div></section>' : '') +
+      '<section class="rs-card pj-main">' +
         '<div class="an-two"><div><span class="an-k"><i style="background:var(--rise-bar-1)"></i>Пришло</span><b>' + nb(mln(t.in) + ' млн') + '</b></div>' +
           '<div><span class="an-k"><i style="background:#D9822B"></i>Ушло</span><b>' + nb(mln(t.out) + ' млн') + '</b></div></div>' +
         '<div class="mn-note" style="justify-content:space-between"><span>Итог за период</span><b class="rs-nb" style="color:' + (t.net >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + sign(t.net) + '</b></div>' +
-        anChart(d.buckets) +
+        (d.buckets.length ? anChart(d.buckets) : '') +
       '</section>' +
-      '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Прибыль за период</b><span class="an-profit" style="color:' + (pr.noExpenses ? 'var(--text-2)' : pr.profit >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + (pr.profit >= 0 ? '+' : '−') + nb(mln(Math.abs(pr.profit)) + ' млн ₸') + '</span></div>' +
-        '<span class="an-pl">Выручка ' + nb(mln(pr.revenue) + ' млн') + ' − расходы ' + nb(mln(pr.expenses) + ' млн') + '</span>' +
-        (pr.noExpenses ? '<span class="mn-cap">Бухгалтер ещё не внёс расходы</span>' : '') + '</section>' +
-      (d.top.length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Лучшие клиенты за период</b></div>' +
-        '<div class="mn-grid an-top">' + d.top.map(x => '<span class="mn-n" style="color:var(--text);font-weight:700">' + esc(x.name) + '</span><div class="mn-bar"><i style="width:' + (x.revenue / maxTop * 100).toFixed(0) + '%"></i></div><span class="mn-v">' + nb(mln(x.revenue) + ' млн') + '</span>').join('') + '</div>' +
-        '</section>' : '') +
+      (h.news.length ? '<section class="rs-card rs-feed"><div class="rs-feed-h"><b>Что важно</b></div>' +
+        h.news.map(n => '<div class="rs-item">' + feedIcon(n.kind === 'good' ? 'done' : 'find') + '<div class="rs-item-t"><b>' + esc(n.title) + '</b><span>' + esc(n.text) + '</span></div></div>').join('') + '</section>' : '') +
+      ((h.clients || []).length ? '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Лучшие клиенты</b></div>' + rsBars(h.clients, x => x.key ? 'data-client="' + esc(x.key) + '"' : '') + '</section>' : '') +
+      rsBtns([rsBtn('data-send="report"', 'send', 'Отчёт в чат'), rsBtn('data-send="excel"', 'download', 'Excel в чат', true)]) +
     '</div>';
   }
 
@@ -1525,6 +1528,7 @@
   // Макет: NTaxes. Данные — taxesData() (бот): ближайший платёж по известным датам (зарплата, налоги),
   // налоги — по прошлому месяцу (счета 31xx/32xx), зарплата по сотрудникам (начисления прошлого месяца), подотчёт.
   async function renderTaxes(refresh) {
+    if (S.payroll) return renderPayroll(refresh);
     const back = '<button class="pj-back" data-back>' + I('left', 18, 2.2) + 'Ещё</button>';
     const top = '<div class="pj-top"><span class="pj-title">Налоги и зарплата</span></div>';
     screen.innerHTML = '<div class="rs">' + back + top + skel(180, 200, 260) + '</div>';
@@ -1549,7 +1553,8 @@
           '<span class="cl-amt">' + fmt(x.net) + '</span></div>').join('') +
         '<div class="mn-fc-h" style="align-items:center">' + (more > 0 ? '<span class="mn-cap">ещё ' + more + ' ' + (more % 10 === 1 && more % 100 !== 11 ? 'сотрудник' : more % 10 >= 2 && more % 10 <= 4 && (more % 100 < 10 || more % 100 >= 20) ? 'сотрудника' : 'сотрудников') + '</span>' : '<span></span>') +
           (d.imprest.overdue >= 1 ? '<span class="pj-chip bad" data-leaks style="cursor:pointer">подотчёт ' + mln(d.imprest.overdue) + ' млн без отчётов</span>' : '') + '</div>' +
-        '<span class="mn-cap">на руки за ' + esc(pr.label.toLowerCase()) + '</span></section>' : '') +
+        '<span class="mn-cap">на руки за ' + esc(pr.label.toLowerCase()) + '</span>' +
+        '<button class="pj-link" data-payroll style="align-self:flex-start">Все начисления по месяцам</button></section>' : '') +
     '</div>';
   }
 
@@ -1563,7 +1568,6 @@
       '<text x="28" y="32.5" text-anchor="middle" class="mr-pct">' + pct + '%</text></svg>';
   }
   async function renderMore(refresh) {
-    if (S.payroll) { S.tab = 'excel'; return renderExcel(); }
     const top = '<div class="pj-top"><span class="pj-title">Ещё</span></div>';
     screen.innerHTML = '<div class="rs">' + top + skel(150, 80, 120, 300) + '</div>';
     let d;
@@ -1584,35 +1588,30 @@
             : '') + '</section>'; })() +
       '<section class="rs-card mr-list">' +
         link('data-go="excel"', 'Отчёты и Excel', 'файлы в чат') +
-        link('data-go="home"', 'Прибыль и расходы', 'по месяцам, кварталам и годам') +
-        link('data-go="clients"', 'Клиенты', 'выручка, долги, акты сверки') +
+        link('data-clients', 'Клиенты', 'выручка, долги, акты сверки') +
         link('data-go="taxes"', 'Налоги и зарплата', 'ближайший платёж, сотрудники') +
         link('data-leaks', 'Где утекают деньги', 'необычные траты и подотчёт') +
         link('data-mrnotif', 'Уведомления в Telegram', '«Разбор недели» по понедельникам в ' + d.weekly.hour + ':00') +
         link('data-mr1c', 'Подключение 1С', esc(d.org)) +
+        link('data-refresh', 'Обновить данные из 1С', 'сразу, без ожидания') +
       '</section></div>';
   }
   let moreD = null;
-  function openOrder() {
-    const o = moreD.order;
-    openSheet(sheetHead('Порядок в учёте', 'пройдено ' + o.passed + ' из ' + o.total + ' · ' + o.percent + '%') +
-      '<div class="card">' + o.checks.map(c => '<div class="mr-check"><span class="rs-check ' + (c.ok ? '' : 'rs-find') + '" style="' + (c.ok ? 'background:var(--pos)' : '') + '">' + (c.ok ? I('check', 13, 3.2) : '!') + '</span>' +
-        '<span class="pj-t"><b style="white-space:normal">' + esc(c.name) + '</b>' + (c.detail ? '<span style="white-space:normal">' + esc(c.detail) + '</span>' : '<span>всё в порядке</span>') + '</span></div>').join('') + '</div>' +
-      '');
-  }
   function openNotif() {
     const d = moreD;
-    openSheet(sheetHead('Уведомления в Telegram', 'что присылает бот') +
-      '<div class="card" style="line-height:1.55">«Разбор недели» — каждый понедельник в ' + d.weekly.hour + ':00 (' + esc(d.weekly.tz) + '): деньги, долги, что сделать.<br><br>' +
-      'Включается и выключается в проекте бота функциями <b>setupWeeklyTrigger</b> и <b>removeWeeklyTrigger</b>. Команды в чате: /today, /projects, /payments, /leaks.</div>' +
-      '<div class="actions one"><button class="btn secondary" data-close>Понятно</button></div>');
+    openSheet(rsSheet('Уведомления в Telegram', '', rsLines([
+      { name: '«Разбор недели»', value: 'пн, ' + d.weekly.hour + ':00' },
+      { name: 'Что приходит', value: 'деньги, долги, что сделать' },
+      { name: 'Команды бота', value: '/today, /projects, /leaks' }]) +
+      rsBtns([rsBtn('data-close', 'check', 'Понятно', true)])));
   }
   function open1c() {
     const d = moreD;
-    openSheet(sheetHead('Подключение 1С', esc(d.org)) +
-      '<div class="card" style="line-height:1.55">' + esc(d.product) + ' читает данные 1С:Фреш через стандартный интерфейс OData. <b>Только чтение — ' + esc(d.product) + ' ничего не меняет в 1С.</b><br><br>' +
-      'Графики оплат, свои названия проектов, журнал напоминаний и отметки «сделано» хранятся в отдельной Google Таблице.</div>' +
-      (d.sheetUrl ? '<div class="actions one"><button class="btn secondary" data-glink="' + esc(d.sheetUrl) + '">Открыть таблицу</button></div>' : ''));
+    openSheet(rsSheet('Подключение 1С', esc(d.org), rsLines([
+      { name: 'Источник', value: '1С:Фреш, OData' },
+      { name: 'Доступ', value: 'только чтение' },
+      { name: 'Графики оплат и журнал', value: 'Google Таблица' }]) +
+      (d.sheetUrl ? rsBtns([rsBtn('data-glink="' + esc(d.sheetUrl) + '"', 'file', 'Открыть таблицу', true)]) : '')));
   }
 
   // ================= ПЕРВЫЙ ЗАПУСК (RISE) =================
@@ -1721,11 +1720,12 @@
 
   async function renderProjects(refresh) {
     if (S.proj) return renderProject(S.proj, refresh);
+    if (S.client || S.pjView === 'clients') return renderClients(refresh);
     screen.innerHTML = '<div class="rs">' + pjTop('Проекты', productNow()) + skel(220, 48, 200, 200) + '</div>';
     let d;
     try { d = await api({ api: 'projects' }, { refresh }); }
     catch (e) { screen.innerHTML = '<div class="rs">' + pjTop('Проекты', productNow()) + errorState(e) + '</div>'; return; }
-    if (S.tab !== 'projects' || S.proj) return;
+    if (S.tab !== 'projects' || S.proj || S.pjView === 'clients') return;
     projData = d;
     setTimeout(afterProjects, 0);
     drawProjects();
@@ -1758,7 +1758,7 @@
     if (!counts[S.pjTab] && counts.owe) S.pjTab = 'owe';
     const list = P.filter(p => pjTab(p) === S.pjTab)
       .sort((a, b) => S.pjTab === 'owe' ? (b.overdue - a.overdue) || (b.debt - a.debt) : (pjBase(b) - b.paid) - (pjBase(a) - a.paid) || pjBase(b) - pjBase(a));
-    screen.innerHTML = '<div class="rs fade-in">' + pjTop('Проекты', productNow()) +
+    screen.innerHTML = '<div class="rs fade-in">' + pjTop('Проекты', productNow()) + pjViewSeg() +
       (owe >= 1 ? '<section class="rs-card pj-main"><span class="rs-label">Вам должны</span><span class="rs-big">' + short(owe) + '</span>' +
         '<div class="rs-split"><div style="flex:' + overdue + ';background:var(--neg)"></div><div style="flex:' + (inTime + outside) + ';background:var(--rise-bar-3)"></div></div>' +
         '<div class="pj-split-l">' + (overdue >= 1 ? '<span style="color:var(--neg)">просрочено ' + nb(mln(overdue) + ' млн') + '</span>' : '<span></span>') +
@@ -2050,71 +2050,32 @@
     return false;
   }
 
-  // ================= ЗАПАС ПРОЧНОСТИ (внутри «Денег») =================
-  // На сколько месяцев хватит денег, если поступлений не будет. Цифры считает бот (runwayData).
-  function runwayMonths(m) {
-    if (m === null || m === undefined) return '—';
-    if (m <= 0) return '0 мес.';
-    if (m < 0.1) return '&lt;0,1 мес.';
-    return '~' + m.toFixed(1).replace('.', ',') + ' мес.';
-  }
-  function runwayDays(m) {
-    if (m === null || m === undefined || m >= 1 || m <= 0) return '';
-    const n = Math.max(1, Math.round(m * 30));
-    return 'около ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'дня' : 'дней');
-  }
-  function runwayBlock(r) {
-    if (!r) return '';
-    const tone = m => m === null ? '' : m < 1 ? 'red' : '';
-    const e = r.expense, el = r.expenseLong;
-    return sec('Запас прочности', 'если поступлений не будет') +
-      '<div class="grid fade-in">' +
-        stat('Денег хватит на', '<span class="' + tone(r.months) + '">' + runwayMonths(r.months) + '</span>', runwayDays(r.months) || 'все счета и касса') +
-        stat('Без депозита', '<span class="' + tone(r.monthsNoDeposit) + '">' + runwayMonths(r.monthsNoDeposit) + '</span>', runwayDays(r.monthsNoDeposit) || 'касса и текущие счета') +
-      '</div>' +
-      (r.negatives || []).map(n => '<div class="banner fade-in">' + I('warn', 18) + '<span>Остаток на счёте отрицательный, проверьте с бухгалтером: <b>' +
-        esc(n.name) + '</b> <b class="num red" style="white-space:nowrap">' + fmt(n.sum) + '</b></span></div>').join('') +
-      lines(r.kinds.map(k => ({ name: k.name, value: fmt(k.sum), color: k.sum < 0 ? 'var(--red)' : '' }))
-        .concat([{ name: 'Всего денег', value: fmt(r.total), bold: true }])) +
-      '<div class="card fade-in"><h2>Средний расход в месяц <small>' + short(e.avg) + '</small></h2>' +
-        bars(e.breakdown, e.avg, i => COLORS[i % COLORS.length]) +
-        '<div class="meta" style="margin-top:10px"><span>' + e.months + ' мес.: ' + esc(e.label) + '</span>' +
-        '<span>за ' + el.months + ' мес. <b class="num">' + short(el.avg) + '</b></span></div>' +
-        '<div class="meta" style="margin-top:4px"><span>Переводы между своими счетами не считаются</span></div></div>' +
-      (r.excluded && r.excluded.length ? '<div class="card fade-in"><h2>Исключено из расчёта</h2>' +
-        r.excluded.map(x => '<div class="line"><span>' + esc(x.name) + '<small>' + esc(x.date) + ', вернулось ' + esc(x.returned) + '</small></span><span class="num">' + fmt(x.sum) + '</span></div>').join('') +
-        '<div class="meta" style="margin-top:8px"><span>Разовые платежи больше ' + short(r.rule.min) + ', которые тот же контрагент вернул за ' + r.rule.days + ' дн.</span></div></div>' : '');
-  }
-
-  // ================= ЗАРПЛАТА =================
+  // ================= ЗАРПЛАТА (RISE, из «Налогов и зарплаты») =================
   async function renderPayroll(refresh) {
-    const shell = header('Зарплата', 'начислено и выплачено', { back: 'Отчёты и Excel' }) + chips(S.payPeriod, 'data-pp');
-    screen.innerHTML = shell + skel(90, 160, 160);
+    const back = rsBack('Налоги и зарплата');
+    const seg = '<div class="rs-chips">' + PERIODS.map(x => '<button class="' + (x[0] === S.payPeriod ? 'on' : '') + '" data-pp="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    screen.innerHTML = '<div class="rs">' + back + rsTop('Зарплата') + seg + skel(90, 160, 160) + '</div>';
+    updateBack();
     let d;
     try { d = await api({ api: 'payroll', period: S.payPeriod }, { refresh }); }
-    catch (e) { screen.innerHTML = shell + errorState(e); return; }
-    if (S.tab !== 'excel' || !S.payroll) return;
+    catch (e) { screen.innerHTML = '<div class="rs">' + back + rsTop('Зарплата') + seg + errorState(e) + '</div>'; return; }
+    if (S.tab !== 'taxes' || !S.payroll) return;
     const t = d.total;
-
-    screen.innerHTML = header('Зарплата', esc(d.label) + ' · сотрудников: ' + d.headcount, { back: 'Отчёты и Excel' }) + chips(S.payPeriod, 'data-pp') +
-      '<div class="grid three fade-in">' +
-        stat('Начислено', short(t.accrued)) +
-        stat('На руки', short(t.net), 'удержано ' + short(t.withheld)) +
-        stat('Выплачено', short(t.paid)) +
-      '</div>' +
+    screen.innerHTML = '<div class="rs fade-in">' + back + rsTop('Зарплата') + seg +
+      '<section class="rs-card pj-main"><span class="rs-label">' + esc(d.label) + ' · сотрудников ' + d.headcount + '</span><div class="mn-tiles">' +
+        '<div class="mn-tile"><span>Начислено</span><b class="rs-nb">' + mln(t.accrued) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>На руки</span><b class="rs-nb">' + mln(t.net) + ' млн</b></div>' +
+        '<div class="mn-tile"><span>Выплачено</span><b class="rs-nb">' + mln(t.paid) + ' млн</b></div></div>' +
+        '<div class="mn-note" style="justify-content:space-between"><span>Удержано</span><b class="rs-nb">' + short(t.withheld) + '</b></div></section>' +
       (d.months.length ? d.months.map((m, i) =>
-        '<div class="card month fade-in' + (i === 0 ? ' open' : '') + '"><div class="month-head" data-toggle>' +
-          '<div><div style="font-weight:600">' + esc(m.label) + '</div><div class="s" style="color:var(--hint);font-size:13px">начислено ' + short(m.accrued) + ' · выплачено ' + short(m.paid) + '</div></div>' +
-          '<span class="chev">' + I('right', 18, 2.2) + '</span></div>' +
-          '<div class="people">' + (m.people.length ? m.people.map(p =>
-            '<div class="row">' + avatar(p.name) + '<div class="info"><div class="n">' + esc(p.name) + '</div>' +
-            '<div class="s num">начислено ' + short(p.accrued) + ' · выплачено ' + short(p.paid) + '</div></div>' +
-            '<div class="right num">' + short(p.net) + '<div class="s">на руки</div></div></div>'
-          ).join('') : '<div class="empty">Нет начислений</div>') + '</div></div>'
-      ).join('') : '<div class="card"><div class="empty">Нет данных за период</div></div>') +
-      '<div class="actions one fade-in" style="margin-top:12px"><button class="btn" data-pxls>' + I('download', 18) + 'Excel в чат</button></div>';
+        '<section class="rs-card mn-out pr-m' + (i === 0 ? ' open' : '') + '"><div class="mn-fc-h click" data-toggle><span class="pj-t"><b>' + esc(m.label) + '</b><span>начислено ' + short(m.accrued) + ' · выплачено ' + short(m.paid) + '</span></span>' + I('right', 18, 2) + '</div>' +
+          '<div class="pr-people">' + (m.people.length ? m.people.map(x =>
+            '<div class="cl-row"><div class="pj-av">' + esc(initials(x.name)) + '</div><div class="pj-t"><b>' + esc(x.name) + '</b><span>начислено ' + short(x.accrued) + ' · выплачено ' + short(x.paid) + '</span></div>' +
+            '<span class="cl-r"><b>' + short(x.net) + '</b><small>на руки</small></span></div>').join('') : '<div class="pj-muted">Нет начислений</div>') + '</div></section>').join('')
+        : '<section class="rs-card mn-out"><div class="pj-muted">Нет данных за период</div></section>') +
+      rsBtns([rsBtn('data-pxls', 'download', 'Excel в чат', true)]) +
+    '</div>';
   }
-
 
   // ================= навигация =================
   function render(refresh, keepScroll) {
@@ -2127,21 +2088,20 @@
       screen.innerHTML = state('phone', 'Откройте панель из бота', 'Панель работает только внутри Telegram — нажмите кнопку «Панель» в чате с ботом.');
       return;
     }
+    if (S.leaks) { renderLeaks(refresh); return; }
     if (S.tab === 'today' && !onboarded()) { renderOnboarding(); return; }
     if (S.tab === 'today') renderToday(refresh);
-    else if (S.tab === 'home') renderHome(refresh);
     else if (S.tab === 'analytics') renderAnalytics(refresh);
     else if (S.tab === 'taxes') renderTaxes(refresh);
     else if (S.tab === 'excel') renderExcel(refresh);
-    else if (S.tab === 'clients') renderClients(refresh);
     else if (S.tab === 'money') renderMoney(refresh);
     else if (S.tab === 'projects') renderProjects(refresh);
     else renderMore(refresh);
   }
 
-  const REPORT_SUBS = ['clients', 'home', 'taxes', 'excel']; // открываются из «Ещё»
-  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; S.proj = null; render(); }
-  function openClient(key) { closeSheet(); haptic(); S.tab = 'clients'; S.client = key; render(); }
+  const REPORT_SUBS = ['taxes', 'excel']; // открываются из «Ещё»
+  function goTab(tab) { closeSheet(); S.tab = tab; S.client = null; S.payroll = false; S.leaks = false; S.proj = null; if (tab === 'projects') S.pjView = 'projects'; render(); }
+  function openClient(key) { closeSheet(); haptic(); S.tab = 'projects'; S.pjView = 'clients'; S.proj = null; S.leaks = false; S.client = key; render(); }
   function goBack() {
     if (S.sheet) return closeSheet();
     if (S.proj) { S.proj = null; render(); return; }
@@ -2149,10 +2109,11 @@
     if (S.payroll) { S.payroll = false; render(); return; }
     if (S.leaks) { S.leaks = false; render(); return; }
     if (REPORT_SUBS.indexOf(S.tab) !== -1) goTab('reports');
+    else if (S.tab === 'projects' && S.pjView === 'clients') { S.pjView = 'projects'; render(); }
   }
   function updateBack() {
     if (!tg || !tg.BackButton) return;
-    if (S.sheet || S.client || S.payroll || S.leaks || S.proj || REPORT_SUBS.indexOf(S.tab) !== -1) tg.BackButton.show(); else tg.BackButton.hide();
+    if (S.sheet || S.client || S.payroll || S.leaks || S.proj || REPORT_SUBS.indexOf(S.tab) !== -1 || (S.tab === 'projects' && S.pjView === 'clients')) tg.BackButton.show(); else tg.BackButton.hide();
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
 
@@ -2168,17 +2129,18 @@
   const homeReq = () => ({ mode: S.mode, offset: S.offset[S.mode] });
 
   function onClick(e) {
-    const t = e.target.closest('[data-mode],[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-pf],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy],[data-rmtone],[data-rmyes],[data-rmno],[data-ptitle],[data-ptsave],[data-anper],[data-order],[data-mrnotif],[data-mr1c],[data-onbgo]');
+    const t = e.target.closest('[data-step],[data-month],[data-sheet],[data-pp],[data-cf],[data-client],[data-go],[data-back],[data-refresh],[data-close],[data-send],[data-actc],[data-cxls],[data-mxls],[data-pxls],[data-toggle],[data-payroll],[data-rx],[data-proj],[data-sedit],[data-sadd],[data-sdel],[data-scancel],[data-ssave],[data-sconfirm],[data-glink],[data-leaks],[data-pjt],[data-remind],[data-rmwa],[data-rmcopy],[data-rmtone],[data-rmyes],[data-rmno],[data-ptitle],[data-ptsave],[data-anmode],[data-todo],[data-todocopy],[data-todogo],[data-pjview],[data-clients],[data-mrnotif],[data-mr1c],[data-onbgo]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
-    if (ds.anper) { haptic(); S.anPer = ds.anper; window.scrollTo(0, 0); return renderAnalytics(false); }
-    if ('order' in ds) { haptic(); return openOrder(); }
+    if (ds.anmode) { haptic(); if (ds.anmode === 'lastyear') { S.mode = 'year'; S.offset.year = -1; } else { S.mode = ds.anmode; if (ds.anmode === 'year') S.offset.year = 0; } return render(); }
     if ('onbgo' in ds) { haptic('medium'); return finishOnboarding(); }
+    if (ds.todo) return openTodo(Number(ds.todo));
+    if (ds.todocopy) { copyText(todayD.actions[Number(ds.todocopy)].message).then(ok => toast(ok ? 'Текст скопирован' : 'Не получилось скопировать')); return; }
+    if (ds.todogo) { haptic(); return goTodo(Number(ds.todogo)); }
     if ('mrnotif' in ds) { haptic(); return openNotif(); }
     if ('mr1c' in ds) { haptic(); return open1c(); }
     if (onProjects(t, ds)) return;
     if (onStages(t, ds)) return;
-    if (ds.mode) { if (ds.mode !== S.mode) { haptic(); S.mode = ds.mode; render(); } return; }
     if (ds.step) { haptic(); S.offset[S.mode] += Number(ds.step); render(); return; }
     if (ds.month) { const a = ds.month.split(','); return openMonth(a[0], a[1]); }
     if (ds.sheet) return showSheet(ds.sheet);
@@ -2186,13 +2148,17 @@
     if (ds.cf) { haptic(); S.clientFilter = ds.cf; render(); return; }
     if (ds.client) return openClient(ds.client);
     if (ds.go) { haptic(); return goTab(ds.go); }
-    if ('payroll' in ds) { haptic(); S.payroll = true; return render(); }
-    if ('leaks' in ds) { haptic(); closeSheet(); S.tab = 'money'; S.client = null; S.payroll = false; S.leaks = true; return render(); }
+    if ('payroll' in ds) { haptic(); S.tab = 'taxes'; S.payroll = true; return render(); }
+    if (ds.pjview) { if (ds.pjview !== (S.pjView || 'projects')) { haptic(); S.pjView = ds.pjview; S.client = null; render(); } return; }
+    if ('clients' in ds) { haptic(); closeSheet(); S.tab = 'projects'; S.pjView = 'clients'; S.client = null; S.proj = null; return render(); }
+    if ('leaks' in ds) { haptic(); closeSheet(); S.client = null; S.payroll = false; S.proj = null; S.leaks = true; return render(); }
     if ('back' in ds) return goBack();
     if ('close' in ds) return closeSheet();
     if ('refresh' in ds) {
       haptic(); t.classList.add('spin');
       Object.keys(memo).forEach(k => delete memo[k]);
+      try { Object.keys(localStorage).filter(k => k.indexOf(LS) === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+      toast('Загружаю свежие данные из 1С');
       return render(true);
     }
     if ('toggle' in ds) { haptic(); t.parentElement.classList.toggle('open'); return; }
