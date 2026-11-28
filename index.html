@@ -670,6 +670,10 @@
   .pj-t b span { font-size: inherit; color: inherit; font-weight: inherit; }
   .onb-ro { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-2); font-weight: 600; padding: 0 4px; }
   .onb-go { height: 56px; border-radius: 28px; font-size: 15px; margin-top: 8px; }
+  /* ===== На весь экран в Telegram: отступ под часы/вырез и кнопки Telegram сверху, под полоску снизу ===== */
+  html.tg-fs body { padding-top: calc(var(--sp-top) + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); }
+  html.tg-fs .tabbar { bottom: calc(var(--tabbar-bottom) + var(--tg-safe-area-inset-bottom, 0px)); }
+  html.tg-fs .sheet { max-height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - 12px); }
 </style>
 </head>
 <body>
@@ -693,7 +697,17 @@
   const API_URL = 'https://script.google.com/macros/s/AKfycbx43nHRr5t5Dwrdh38_ypB9upcpuugdxSU-1CbG6rZaMcYznFez2Rjo6guXX-jdYx3u/exec';
 
   const tg = window.Telegram ? window.Telegram.WebApp : null;
-  if (tg) { tg.ready(); tg.expand(); }
+  if (tg) {
+    tg.ready(); tg.expand();
+    // на телефоне — на весь экран (Telegram 8.0+), без шапки Telegram; свайп вниз не закрывает панель
+    const mobile = tg.platform === 'ios' || tg.platform === 'android';
+    if (mobile && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) {
+      document.documentElement.classList.add('tg-fs');
+      try { tg.requestFullscreen(); } catch (e) {}
+      tg.onEvent && tg.onEvent('fullscreenFailed', () => document.documentElement.classList.remove('tg-fs'));
+    }
+    if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+  }
   const isDark = tg ? tg.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 
   const S = { tab: 'today', mode: 'month', offset: { month: 0, quarter: 0, year: 0 }, payPeriod: 'lm', client: null, clientFilter: 'all', search: '', sheet: false, payroll: false, projFilter: 'all', pjTab: 'owe', proj: null, leaks: false, cal: false };
