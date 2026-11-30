@@ -487,6 +487,7 @@
   .rs-check { width: 24px; height: 24px; border-radius: 12px; background: #16245C; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; color: #fff; }
   .rs-find { background: #FFF1D6; color: #9A5800; font-size: 14px; font-weight: 800; line-height: 1; }
   .rs-wait { background: var(--accent-soft); color: var(--accent-ink); }
+  .rs-bad { background: var(--neg-soft); color: var(--neg); }
   .rs-item-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .rs-item-t b { font-size: 14.5px; font-weight: 700; line-height: 20px; }
   .rs-item-t span { font-size: 13.5px; color: var(--text-2); font-weight: 600; }
@@ -704,6 +705,13 @@
   .mr-link .i { color: var(--text-2); flex: none; }
   .mr-check { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
   .mr-q { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+  .mr-items { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 4px 36px; }
+  .mr-it { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 18px; }
+  .mr-it i { width: 8px; height: 8px; border-radius: 4px; flex: none; margin-top: 5px; background: var(--text-2); }
+  .mr-it.bad i { background: var(--neg); } .mr-it.warn i { background: var(--warn); }
+  .mr-it.bad b { color: var(--neg); }
+  .mr-it span { display: flex; flex-direction: column; min-width: 0; } .mr-it b { font-weight: 700; } .mr-it small { color: var(--text-2); font-weight: 600; font-size: 12.5px; }
+  .pj-doc .pj-chip { height: 20px; padding: 0 8px; font-size: 11px; margin-left: 6px; vertical-align: 1px; }
   /* ===== «Первый запуск» ===== */
   body.onb .tabbar { display: none; }
   .onb-w { display: flex; flex-direction: column; gap: 20px; padding: 36px 8px 8px; }
@@ -1289,6 +1297,7 @@
   function feedIcon(type) {
     if (type === 'done') return '<div class="rs-check">' + I('check', 13, 3.2) + '</div>';
     if (type === 'wait') return '<div class="rs-check rs-wait">' + I('clock', 13, 2.6) + '</div>';
+    if (type === 'bad') return '<div class="rs-check rs-find rs-bad">!</div>'; // срок прошёл (например, ЭСФ просрочен)
     return '<div class="rs-check rs-find">!</div>';
   }
 
@@ -1581,11 +1590,15 @@
       (d.value.length ? '<section class="rs-card pj-main"><span class="rs-label">Польза ' + esc(d.product) + ' за ' + esc(d.quarter) + '</span>' +
         '<div class="mr-val">' + d.value.map(v => '<span>' + esc(v.name) + '</span><b>' + (v.kind === 'money' ? short(v.value) : v.value) + '</b>').join('') + '</div></section>' : '') +
       '<section class="rs-card mn-out"><div class="mn-fc-h" style="align-items:center"><span class="pj-t"><b>Разбор месяца</b><span>созвон ' + d.review.minutes + ' минут · ' + esc(d.review.label) + '</span></span></div></section>' +
-      (() => { const bad = o.checks.filter(c => !c.ok), n = bad.length;
+      (() => { const bad = o.checks.filter(c => !c.ok && !c.info), n = bad.length, info = o.checks.filter(c => c.info);
+        const title = c => c.bad || c.name.replace(/^Нет /, 'Есть ').replace(/^Все оплаты разнесены по договорам$/, 'Оплаты без договора').replace(/^Подотчёт закрыт отчётами$/, 'Подотчёт без отчётов').replace(/^Счета закрыты актами или оплачены$/, 'Счета без оплаты и без акта').replace(/^Есть минуса на счетах$/, 'Минус на счёте');
+        // строки проверки (ЭСФ): красный — срок прошёл, жёлтый — срок идёт, серый — для сведения
+        const items = c => (c.items || []).length ? '<div class="mr-items">' + c.items.map(x => '<div class="mr-it ' + esc(x.level || '') + '"><i></i><span><b>' + esc(x.text) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></div>').join('') + '</div>' : '';
+        const row = (c, icon) => '<div class="mr-check">' + icon + '<span class="pj-t"><b style="white-space:normal">' + esc(title(c)) + '</b><span style="white-space:normal">' + esc(c.detail || '') + '</span></span></div>' + items(c);
         return '<section class="rs-card mn-out"><div class="mn-fc-h"><b>Порядок в учёте</b><span class="mr-q" style="color:' + (n ? 'var(--warn)' : 'var(--pos)') + '">' +
           (n ? n + ' ' + (n === 1 ? 'вопрос' : n < 5 ? 'вопроса' : 'вопросов') + ' бухгалтеру' : 'вопросов нет') + '</span></div>' +
-          (n ? bad.map(c => '<div class="mr-check"><span class="rs-check rs-find">!</span><span class="pj-t"><b style="white-space:normal">' + esc(c.name.replace(/^Нет /, 'Есть ').replace(/^Все оплаты разнесены по договорам$/, 'Оплаты без договора').replace(/^Подотчёт закрыт отчётами$/, 'Подотчёт без отчётов').replace(/^Счета закрыты актами или оплачены$/, 'Счета без оплаты и без акта').replace(/^Есть минуса на счетах$/, 'Минус на счёте')) + '</b><span style="white-space:normal">' + esc(c.detail) + '</span></span></div>').join('')
-            : '') + '</section>'; })() +
+          bad.map(c => row(c, '<span class="rs-check rs-find">!</span>')).join('') +
+          info.map(c => row(c, '<span class="rs-check rs-wait">' + I('clock', 13, 2.6) + '</span>')).join('') + '</section>'; })() +
       '<section class="rs-card mr-list">' +
         link('data-go="excel"', 'Отчёты и Excel', 'файлы в чат') +
         link('data-clients', 'Клиенты', 'выручка, долги, акты сверки') +
@@ -1771,6 +1784,14 @@
   }
 
   // ================= ПРОЕКТ КЛИЕНТА (RISE) =================
+  // метка ЭСФ у акта (бот: esfData().byAct): выписан / не отправлен / нет; «по сумме» — связь найдена по сумме и контрагенту
+  function esfChip(x) {
+    const e = x.type === 'act' && x.esf;
+    if (!e) return '';
+    if (e.state === 'issued') return '<span class="pj-chip ok">ЭСФ выписан' + (e.bySum ? ' · по сумме' : '') + '</span>';
+    if (e.state === 'created') return '<span class="pj-chip warn">ЭСФ не отправлен</span>';
+    return '<span class="pj-chip ' + (e.level === 'bad' ? 'bad' : 'warn') + '">ЭСФ нет</span>';
+  }
   async function renderProject(key, refresh) {
     const back = '<button class="pj-back" data-back>' + I('left', 18, 2.2) + 'Проекты</button>';
     if (!projData || refresh) {
@@ -1808,7 +1829,7 @@
     // документы (счета и акты договора из 1С; печатных форм PDF через OData нет)
     const docs = (p.docs || []).slice(-4).reverse();
     const docsCard = '<section class="rs-card pj-docs"><div class="pj-sec-h"><b>Документы</b><button class="pj-doc-btn" data-actc="' + esc(p.clientKey) + '" data-ap="ty">' + I('act', 15) + 'Акт сверки в чат</button></div>' +
-      (docs.length ? docs.map(x => '<div class="pj-doc"><span>' + (x.type === 'act' ? 'Акт' : 'Счёт') + (x.num ? ' № ' + esc(x.num) : '') + ' от ' + esc(x.date) + '</span><b>' + short(x.sum) + '</b></div>').join('') : '<div class="pj-muted">Счетов и актов по договору нет.</div>') + '</section>';
+      (docs.length ? docs.map(x => '<div class="pj-doc"><span>' + (x.type === 'act' ? 'Акт' : 'Счёт') + (x.num ? ' № ' + esc(x.num) : '') + ' от ' + esc(x.date) + esfChip(x) + '</span><b>' + short(x.sum) + '</b></div>').join('') : '<div class="pj-muted">Счетов и актов по договору нет.</div>') + '</section>';
     // напоминания из журнала
     const hist = r.history || [];
     const remCard = hist.length ? '<section class="rs-card pj-rem"><div class="pj-sec-h"><span class="rs-label">Напоминания</span><b>' + esc((r.dates || []).slice(-3).map(d => dShort(d.split('-').reverse().join('.'))).join(' · ')) + '</b></div>' +
